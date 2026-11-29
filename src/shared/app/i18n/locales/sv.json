@@ -829,7 +829,8 @@
         "challenge_player": "utmana en spelare",
         "challenge_same_target": "utmana denna spelare igen",
         "analyze_position": "analysera positioner",
-        "create_hexplorer_study": "skapa Hexplorer-studier"
+        "create_hexplorer_study": "skapa Hexplorer-studier",
+        "hexplorer_live_invite": "bjuda in spelare att analysera i Hexplorer"
     },
     "observe_all_playing_games": "Titta på alla pågående partier",
     "enable_notifications_overlay": {
@@ -952,7 +953,11 @@
         "help_how_file": "Spara din studie (Ctrl+S), dela den eller exportera den som SGF",
         "help_dismiss": "Uppfattat, visa inte igen",
         "study_nodes_one": "{{count}} nod",
-        "study_nodes_other": "{{count}} noder"
+        "study_nodes_other": "{{count}} noder",
+        "analyze_together": "Analysera tillsammans",
+        "tab_ai": "AI",
+        "ai_enabled": "AI-analys",
+        "ai_description": "Vinstchans och bästa drag beräknade av en AI-motor. Avaktiverad som standard: aktivera den för att använda AI."
     },
     "player_menu": {
         "open_menu": "Öppna spelarmenyn",
@@ -1914,6 +1919,14 @@
             "offline_access": {
                 "title": "Förbli ansluten",
                 "description": "Behåll åtkomst medan du inte använder applikationen."
+            },
+            "read_profile": {
+                "title": "Se din profil",
+                "description": "Din offentliga profil: användarnamn, avatar, land, rankning..."
+            },
+            "read_ai-worker-keys": {
+                "title": "Se dina AI-worker-nycklar",
+                "description": "För att köra en AI-worker med dina nycklar."
             }
         },
         "check_device_code": "Kontrollera att denna kod stämmer med den som visas på din enhet:"
@@ -2075,8 +2088,19 @@
             "not_a_player": "Du spelar inte i det här partiet.",
             "invalid_data": "Ogiltiga data.",
             "illegal_move": "Det här draget kan inte spelas.",
-            "study_required": "Spara först analysen som en studie."
-        }
+            "study_required": "Spara först analysen som en studie.",
+            "not_editor": "Du kan inte redigera den här analysen.",
+            "not_streaming": "Starta streamen först."
+        },
+        "editors": "Medanalytiker",
+        "editors_description": "Inbjudna spelare kan redigera analysen med dig: spela drag, navigera i trädet, och deras markör syns för alla. AI-analysen förblir din, de ser den som åskådare.",
+        "invite_editor": "Bjud in",
+        "invite_editor_placeholder": "Bjud in en spelare",
+        "remove_editor": "Ta bort",
+        "co_analyzing": "Du analyserar tillsammans",
+        "leave_editing": "Sluta redigera",
+        "editor_invitation_toast": "{{pseudo}} bjuder in dig att analysera tillsammans i Hexplorer.",
+        "editor_invitation_open": "Gå med"
     },
     "social_preview": {
         "default_description": "Spela brädspelet Hex online mot andra spelare eller AI. Turneringar, problem, partianalys.",
@@ -2237,12 +2261,25 @@
             "cijm_2026": {
                 "title": "Hex-turnering – Paris 2026",
                 "description": "Jättelik Hex-turnering söndagen den 24 maj 2026 på Salon Culture & Jeux Mathématiques, Place Saint-Sulpice, Paris. Gratis, alla nivåer, från 8 år."
+            },
+            "katahex": {
+                "title": "KataHex",
+                "description": "KataHex, den starkaste Hex-AI:n, skapad av HZY. Ladda ner KataHex neurala nätverksmodeller."
             }
         },
         "n_days_one": "{{count}} dag",
         "n_days_other": "{{count}} dagar",
         "n_hours_one": "{{count}} timme",
-        "n_hours_other": "{{count}} timmar"
+        "n_hours_other": "{{count}} timmar",
+        "retrospective": {
+            "title": "{{player}}s år {{year}}",
+            "description": "{{player}}s år på PlayHex: {{games}} partier, {{duration}} livespel.",
+            "description_tournament": "{{player}}s år på PlayHex: {{games}} partier, {{duration}} livespel, bästa turnering: {{tournament}} (#{{rank}}).",
+            "image_alt": "{{player}}s år {{year}} på PlayHex",
+            "games": "1v1-partier",
+            "live_play": "livespel",
+            "active_days": "aktiva dagar"
+        }
     },
     "game_outcome": {
         "path": "Förbindelse",
@@ -2274,5 +2311,116 @@
         "month": "Månad"
     },
     "n_games_found_one": "{{count}} parti hittat.",
-    "n_games_found_other": "{{count}} partier hittade."
+    "n_games_found_other": "{{count}} partier hittade.",
+    "y_hex_description": "Spela Y, ett spel som liknar Hex mycket: på ett triangulärt bräde, förbind alla tre sidor för att vinna.",
+    "puzzle_royale_description": "Lös pussel tillsammans i realtid: hitta det vinnande draget innan tiden tar slut, den sista som står kvar vinner.",
+    "another_experiment": "Ännu ett experiment…",
+    "matiks_welcome": {
+        "title": "Välkomna, Matiks-spelare! 👋",
+        "description": "Ett brädtema har gjorts åt dig, i Matiks färger :D",
+        "enable": "Aktivera",
+        "disable": "Avbryt"
+    },
+    "hex_experiments": {
+        "title": "Hex-experiment",
+        "intro": "Experimentella appar kring Hex, med ditt PlayHex-konto. Testa dem och ge oss din feedback!"
+    },
+    "game_player_vs_player": "Parti {{ red }} mot {{ blue }}",
+    "open_challenge": "Öppen utmaning",
+    "retrospective": {
+        "title": "Året {{year}}",
+        "title_of": "{{player}}s år {{year}}",
+        "list_title": "Årssammanfattningar",
+        "list_title_of": "{{player}}s årssammanfattningar",
+        "list_empty": "Ingen årssammanfattning än. En sammanfattning av ditt år på PlayHex publiceras i början av varje år.",
+        "not_found": "Den här årssammanfattningen finns inte, eller är inte tillgänglig än.",
+        "share": "Dela",
+        "link_copied": "Länk kopierad!",
+        "share_private_note": "Den här årssammanfattningen är privat: bara personer du delar länken med kan se den.",
+        "all_retrospectives": "Alla årssammanfattningar",
+        "top_percent": "Topp {{percent}} %",
+        "vs_year": "år {{year}}",
+        "trend_up": "Bättre än {{year}}",
+        "trend_down": "Lägre än {{year}}",
+        "trend_same": "Samma som {{year}}",
+        "duration_hours_minutes": "{{hours}} h {{minutes}} min",
+        "duration_minutes": "{{minutes}} min",
+        "section": {
+            "activity": "Aktivitet",
+            "level": "Nivå",
+            "competition": "Tävling",
+            "game_of_the_year": "Årets parti",
+            "blunder": "Årets miss",
+            "challenges": "Utmaningar för {{year}}",
+            "strongest_opponent": "Starkaste besegrade motståndare",
+            "social": "Socialt",
+            "calendar": "Ditt år, månad för månad"
+        },
+        "live_play_time": "spelat i livepartier",
+        "live_thinking_time": "tänkt på dina drag",
+        "rating": "Rankning vid årets slut",
+        "rating_rank_explain": "Jämfört med andra aktiva spelare med en fastställd rankning.",
+        "accuracy": "Precision",
+        "accuracy_explain": "Vinstchans som i genomsnitt behölls vid varje drag, i dina {{count}} analyserade rankade partier.",
+        "best_tournaments": "Bästa turneringar",
+        "rank_out_of": "{{rank}} av {{count}}",
+        "ladder_best_position": "Bästa placering",
+        "game_context_tournament": "Turnering",
+        "game_context_round": "Omgång {{round}}",
+        "game_context_ladder": "{{ladder}}, parti om plats #{{place}}",
+        "victory": "Seger",
+        "review_game": "Granska partiet",
+        "blunder_context": "Du dominerade det här partiet mot {player}, tills…",
+        "blunder_description": "{{move}}, draget som fick dig att förlora partiet.",
+        "blunder_best_move": "Bästa draget var {{move}}.",
+        "challenge": {
+            "tournament_podium": "Ta dig upp på pallen i en turnering",
+            "tournament_win": "Vinn en turnering",
+            "beat_bot": "Besegra {{bot}}",
+            "ladder_king": "Bli Kung på berget",
+            "ladder_king_female": "Bli Drottning på berget",
+            "ladder_reclaim": "Återta tronen som med rätta är din",
+            "ladder_defenses_one": "Försvara din tron {{count}} gång",
+            "ladder_defenses_other": "Försvara din tron {{count}} gånger"
+        },
+        "lobby_card_title": "Din årssammanfattning {{year}} är här!",
+        "lobby_card_description": "Partier, turneringar, framsteg… Upptäck ditt år på PlayHex.",
+        "lobby_card_button": "Se min årssammanfattning",
+        "duration_days_hours": "{{days}} d {{hours}} h",
+        "strongest_opponent_explain": "I ett rankat parti, enligt nuvarande rankning.",
+        "ladder_best_win_streak": "Längsta vinstsvit",
+        "ladder_time_as_king": "Som kung",
+        "ladder_time_as_king_female": "Som drottning",
+        "calendar_ladder_best_position": "Årets bästa placering: #{{position}}",
+        "rival": "Årets rival",
+        "rival_record": "vinster – förluster",
+        "years_on_playhex_one": "{{count}} år på PlayHex",
+        "years_on_playhex_other": "{{count}} år på PlayHex",
+        "games_1v1_one": "1v1-parti",
+        "games_1v1_other": "1v1-partier",
+        "bot_games_one": "parti mot bottar",
+        "bot_games_other": "partier mot bottar",
+        "active_days_one": "aktiv dag",
+        "active_days_other": "aktiva dagar",
+        "chat_messages_one": "chattmeddelande",
+        "chat_messages_other": "chattmeddelanden",
+        "ranked_wins_one": "rankad vinst",
+        "ranked_wins_other": "rankade vinster",
+        "tournaments_played_one": "spelad turnering",
+        "tournaments_played_other": "spelade turneringar",
+        "tournament_matches_won_out_of_one": "vunnen turneringsmatch av {{total}}",
+        "tournament_matches_won_out_of_other": "vunna turneringsmatcher av {{total}}",
+        "ladder_defenses_one": "försvar av tronen",
+        "ladder_defenses_other": "försvar av tronen",
+        "moves_played_one": "spelat drag",
+        "moves_played_other": "spelade drag",
+        "distinct_opponents_one": "motståndare",
+        "distinct_opponents_other": "olika motståndare",
+        "ladder_challenges_won_one": "vinst av {{total}}",
+        "ladder_challenges_won_other": "vinster av {{total}}",
+        "month_games_one": "parti",
+        "month_games_other": "partier",
+        "rank_ordinal_one": "{{count}}:a",
+        "rank_ordinal_other": "{{count}}:e"
+    }
 }

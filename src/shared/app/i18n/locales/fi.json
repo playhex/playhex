@@ -940,7 +940,11 @@
         "help_how_file": "Tallenna tutkielmasi (Ctrl+S), jaa se tai vie se SGF-muodossa",
         "help_dismiss": "Selvä, älä näytä uudelleen",
         "study_nodes_one": "{{count}} solmu",
-        "study_nodes_other": "{{count}} solmua"
+        "study_nodes_other": "{{count}} solmua",
+        "analyze_together": "Analysoi yhdessä",
+        "tab_ai": "Tekoäly",
+        "ai_enabled": "Tekoälyanalyysi",
+        "ai_description": "Tekoälymoottorin laskema voittotodennäköisyys ja parhaat siirrot. Oletuksena pois päältä: ota se käyttöön käyttääksesi tekoälyä."
     },
     "player_menu": {
         "open_menu": "Avaa pelaajavalikko",
@@ -1182,7 +1186,8 @@
         "challenge_player": "pelaajan haastaminen",
         "challenge_same_target": "tämän pelaajan haastaminen uudelleen",
         "analyze_position": "asemien analysointi",
-        "create_hexplorer_study": "Hexplorer-tutkielmien luominen"
+        "create_hexplorer_study": "Hexplorer-tutkielmien luominen",
+        "hexplorer_live_invite": "pelaajien kutsuminen analysoimaan Hexplorerissa"
     },
     "head_to_head": "Keskinäiset",
     "never_played_together": "Et ole vielä koskaan pelannut tätä pelaajaa vastaan.",
@@ -1914,6 +1919,14 @@
             "offline_access": {
                 "title": "Pysyä yhteydessä",
                 "description": "Säilyttää pääsyn, kun et käytä sovellusta."
+            },
+            "read_profile": {
+                "title": "Nähdä profiilisi",
+                "description": "Julkinen profiilisi: nimimerkki, avatar, maa, sijoitus..."
+            },
+            "read_ai-worker-keys": {
+                "title": "Nähdä AI-worker-avaimesi",
+                "description": "AI-workerin ajamiseen avaimillasi."
             }
         },
         "check_device_code": "Varmista, että tämä koodi vastaa laitteellasi näkyvää koodia:"
@@ -2075,8 +2088,19 @@
             "not_a_player": "Et pelaa tässä pelissä.",
             "invalid_data": "Virheelliset tiedot.",
             "illegal_move": "Tätä siirtoa ei voi pelata.",
-            "study_required": "Tallenna analyysi ensin tutkielmaksi."
-        }
+            "study_required": "Tallenna analyysi ensin tutkielmaksi.",
+            "not_editor": "Et voi muokata tätä analyysia.",
+            "not_streaming": "Aloita lähetys ensin."
+        },
+        "editors": "Yhteisanalysoijat",
+        "editors_description": "Kutsutut pelaajat voivat muokata analyysia kanssasi: pelata siirtoja, liikkua puussa, ja heidän kursorinsa näkyy kaikille. Tekoälyanalyysi pysyy sinun, he näkevät sen kuten katsojat.",
+        "invite_editor": "Kutsu",
+        "invite_editor_placeholder": "Kutsu pelaaja",
+        "remove_editor": "Poista",
+        "co_analyzing": "Analysoit yhdessä",
+        "leave_editing": "Lopeta muokkaus",
+        "editor_invitation_toast": "{{pseudo}} kutsuu sinut analysoimaan yhdessä Hexplorerissa.",
+        "editor_invitation_open": "Liity"
     },
     "social_preview": {
         "default_description": "Pelaa Hex-lautapeliä verkossa muita pelaajia tai tekoälyä vastaan. Turnauksia, tehtäviä, pelianalyysiä.",
@@ -2237,12 +2261,25 @@
             "cijm_2026": {
                 "title": "Hex-turnaus – Pariisi 2026",
                 "description": "Jättimäinen Hex-turnaus sunnuntaina 24. toukokuuta 2026 Salon Culture & Jeux Mathématiques -tapahtumassa, Place Saint-Sulpice, Pariisi. Ilmainen, kaikki tasot, 8-vuotiaista alkaen."
+            },
+            "katahex": {
+                "title": "KataHex",
+                "description": "KataHex, vahvin Hex-tekoäly, jonka on luonut HZY. Lataa KataHexin neuroverkkomallit."
             }
         },
         "n_days_one": "{{count}} päivä",
         "n_days_other": "{{count}} päivää",
         "n_hours_one": "{{count}} tunti",
-        "n_hours_other": "{{count}} tuntia"
+        "n_hours_other": "{{count}} tuntia",
+        "retrospective": {
+            "title": "{{player}}: vuosi {{year}}",
+            "description": "Pelaajan {{player}} vuosi PlayHexissä: {{games}} peliä, {{duration}} livepelejä.",
+            "description_tournament": "Pelaajan {{player}} vuosi PlayHexissä: {{games}} peliä, {{duration}} livepelejä, paras turnaus: {{tournament}} (#{{rank}}).",
+            "image_alt": "{{player}}: vuosi {{year}} PlayHexissä",
+            "games": "1v1-peliä",
+            "live_play": "livepelejä",
+            "active_days": "aktiivista päivää"
+        }
     },
     "game_outcome": {
         "path": "Yhteys",
@@ -2274,5 +2311,115 @@
         "month": "Kuukausi"
     },
     "n_games_found_one": "{{count}} peli löytyi.",
-    "n_games_found_other": "{{count}} peliä löytyi."
+    "n_games_found_other": "{{count}} peliä löytyi.",
+    "y_hex_description": "Pelaa Y:tä, Hexin hyvin läheistä peliä: yhdistä kolmion muotoisella laudalla kaikki kolme sivua voittaaksesi.",
+    "puzzle_royale_description": "Ratkaise tehtäviä yhdessä muiden kanssa reaaliajassa: löydä voittava siirto ennen kuin aika loppuu, viimeinen jäljellä oleva voittaa.",
+    "another_experiment": "Taas yksi kokeilu…",
+    "matiks_welcome": {
+        "title": "Tervetuloa, Matiks-pelaajat! 👋",
+        "description": "Sinulle tehtiin lautateema Matiksin väreissä :D",
+        "enable": "Ota käyttöön",
+        "disable": "Peruuta"
+    },
+    "hex_experiments": {
+        "title": "Hex-kokeilut",
+        "intro": "Kokeellisia Hex-sovelluksia, joita käytät PlayHex-tililläsi. Kokeile niitä ja anna palautetta!"
+    },
+    "game_player_vs_player": "Peli {{ red }} vs {{ blue }}",
+    "open_challenge": "Avoin haaste",
+    "retrospective": {
+        "title": "Vuosi {{year}}",
+        "title_of": "{{player}}: vuosi {{year}}",
+        "list_title": "Vuosikatsaukset",
+        "list_title_of": "{{player}}: vuosikatsaukset",
+        "list_empty": "Ei vielä vuosikatsausta. Katsaus vuodestasi PlayHexissä julkaistaan jokaisen vuoden alussa.",
+        "not_found": "Tätä vuosikatsausta ei ole olemassa, tai se ei ole vielä saatavilla.",
+        "share": "Jaa",
+        "link_copied": "Linkki kopioitu!",
+        "share_private_note": "Tämä vuosikatsaus on yksityinen: vain ne, joille jaat linkin, voivat nähdä sen.",
+        "all_retrospectives": "Kaikki vuosikatsaukset",
+        "top_percent": "Top {{percent}} %",
+        "vs_year": "vuonna {{year}}",
+        "trend_up": "Parempi kuin vuonna {{year}}",
+        "trend_down": "Alempi kuin vuonna {{year}}",
+        "trend_same": "Sama kuin vuonna {{year}}",
+        "duration_hours_minutes": "{{hours}} h {{minutes}} min",
+        "duration_minutes": "{{minutes}} min",
+        "section": {
+            "activity": "Aktiivisuus",
+            "level": "Taso",
+            "competition": "Kilpailu",
+            "game_of_the_year": "Vuoden peli",
+            "blunder": "Vuoden moka",
+            "challenges": "Haasteet vuodelle {{year}}",
+            "strongest_opponent": "Vahvin voitettu vastustaja",
+            "social": "Sosiaalinen",
+            "calendar": "Vuotesi kuukausi kuukaudelta"
+        },
+        "live_play_time": "pelattu livepeleissä",
+        "live_thinking_time": "mietitty siirtojasi",
+        "rating": "Sijoitus vuoden lopussa",
+        "rating_rank_explain": "Verrattuna muihin aktiivisiin pelaajiin, joiden sijoitus on vakiintunut.",
+        "accuracy": "Tarkkuus",
+        "accuracy_explain": "Keskimäärin säilytetty voittotodennäköisyys jokaisella siirrollasi, {{count}} analysoidussa rankatussa pelissäsi.",
+        "best_tournaments": "Parhaat turnaukset",
+        "rank_out_of": "{{rank}} / {{count}}",
+        "ladder_best_position": "Paras sijoitus",
+        "game_context_tournament": "Turnaus",
+        "game_context_round": "Kierros {{round}}",
+        "game_context_ladder": "{{ladder}}, peli sijasta #{{place}}",
+        "victory": "Voitto",
+        "review_game": "Tarkastele peliä",
+        "blunder_context": "Hallitsit tätä peliä vastustajaa {player} vastaan, kunnes…",
+        "blunder_description": "{{move}}, siirto, jonka takia hävisit pelin.",
+        "blunder_best_move": "Paras siirto oli {{move}}.",
+        "challenge": {
+            "tournament_podium": "Pääse turnauksen palkintopallille",
+            "tournament_win": "Voita turnaus",
+            "beat_bot": "Voita {{bot}}",
+            "ladder_king": "Tule Kukkulan kuninkaaksi",
+            "ladder_king_female": "Tule Kukkulan kuningattareksi",
+            "ladder_reclaim": "Valloita takaisin valtaistuin, joka oikeutetusti kuuluu sinulle",
+            "ladder_defenses_one": "Puolusta valtaistuintasi {{count}} kerran",
+            "ladder_defenses_other": "Puolusta valtaistuintasi {{count}} kertaa"
+        },
+        "lobby_card_title": "Vuosikatsauksesi {{year}} on julkaistu!",
+        "lobby_card_description": "Pelit, turnaukset, kehitys… Tutustu vuoteesi PlayHexissä.",
+        "lobby_card_button": "Katso vuosikatsaukseni",
+        "duration_days_hours": "{{days}} pv {{hours}} h",
+        "strongest_opponent_explain": "Rankatussa pelissä, nykyisen sijoituksen mukaan.",
+        "ladder_best_win_streak": "Pisin voittoputki",
+        "ladder_time_as_king": "Kuninkaana",
+        "ladder_time_as_king_female": "Kuningattarena",
+        "calendar_ladder_best_position": "Vuoden paras sija: #{{position}}",
+        "rival": "Vuoden kilpakumppani",
+        "rival_record": "voitot – tappiot",
+        "years_on_playhex_one": "{{count}} vuosi PlayHexissä",
+        "years_on_playhex_other": "{{count}} vuotta PlayHexissä",
+        "games_1v1_one": "1v1-peli",
+        "games_1v1_other": "1v1-peliä",
+        "bot_games_one": "peli botteja vastaan",
+        "bot_games_other": "peliä botteja vastaan",
+        "active_days_one": "aktiivinen päivä",
+        "active_days_other": "aktiivista päivää",
+        "chat_messages_one": "chat-viesti",
+        "chat_messages_other": "chat-viestiä",
+        "ranked_wins_one": "rankattu voitto",
+        "ranked_wins_other": "rankattua voittoa",
+        "tournaments_played_one": "pelattu turnaus",
+        "tournaments_played_other": "pelattua turnausta",
+        "tournament_matches_won_out_of_one": "voitettu turnausottelu / {{total}}",
+        "tournament_matches_won_out_of_other": "voitettua turnausottelua / {{total}}",
+        "ladder_defenses_one": "valtaistuimen puolustus",
+        "ladder_defenses_other": "valtaistuimen puolustusta",
+        "moves_played_one": "pelattu siirto",
+        "moves_played_other": "pelattua siirtoa",
+        "distinct_opponents_one": "eri vastustaja",
+        "distinct_opponents_other": "eri vastustajaa",
+        "ladder_challenges_won_one": "voitto / {{total}}",
+        "ladder_challenges_won_other": "voittoa / {{total}}",
+        "month_games_one": "peli",
+        "month_games_other": "peliä",
+        "rank_ordinal_other": "{{count}}."
+    }
 }

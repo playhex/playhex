@@ -925,7 +925,11 @@
         "help_how_setup": "摆棋模式可以在棋盘上添加标记，并自由编辑局面",
         "help_how_file": "保存你的研究（Ctrl+S），分享它，或导出为 SGF",
         "help_dismiss": "知道了，不再显示",
-        "study_nodes_other": "{{count}} 个节点"
+        "study_nodes_other": "{{count}} 个节点",
+        "analyze_together": "一起分析",
+        "tab_ai": "AI",
+        "ai_enabled": "AI 分析",
+        "ai_description": "由 AI 引擎计算的胜率和最佳着法。默认关闭：启用后即可使用 AI。"
     },
     "player_menu": {
         "open_menu": "打开玩家菜单",
@@ -1109,7 +1113,8 @@
         "challenge_same_target": "再次向该玩家发起挑战",
         "analyze_position": "分析局面",
         "channel_slow_mode": "慢速模式",
-        "create_hexplorer_study": "创建 Hexplorer 研究"
+        "create_hexplorer_study": "创建 Hexplorer 研究",
+        "hexplorer_live_invite": "邀请玩家在 Hexplorer 中分析"
     },
     "head_to_head": "交手记录",
     "never_played_together": "你们还没有对局记录。",
@@ -1892,6 +1897,14 @@
             "offline_access": {
                 "title": "保持连接",
                 "description": "在你不使用应用时保持访问权限。"
+            },
+            "read_profile": {
+                "title": "查看你的个人资料",
+                "description": "你的公开资料：昵称、头像、国家、评分..."
+            },
+            "read_ai-worker-keys": {
+                "title": "查看你的 AI 工作节点密钥",
+                "description": "用于以你的密钥运行 AI 工作节点。"
             }
         },
         "check_device_code": "请确认此代码与你设备上显示的代码一致："
@@ -2045,8 +2058,19 @@
             "not_a_player": "你不是此对局的玩家。",
             "invalid_data": "数据无效。",
             "illegal_move": "这一手不能下。",
-            "study_required": "请先将分析保存为研究。"
-        }
+            "study_required": "请先将分析保存为研究。",
+            "not_editor": "你无法编辑此分析。",
+            "not_streaming": "请先开始直播。"
+        },
+        "editors": "共同分析者",
+        "editors_description": "受邀玩家可以和你一起编辑分析：下棋、在树中导航，他们的光标对所有人可见。AI 分析仍归你所有，他们会像观众一样看到它。",
+        "invite_editor": "邀请",
+        "invite_editor_placeholder": "邀请玩家",
+        "remove_editor": "移除",
+        "co_analyzing": "你正在共同分析",
+        "leave_editing": "停止编辑",
+        "editor_invitation_toast": "{{pseudo}} 邀请你在 Hexplorer 中一起分析。",
+        "editor_invitation_open": "加入"
     },
     "social_preview": {
         "default_description": "在线玩 Hex 棋盘游戏，与其他玩家或 AI 对战。比赛、谜题、对局分析。",
@@ -2198,10 +2222,23 @@
             "cijm_2026": {
                 "title": "Hex 比赛 – 巴黎 2026",
                 "description": "2026 年 5 月 24 日（星期日），在巴黎圣叙尔皮斯广场的文化与数学游戏博览会举办巨型 Hex 比赛。免费，面向所有水平，8 岁以上。"
+            },
+            "katahex": {
+                "title": "KataHex",
+                "description": "KataHex，最强的 Hex AI，由 HZY 开发。下载 KataHex 神经网络模型。"
             }
         },
         "n_days_other": "{{count}} 天",
-        "n_hours_other": "{{count}} 小时"
+        "n_hours_other": "{{count}} 小时",
+        "retrospective": {
+            "title": "{{player}} 的 {{year}} 年度回顾",
+            "description": "{{player}} 在 PlayHex 的一年：{{games}} 局对局，实时对局 {{duration}}。",
+            "description_tournament": "{{player}} 在 PlayHex 的一年：{{games}} 局对局，实时对局 {{duration}}，最佳锦标赛：{{tournament}}（第 {{rank}} 名）。",
+            "image_alt": "{{player}} 在 PlayHex 的 {{year}} 年度回顾",
+            "games": "1v1 对局",
+            "live_play": "实时对局",
+            "active_days": "活跃天数"
+        }
     },
     "game_outcome": {
         "path": "连通",
@@ -2232,5 +2269,101 @@
         "week": "周",
         "month": "月"
     },
-    "n_games_found_other": "找到 {{count}} 局对局。"
+    "n_games_found_other": "找到 {{count}} 局对局。",
+    "y_hex_description": "来玩 Y，一款与 Hex 非常相似的游戏：在三角形棋盘上，连接全部三条边即可获胜。",
+    "puzzle_royale_description": "实时一起解谜题：在时间耗尽前找到制胜一手，坚持到最后的人获胜。",
+    "another_experiment": "又一个实验…",
+    "matiks_welcome": {
+        "title": "欢迎 Matiks 玩家！👋",
+        "description": "我们为你制作了 Matiks 配色的棋盘主题 :D",
+        "enable": "启用",
+        "disable": "取消"
+    },
+    "hex_experiments": {
+        "title": "Hex 实验室",
+        "intro": "围绕 Hex 的实验性应用，使用你的 PlayHex 账号。快来试试并告诉我们你的反馈！"
+    },
+    "game_player_vs_player": "对局 {{ red }} 对 {{ blue }}",
+    "open_challenge": "公开挑战",
+    "retrospective": {
+        "title": "{{year}} 年度回顾",
+        "title_of": "{{player}} 的 {{year}} 年度回顾",
+        "list_title": "年度回顾",
+        "list_title_of": "{{player}} 的年度回顾",
+        "list_empty": "还没有年度回顾。你在 PlayHex 的年度回顾会在每年年初发布。",
+        "not_found": "该年度回顾不存在，或尚未发布。",
+        "share": "分享",
+        "link_copied": "链接已复制！",
+        "share_private_note": "该年度回顾是私密的：只有你分享链接的人才能看到。",
+        "all_retrospectives": "全部年度回顾",
+        "top_percent": "前 {{percent}}%",
+        "vs_year": "（{{year}} 年）",
+        "trend_up": "高于 {{year}} 年",
+        "trend_down": "低于 {{year}} 年",
+        "trend_same": "与 {{year}} 年持平",
+        "duration_hours_minutes": "{{hours}} 小时 {{minutes}} 分",
+        "duration_minutes": "{{minutes}} 分",
+        "section": {
+            "activity": "活跃度",
+            "level": "水平",
+            "competition": "竞技",
+            "game_of_the_year": "年度对局",
+            "blunder": "年度败着",
+            "challenges": "{{year}} 年挑战",
+            "strongest_opponent": "击败的最强对手",
+            "social": "社交",
+            "calendar": "你的一年，逐月回顾"
+        },
+        "live_play_time": "实时对局时长",
+        "live_thinking_time": "思考着法的时间",
+        "rating": "年末评分",
+        "rating_rank_explain": "与其他评分已稳定的活跃玩家相比。",
+        "accuracy": "准确度",
+        "accuracy_explain": "在你已分析的 {{count}} 局排名赛中，你每一手平均保持的胜率。",
+        "best_tournaments": "最佳锦标赛",
+        "rank_out_of": "{{count}} 人中排 {{rank}}",
+        "ladder_best_position": "最佳排名",
+        "game_context_tournament": "锦标赛",
+        "game_context_round": "第 {{round}} 轮",
+        "game_context_ladder": "{{ladder}}，争夺第 {{place}} 位的对局",
+        "victory": "胜利",
+        "review_game": "复盘对局",
+        "blunder_context": "你在这局对阵 {player} 的对局中一直占优，直到…",
+        "blunder_description": "{{move}}，让你输掉对局的一手。",
+        "blunder_best_move": "最佳着法是 {{move}}。",
+        "challenge": {
+            "tournament_podium": "登上锦标赛领奖台",
+            "tournament_win": "赢得一场锦标赛",
+            "beat_bot": "击败 {{bot}}",
+            "ladder_king": "成为山丘之王",
+            "ladder_king_female": "成为山丘女王",
+            "ladder_reclaim": "夺回本该属于你的王座",
+            "ladder_defenses_other": "守住王座 {{count}} 次"
+        },
+        "lobby_card_title": "你的 {{year}} 年度回顾已发布！",
+        "lobby_card_description": "对局、锦标赛、进步… 来看看你在 PlayHex 的一年。",
+        "lobby_card_button": "查看我的年度回顾",
+        "duration_days_hours": "{{days}} 天 {{hours}} 小时",
+        "strongest_opponent_explain": "排名赛中，按其当前评分。",
+        "ladder_best_win_streak": "最长连胜",
+        "ladder_time_as_king": "称王时长",
+        "ladder_time_as_king_female": "称后时长",
+        "calendar_ladder_best_position": "年度最佳排名：第 {{position}} 位",
+        "rival": "年度宿敌",
+        "rival_record": "胜 – 负",
+        "years_on_playhex_other": "加入 PlayHex {{count}} 年",
+        "games_1v1_other": "1v1 对局",
+        "bot_games_other": "人机对局",
+        "active_days_other": "活跃天数",
+        "chat_messages_other": "聊天消息",
+        "ranked_wins_other": "排名赛胜局",
+        "tournaments_played_other": "参加的锦标赛",
+        "tournament_matches_won_out_of_other": "锦标赛比赛胜场（共 {{total}} 场）",
+        "ladder_defenses_other": "王座防守",
+        "moves_played_other": "下出的着法",
+        "distinct_opponents_other": "不同的对手",
+        "ladder_challenges_won_other": "胜局（共 {{total}} 局）",
+        "month_games_other": "局",
+        "rank_ordinal_other": "第 {{count}} 名"
+    }
 }

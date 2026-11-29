@@ -981,7 +981,11 @@
         "help_dismiss": "Понятно, больше не показывать",
         "study_nodes_one": "{{count}} узел",
         "study_nodes_few": "{{count}} узла",
-        "study_nodes_many": "{{count}} узлов"
+        "study_nodes_many": "{{count}} узлов",
+        "analyze_together": "Анализировать вместе",
+        "tab_ai": "ИИ",
+        "ai_enabled": "Анализ ИИ",
+        "ai_description": "Вероятность победы и лучшие ходы, рассчитанные движком ИИ. По умолчанию выключено: включите, чтобы использовать ИИ."
     },
     "player_menu": {
         "open_menu": "Открыть меню игрока",
@@ -1175,7 +1179,8 @@
         "challenge_same_target": "повторный вызов этого игрока",
         "analyze_position": "анализ позиций",
         "channel_slow_mode": "медленный режим",
-        "create_hexplorer_study": "создание исследований Hexplorer"
+        "create_hexplorer_study": "создание исследований Hexplorer",
+        "hexplorer_live_invite": "приглашение игроков к анализу в Hexplorer"
     },
     "head_to_head": "Личные встречи",
     "never_played_together": "Вы ещё ни разу не играли против этого игрока.",
@@ -2012,6 +2017,14 @@
             "offline_access": {
                 "title": "Оставаться на связи",
                 "description": "Сохранять доступ, пока вы не используете приложение."
+            },
+            "read_profile": {
+                "title": "Просмотр вашего профиля",
+                "description": "Ваш публичный профиль: никнейм, аватар, страна, рейтинг..."
+            },
+            "read_ai-worker-keys": {
+                "title": "Просмотр ваших ключей воркеров ИИ",
+                "description": "Чтобы запускать воркер ИИ с вашими ключами."
             }
         },
         "check_device_code": "Убедитесь, что этот код совпадает с кодом, отображаемым на вашем устройстве:"
@@ -2169,8 +2182,19 @@
             "not_a_player": "Вы не участвуете в этой партии.",
             "invalid_data": "Некорректные данные.",
             "illegal_move": "Этот ход невозможен.",
-            "study_required": "Сначала сохраните анализ как исследование."
-        }
+            "study_required": "Сначала сохраните анализ как исследование.",
+            "not_editor": "Вы не можете редактировать этот анализ.",
+            "not_streaming": "Сначала запустите трансляцию."
+        },
+        "editors": "Соаналитики",
+        "editors_description": "Приглашённые игроки могут редактировать анализ вместе с вами: делать ходы, перемещаться по дереву, а их курсор виден всем. Анализ ИИ остаётся вашим, они видят его как зрители.",
+        "invite_editor": "Пригласить",
+        "invite_editor_placeholder": "Пригласить игрока",
+        "remove_editor": "Убрать",
+        "co_analyzing": "Вы участвуете в совместном анализе",
+        "leave_editing": "Прекратить редактирование",
+        "editor_invitation_toast": "{{pseudo}} приглашает вас проанализировать вместе в Hexplorer.",
+        "editor_invitation_open": "Присоединиться"
     },
     "social_preview": {
         "default_description": "Играйте в настольную игру Hex онлайн против других игроков или ИИ. Турниры, задачи, анализ партий.",
@@ -2339,6 +2363,10 @@
             "cijm_2026": {
                 "title": "Турнир по Hex – Париж 2026",
                 "description": "Гигантский турнир по Hex в воскресенье, 24 мая 2026 года, на фестивале «Культура и математические игры», площадь Сен-Сюльпис, Париж. Бесплатно, все уровни, с 8 лет."
+            },
+            "katahex": {
+                "title": "KataHex",
+                "description": "KataHex — сильнейший ИИ для Hex, созданный HZY. Скачайте модели нейросети KataHex."
             }
         },
         "n_days_one": "{{count}} день",
@@ -2346,7 +2374,16 @@
         "n_days_many": "{{count}} дней",
         "n_hours_one": "{{count}} час",
         "n_hours_few": "{{count}} часа",
-        "n_hours_many": "{{count}} часов"
+        "n_hours_many": "{{count}} часов",
+        "retrospective": {
+            "title": "{{player}}: итоги {{year}} года",
+            "description": "{{player}}: год на PlayHex — партий: {{games}}, игры в реальном времени: {{duration}}.",
+            "description_tournament": "{{player}}: год на PlayHex — партий: {{games}}, игры в реальном времени: {{duration}}, лучший турнир: {{tournament}} (#{{rank}}).",
+            "image_alt": "{{player}}: итоги {{year}} года на PlayHex",
+            "games": "партий 1v1",
+            "live_play": "игры в реальном времени",
+            "active_days": "активных дней"
+        }
     },
     "game_outcome": {
         "path": "Соединение",
@@ -2379,5 +2416,129 @@
     },
     "n_games_found_one": "Найдена {{count}} партия.",
     "n_games_found_few": "Найдено {{count}} партии.",
-    "n_games_found_many": "Найдено {{count}} партий."
+    "n_games_found_many": "Найдено {{count}} партий.",
+    "y_hex_description": "Играйте в Y — игру, очень похожую на Hex: на треугольном поле соедините все три стороны, чтобы победить.",
+    "puzzle_royale_description": "Решайте задачи вместе в реальном времени: найдите выигрывающий ход, пока не вышло время. Побеждает тот, кто продержится до конца.",
+    "another_experiment": "Ещё один эксперимент…",
+    "matiks_welcome": {
+        "title": "Добро пожаловать, игроки Matiks! 👋",
+        "description": "Для вас сделана тема поля в цветах Matiks :D",
+        "enable": "Включить",
+        "disable": "Отмена"
+    },
+    "hex_experiments": {
+        "title": "Эксперименты с Hex",
+        "intro": "Экспериментальные приложения вокруг Hex с вашим аккаунтом PlayHex. Попробуйте их и поделитесь мнением!"
+    },
+    "game_player_vs_player": "Партия {{ red }} против {{ blue }}",
+    "open_challenge": "Открытый вызов",
+    "retrospective": {
+        "title": "Итоги {{year}} года",
+        "title_of": "{{player}}: итоги {{year}} года",
+        "list_title": "Итоги года",
+        "list_title_of": "{{player}}: итоги года",
+        "list_empty": "Итогов пока нет. Итоги вашего года на PlayHex публикуются в начале каждого года.",
+        "not_found": "Эти итоги не существуют или ещё не доступны.",
+        "share": "Поделиться",
+        "link_copied": "Ссылка скопирована!",
+        "share_private_note": "Эти итоги приватные: их видят только те, с кем вы поделитесь ссылкой.",
+        "all_retrospectives": "Все итоги года",
+        "top_percent": "Топ {{percent}}%",
+        "vs_year": "в {{year}} году",
+        "trend_up": "Лучше, чем в {{year}} году",
+        "trend_down": "Ниже, чем в {{year}} году",
+        "trend_same": "Как в {{year}} году",
+        "duration_hours_minutes": "{{hours}} ч {{minutes}} мин",
+        "duration_minutes": "{{minutes}} мин",
+        "section": {
+            "activity": "Активность",
+            "level": "Уровень",
+            "competition": "Соревнования",
+            "game_of_the_year": "Партия года",
+            "blunder": "Зевок года",
+            "challenges": "Цели на {{year}} год",
+            "strongest_opponent": "Самый сильный побеждённый соперник",
+            "social": "Общение",
+            "calendar": "Ваш год по месяцам"
+        },
+        "live_play_time": "игры в партиях в реальном времени",
+        "live_thinking_time": "раздумий над вашими ходами",
+        "rating": "Рейтинг на конец года",
+        "rating_rank_explain": "По сравнению с другими активными игроками с устоявшимся рейтингом.",
+        "accuracy": "Точность",
+        "accuracy_explain": "Средняя вероятность победы, сохранённая после каждого вашего хода, в проанализированных рейтинговых партиях: {{count}}.",
+        "best_tournaments": "Лучшие турниры",
+        "rank_out_of": "{{rank}} из {{count}}",
+        "ladder_best_position": "Лучшее место",
+        "game_context_tournament": "Турнир",
+        "game_context_round": "Раунд {{round}}",
+        "game_context_ladder": "{{ladder}}, партия за место №{{place}}",
+        "victory": "Победа",
+        "review_game": "Просмотреть партию",
+        "blunder_context": "Вы доминировали в этой партии против {player}, пока…",
+        "blunder_description": "{{move}} — ход, который стоил вам партии.",
+        "blunder_best_move": "Лучшим ходом был {{move}}.",
+        "challenge": {
+            "tournament_podium": "Подняться на пьедестал турнира",
+            "tournament_win": "Выиграть турнир",
+            "beat_bot": "Победить {{bot}}",
+            "ladder_king": "Стать Царём горы",
+            "ladder_king_female": "Стать Царицей горы",
+            "ladder_reclaim": "Вернуть трон, который по праву ваш",
+            "ladder_defenses_one": "Защитить трон {{count}} раз",
+            "ladder_defenses_few": "Защитить трон {{count}} раза",
+            "ladder_defenses_many": "Защитить трон {{count}} раз"
+        },
+        "lobby_card_title": "Ваши итоги {{year}} года готовы!",
+        "lobby_card_description": "Партии, турниры, прогресс… Узнайте, каким был ваш год на PlayHex.",
+        "lobby_card_button": "Посмотреть мои итоги",
+        "duration_days_hours": "{{days}} д {{hours}} ч",
+        "strongest_opponent_explain": "В рейтинговой партии, по текущему рейтингу.",
+        "ladder_best_win_streak": "Лучшая серия побед",
+        "ladder_time_as_king": "В роли Царя",
+        "ladder_time_as_king_female": "В роли Царицы",
+        "calendar_ladder_best_position": "Лучшее место за год: №{{position}}",
+        "rival": "Соперник года",
+        "rival_record": "победы – поражения",
+        "years_on_playhex_one": "{{count}} год на PlayHex",
+        "years_on_playhex_few": "{{count}} года на PlayHex",
+        "years_on_playhex_many": "{{count}} лет на PlayHex",
+        "games_1v1_one": "партия 1v1",
+        "games_1v1_few": "партии 1v1",
+        "games_1v1_many": "партий 1v1",
+        "bot_games_one": "партия против ботов",
+        "bot_games_few": "партии против ботов",
+        "bot_games_many": "партий против ботов",
+        "active_days_one": "активный день",
+        "active_days_few": "активных дня",
+        "active_days_many": "активных дней",
+        "chat_messages_one": "сообщение в чате",
+        "chat_messages_few": "сообщения в чате",
+        "chat_messages_many": "сообщений в чате",
+        "ranked_wins_one": "рейтинговая победа",
+        "ranked_wins_few": "рейтинговые победы",
+        "ranked_wins_many": "рейтинговых побед",
+        "tournaments_played_one": "сыгранный турнир",
+        "tournaments_played_few": "сыгранных турнира",
+        "tournaments_played_many": "сыгранных турниров",
+        "tournament_matches_won_out_of_one": "выигранный турнирный матч из {{total}}",
+        "tournament_matches_won_out_of_few": "выигранных турнирных матча из {{total}}",
+        "tournament_matches_won_out_of_many": "выигранных турнирных матчей из {{total}}",
+        "ladder_defenses_one": "защита трона",
+        "ladder_defenses_few": "защиты трона",
+        "ladder_defenses_many": "защит трона",
+        "moves_played_one": "сыгранный ход",
+        "moves_played_few": "сыгранных хода",
+        "moves_played_many": "сыгранных ходов",
+        "distinct_opponents_one": "соперник",
+        "distinct_opponents_few": "разных соперника",
+        "distinct_opponents_many": "разных соперников",
+        "ladder_challenges_won_one": "победа из {{total}}",
+        "ladder_challenges_won_few": "победы из {{total}}",
+        "ladder_challenges_won_many": "побед из {{total}}",
+        "month_games_one": "партия",
+        "month_games_few": "партии",
+        "month_games_many": "партий",
+        "rank_ordinal_other": "{{count}}-й"
+    }
 }

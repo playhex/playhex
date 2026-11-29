@@ -268,13 +268,15 @@ const ladderTitle = (ladderName: string): string => {
 const challengeText = (challenge: RetrospectiveChallenge): string => {
     const withLadderName = (text: string, ladderName: string) => hasSeveralLadders.value ? `${text} (${ladderName})` : text;
 
+    const context = playerGender(player.value);
+
     switch (challenge.type) {
-        case 'tournament_podium': return t('retrospective.challenge.tournament_podium');
-        case 'tournament_win': return t('retrospective.challenge.tournament_win');
-        case 'beat_bot': return t('retrospective.challenge.beat_bot', { bot: challenge.bot.pseudo });
-        case 'ladder_king': return withLadderName(t('retrospective.challenge.ladder_king', { context: playerGender(player.value) }), challenge.ladderName);
-        case 'ladder_reclaim': return withLadderName(t('retrospective.challenge.ladder_reclaim'), challenge.ladderName);
-        case 'ladder_defenses': return withLadderName(t('retrospective.challenge.ladder_defenses', { count: challenge.defenses }), challenge.ladderName);
+        case 'tournament_podium': return t('retrospective.challenge.tournament_podium', { context });
+        case 'tournament_win': return t('retrospective.challenge.tournament_win', { context });
+        case 'beat_bot': return t('retrospective.challenge.beat_bot', { bot: challenge.bot.pseudo, context });
+        case 'ladder_king': return withLadderName(t('retrospective.challenge.ladder_king', { context }), challenge.ladderName);
+        case 'ladder_reclaim': return withLadderName(t('retrospective.challenge.ladder_reclaim', { context }), challenge.ladderName);
+        case 'ladder_defenses': return withLadderName(t('retrospective.challenge.ladder_defenses', { count: challenge.defenses, context }), challenge.ladderName);
     }
 };
 
@@ -496,7 +498,7 @@ const calendarMaxGames = computed(() => Math.max(1, ...calendar.value.map(month 
                     <h2 class="retro-section-title position-relative">{{ $t('retrospective.section.blunder') }}</h2>
                     <p v-if="blunderContext" class="mb-1 position-relative">{{ blunderContext }}</p>
                     <p class="text-body-secondary mb-2 position-relative">
-                        <i18next :translation="$t('retrospective.blunder_context')">
+                        <i18next :translation="$t('retrospective.blunder_context', { context: playerGender(player) })">
                             <template #player><strong class="fs-5 text-body-emphasis">{{ retrospective.blunder.opponent.pseudo }}</strong></template>
                         </i18next>
                     </p>
@@ -682,7 +684,7 @@ const calendarMaxGames = computed(() => Math.max(1, ...calendar.value.map(month 
                     <IconShareFill /> {{ $t('retrospective.share') }}
                 </button>
                 <span v-if="copiedResult === true" class="ms-2 text-success">{{ $t('retrospective.link_copied') }}</span>
-                <p v-if="player && isMe(player)" class="small text-body-secondary mt-2 mb-0">{{ $t('retrospective.share_private_note') }}</p>
+                <p v-if="player && isMe(player)" class="small text-body-secondary mt-2 mb-0">{{ $t('retrospective.share_private_note', { context: playerGender(player) }) }}</p>
             </div>
 
             <nav v-if="player && isMe(player)" class="d-flex justify-content-center align-items-center flex-wrap gap-3 mb-3">

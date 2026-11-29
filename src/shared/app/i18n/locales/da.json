@@ -940,7 +940,11 @@
         "help_how_file": "Gem dit studie (Ctrl+S), del det eller eksportér det som SGF",
         "help_dismiss": "Forstået, vis ikke igen",
         "study_nodes_one": "{{count}} knude",
-        "study_nodes_other": "{{count}} knuder"
+        "study_nodes_other": "{{count}} knuder",
+        "analyze_together": "Analysér sammen",
+        "tab_ai": "AI",
+        "ai_enabled": "AI-analyse",
+        "ai_description": "Vinderprocent og bedste træk beregnet af en AI-motor. Deaktiveret som standard: aktivér den for at bruge AI."
     },
     "player_menu": {
         "open_menu": "Åbn spillermenu",
@@ -1128,7 +1132,8 @@
         "challenge_same_target": "udfordre denne spiller igen",
         "analyze_position": "analysere positioner",
         "channel_slow_mode": "langsom tilstand",
-        "create_hexplorer_study": "oprettelse af Hexplorer-studier"
+        "create_hexplorer_study": "oprettelse af Hexplorer-studier",
+        "hexplorer_live_invite": "invitere spillere til at analysere i Hexplorer"
     },
     "head_to_head": "Indbyrdes",
     "never_played_together": "Du har endnu ikke spillet mod denne spiller.",
@@ -1920,6 +1925,14 @@
             "offline_access": {
                 "title": "Forblive forbundet",
                 "description": "Bevare adgang, mens du ikke bruger applikationen."
+            },
+            "read_profile": {
+                "title": "Se din profil",
+                "description": "Din offentlige profil: brugernavn, avatar, land, bedømmelse..."
+            },
+            "read_ai-worker-keys": {
+                "title": "Se dine AI-worker-nøgler",
+                "description": "For at køre en AI-worker med dine nøgler."
             }
         },
         "check_device_code": "Kontrollér, at denne kode svarer til den, der vises på din enhed:"
@@ -2075,8 +2088,19 @@
             "not_a_player": "Du spiller ikke i dette parti.",
             "invalid_data": "Ugyldige data.",
             "illegal_move": "Dette træk kan ikke spilles.",
-            "study_required": "Gem først analysen som et studie."
-        }
+            "study_required": "Gem først analysen som et studie.",
+            "not_editor": "Du kan ikke redigere denne analyse.",
+            "not_streaming": "Start streamen først."
+        },
+        "editors": "Medanalytikere",
+        "editors_description": "Inviterede spillere kan redigere analysen sammen med dig: spille træk, navigere i træet, og deres markør er synlig for alle. AI-analysen forbliver din, de ser den ligesom tilskuere.",
+        "invite_editor": "Invitér",
+        "invite_editor_placeholder": "Invitér en spiller",
+        "remove_editor": "Fjern",
+        "co_analyzing": "Du analyserer med",
+        "leave_editing": "Stop redigering",
+        "editor_invitation_toast": "{{pseudo}} inviterer dig til at analysere sammen i Hexplorer.",
+        "editor_invitation_open": "Deltag"
     },
     "social_preview": {
         "default_description": "Spil brætspillet Hex online mod andre spillere eller AI. Turneringer, opgaver, partianalyse.",
@@ -2237,12 +2261,25 @@
             "cijm_2026": {
                 "title": "Hex-turnering – Paris 2026",
                 "description": "Kæmpe Hex-turnering søndag den 24. maj 2026 på Salon Culture & Jeux Mathématiques, Place Saint-Sulpice, Paris. Gratis, alle niveauer, fra 8 år."
+            },
+            "katahex": {
+                "title": "KataHex",
+                "description": "KataHex, den stærkeste Hex-AI, skabt af HZY. Download KataHex' neurale netværksmodeller."
             }
         },
         "n_days_one": "{{count}} dag",
         "n_days_other": "{{count}} dage",
         "n_hours_one": "{{count}} time",
-        "n_hours_other": "{{count}} timer"
+        "n_hours_other": "{{count}} timer",
+        "retrospective": {
+            "title": "{{player}}s år {{year}}",
+            "description": "{{player}}s år på PlayHex: {{games}} partier, {{duration}} livespil.",
+            "description_tournament": "{{player}}s år på PlayHex: {{games}} partier, {{duration}} livespil, bedste turnering: {{tournament}} (#{{rank}}).",
+            "image_alt": "{{player}}s år {{year}} på PlayHex",
+            "games": "1v1-partier",
+            "live_play": "livespil",
+            "active_days": "aktive dage"
+        }
     },
     "game_outcome": {
         "path": "Forbindelse",
@@ -2274,5 +2311,115 @@
         "month": "Måned"
     },
     "n_games_found_one": "{{count}} parti fundet.",
-    "n_games_found_other": "{{count}} partier fundet."
+    "n_games_found_other": "{{count}} partier fundet.",
+    "y_hex_description": "Spil Y, et spil, der minder meget om Hex: på et trekantet bræt skal du forbinde alle tre sider for at vinde.",
+    "puzzle_royale_description": "Løs opgaver sammen i realtid: find vindertrækket, før tiden løber ud. Den sidste tilbage vinder.",
+    "another_experiment": "Endnu et eksperiment…",
+    "matiks_welcome": {
+        "title": "Velkommen, Matiks-spillere! 👋",
+        "description": "Et brættema er lavet til dig, i Matiks' farver :D",
+        "enable": "Aktivér",
+        "disable": "Annuller"
+    },
+    "hex_experiments": {
+        "title": "Hex-eksperimenter",
+        "intro": "Eksperimentelle apps omkring Hex, med din PlayHex-konto. Prøv dem, og giv os din feedback!"
+    },
+    "game_player_vs_player": "Parti {{ red }} mod {{ blue }}",
+    "open_challenge": "Åben udfordring",
+    "retrospective": {
+        "title": "Året {{year}}",
+        "title_of": "{{player}}s år {{year}}",
+        "list_title": "Årsoversigter",
+        "list_title_of": "{{player}}s årsoversigter",
+        "list_empty": "Ingen årsoversigt endnu. En oversigt over dit år på PlayHex udgives i starten af hvert år.",
+        "not_found": "Denne årsoversigt findes ikke, eller er ikke tilgængelig endnu.",
+        "share": "Del",
+        "link_copied": "Link kopieret!",
+        "share_private_note": "Denne årsoversigt er privat: kun personer, du deler linket med, kan se den.",
+        "all_retrospectives": "Alle årsoversigter",
+        "top_percent": "Top {{percent}} %",
+        "vs_year": "i {{year}}",
+        "trend_up": "Bedre end i {{year}}",
+        "trend_down": "Lavere end i {{year}}",
+        "trend_same": "Samme som i {{year}}",
+        "duration_hours_minutes": "{{hours}} t {{minutes}} min",
+        "duration_minutes": "{{minutes}} min",
+        "section": {
+            "activity": "Aktivitet",
+            "level": "Niveau",
+            "competition": "Konkurrence",
+            "game_of_the_year": "Årets parti",
+            "blunder": "Årets brøler",
+            "challenges": "Udfordringer for {{year}}",
+            "strongest_opponent": "Stærkeste besejrede modstander",
+            "social": "Socialt",
+            "calendar": "Dit år, måned for måned"
+        },
+        "live_play_time": "spillet i livepartier",
+        "live_thinking_time": "brugt på at tænke over dine træk",
+        "rating": "Bedømmelse ved årets udgang",
+        "rating_rank_explain": "Sammenlignet med andre aktive spillere med en etableret bedømmelse.",
+        "accuracy": "Præcision",
+        "accuracy_explain": "Vinderprocent bevaret i gennemsnit ved hvert af dine træk, i dine {{count}} analyserede ranglistede partier.",
+        "best_tournaments": "Bedste turneringer",
+        "rank_out_of": "{{rank}} ud af {{count}}",
+        "ladder_best_position": "Bedste placering",
+        "game_context_tournament": "Turnering",
+        "game_context_round": "Runde {{round}}",
+        "game_context_ladder": "{{ladder}}, parti om plads #{{place}}",
+        "victory": "Sejr",
+        "review_game": "Gennemse partiet",
+        "blunder_context": "Du dominerede dette parti mod {player}, indtil…",
+        "blunder_description": "{{move}}, trækket der kostede dig partiet.",
+        "blunder_best_move": "Det bedste træk var {{move}}.",
+        "challenge": {
+            "tournament_podium": "Kom på podiet i en turnering",
+            "tournament_win": "Vind en turnering",
+            "beat_bot": "Slå {{bot}}",
+            "ladder_king": "Bliv Bakkens konge",
+            "ladder_king_female": "Bliv Bakkens dronning",
+            "ladder_reclaim": "Generobr den trone, der retmæssigt er din",
+            "ladder_defenses_one": "Forsvar din trone {{count}} gang",
+            "ladder_defenses_other": "Forsvar din trone {{count}} gange"
+        },
+        "lobby_card_title": "Dit år {{year}} på PlayHex er klar!",
+        "lobby_card_description": "Partier, turneringer, fremskridt… Opdag dit år på PlayHex.",
+        "lobby_card_button": "Se min årsoversigt",
+        "duration_days_hours": "{{days}} d {{hours}} t",
+        "strongest_opponent_explain": "I et ranglistet parti, efter nuværende bedømmelse.",
+        "ladder_best_win_streak": "Bedste sejrsstime",
+        "ladder_time_as_king": "Som konge",
+        "ladder_time_as_king_female": "Som dronning",
+        "calendar_ladder_best_position": "Årets bedste placering: #{{position}}",
+        "rival": "Årets rival",
+        "rival_record": "sejre – nederlag",
+        "years_on_playhex_one": "{{count}} år på PlayHex",
+        "years_on_playhex_other": "{{count}} år på PlayHex",
+        "games_1v1_one": "1v1-parti",
+        "games_1v1_other": "1v1-partier",
+        "bot_games_one": "parti mod bots",
+        "bot_games_other": "partier mod bots",
+        "active_days_one": "aktiv dag",
+        "active_days_other": "aktive dage",
+        "chat_messages_one": "chatbesked",
+        "chat_messages_other": "chatbeskeder",
+        "ranked_wins_one": "ranglistet sejr",
+        "ranked_wins_other": "ranglistede sejre",
+        "tournaments_played_one": "spillet turnering",
+        "tournaments_played_other": "spillede turneringer",
+        "tournament_matches_won_out_of_one": "vundet turneringskamp ud af {{total}}",
+        "tournament_matches_won_out_of_other": "vundne turneringskampe ud af {{total}}",
+        "ladder_defenses_one": "forsvar af tronen",
+        "ladder_defenses_other": "forsvar af tronen",
+        "moves_played_one": "spillet træk",
+        "moves_played_other": "spillede træk",
+        "distinct_opponents_one": "forskellig modstander",
+        "distinct_opponents_other": "forskellige modstandere",
+        "ladder_challenges_won_one": "sejr ud af {{total}}",
+        "ladder_challenges_won_other": "sejre ud af {{total}}",
+        "month_games_one": "parti",
+        "month_games_other": "partier",
+        "rank_ordinal_other": "{{count}}."
+    }
 }

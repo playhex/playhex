@@ -13,11 +13,11 @@ const resources = Object.fromEntries(['en', 'fr'].map(locale => [locale, {
 
 describe('player pronouns', () => {
     it('maps declared pronouns and old or absent player data to grammatical contexts', () => {
-        assert.deepStrictEqual(playerPronouns.map(pronouns => playerGender({ pronouns })), ['male', 'female', 'other']);
-        assert.strictEqual(playerGender({ pronouns: null }), 'other');
-        assert.strictEqual(playerGender(), 'other');
-        assert.strictEqual(playerGender(null), 'other');
-        assert.strictEqual(playerGender(new Player()), 'other');
+        assert.deepStrictEqual(playerPronouns.map(pronouns => playerGender({ pronouns })), ['male', 'female', undefined]);
+        assert.strictEqual(playerGender({ pronouns: null }), undefined);
+        assert.strictEqual(playerGender(), undefined);
+        assert.strictEqual(playerGender(null), undefined);
+        assert.strictEqual(playerGender(new Player()), undefined);
     });
 
     it('exposes pronouns wherever public players are serialized', () => {
@@ -108,12 +108,12 @@ describe('player pronouns', () => {
         assert.strictEqual(i18n.t('tournament_unsubscribe', { context: 'female' }), 'Je ne suis plus intéressée.');
         assert.strictEqual(i18n.t('tournament_subscription.subscribed', { context: 'female' }), 'Vous êtes intéressée');
         assert.strictEqual(i18n.t('ladder.nobody_to_challenge', { context: 'female' }), 'Personne à défier : vous êtes la Reine !');
-        assert.strictEqual(i18n.t('ladder.nobody_to_challenge', { context: 'other' }), 'Personne à défier : vous êtes le Roi !');
+        assert.strictEqual(i18n.t('ladder.nobody_to_challenge', { context: undefined }), 'Personne à défier : vous êtes le Roi !');
         await i18n.changeLanguage('en');
         assert.strictEqual(i18n.t('i_play.first', { context: 'female' }), 'First');
         assert.strictEqual(i18n.t('undo.player_wants_to_takeback', { player: 'Alex', context: 'female' }), 'Alex wants to take back her move');
         assert.strictEqual(i18n.t('undo.player_wants_to_takeback', { player: 'Alex', context: 'male' }), 'Alex wants to take back his move');
-        assert.strictEqual(i18n.t('undo.player_wants_to_takeback', { player: 'Alex', context: 'other' }), 'Alex wants to take back their move');
+        assert.strictEqual(i18n.t('undo.player_wants_to_takeback', { player: 'Alex', context: undefined }), 'Alex wants to take back their move');
     });
 
     it('keeps confirmation wording with masculine, feminine and inclusive agreements', async () => {
@@ -159,12 +159,12 @@ describe('player pronouns', () => {
         await i18n.init({ lng: 'fr', resources });
         assert.strictEqual(i18n.t('ladder.notification.challenge', { player: 'Alex', context: 'female' }), 'Alex vous a défiée au Roi de la colline !');
         assert.strictEqual(i18n.t('ladder.event.cheat', { player: 'Alex', opponent: 'Sam', context: 'female' }), 'Alex a été renvoyée tout en bas pour triche, partie contre Sam annulée');
-        for (const context of ['male', 'female', 'other']) {
+        for (const context of ['male', 'female', undefined]) {
             assert.strictEqual(i18n.t('undo.player_takeback_his_move', { player: 'Alex', context }), 'Alex a repris son coup.');
         }
         assert.strictEqual(i18n.t('player_loses_reason.forfeit', { context: 'female' }), '{player} est déclarée forfait.');
-        assert.strictEqual(i18n.t('player_loses_reason.forfeit', { context: 'other' }), '{player} est déclaré(e) forfait.');
+        assert.strictEqual(i18n.t('player_loses_reason.forfeit', { context: undefined }), '{player} est déclaré(e) forfait.');
         assert.strictEqual(i18n.t('social_preview.player.title', { player: 'Alex', context: 'female' }), 'Alex, joueuse de Hex');
-        assert.strictEqual(i18n.t('social_preview.player.title', { player: 'Alex', context: 'other' }), 'Alex, joueur(se) de Hex');
+        assert.strictEqual(i18n.t('social_preview.player.title', { player: 'Alex', context: undefined }), 'Alex, joueur(se) de Hex');
     });
 });

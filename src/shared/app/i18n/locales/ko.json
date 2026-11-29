@@ -925,7 +925,11 @@
         "help_how_setup": "배치 모드에서는 판에 표시를 추가하고 국면을 자유롭게 편집할 수 있습니다",
         "help_how_file": "연구를 저장(Ctrl+S)하거나, 공유하거나, SGF로 내보내세요",
         "help_dismiss": "알겠습니다, 다시 표시하지 않기",
-        "study_nodes_other": "노드 {{count}}개"
+        "study_nodes_other": "노드 {{count}}개",
+        "analyze_together": "함께 분석하기",
+        "tab_ai": "AI",
+        "ai_enabled": "AI 분석",
+        "ai_description": "AI 엔진이 계산한 승률과 최선의 수입니다. 기본적으로 꺼져 있습니다: AI를 사용하려면 켜세요."
     },
     "player_menu": {
         "open_menu": "플레이어 메뉴 열기",
@@ -1109,7 +1113,8 @@
         "challenge_same_target": "이 플레이어에게 다시 도전",
         "analyze_position": "포지션 분석",
         "channel_slow_mode": "슬로 모드",
-        "create_hexplorer_study": "Hexplorer 연구 만들기"
+        "create_hexplorer_study": "Hexplorer 연구 만들기",
+        "hexplorer_live_invite": "Hexplorer 분석에 플레이어 초대하기"
     },
     "head_to_head": "상대 전적",
     "never_played_together": "아직 이 플레이어와 대전한 적이 없습니다.",
@@ -1892,6 +1897,14 @@
             "offline_access": {
                 "title": "연결 유지",
                 "description": "애플리케이션을 사용하지 않는 동안에도 접근을 유지합니다."
+            },
+            "read_profile": {
+                "title": "프로필 보기",
+                "description": "공개 프로필: 닉네임, 아바타, 국가, 평점..."
+            },
+            "read_ai-worker-keys": {
+                "title": "AI 워커 키 보기",
+                "description": "내 키로 AI 워커를 실행하기 위해."
             }
         },
         "check_device_code": "이 코드가 기기에 표시된 코드와 일치하는지 확인하세요:"
@@ -2045,8 +2058,19 @@
             "not_a_player": "이 대국의 플레이어가 아닙니다.",
             "invalid_data": "잘못된 데이터입니다.",
             "illegal_move": "이 수는 둘 수 없습니다.",
-            "study_required": "먼저 분석을 연구로 저장하세요."
-        }
+            "study_required": "먼저 분석을 연구로 저장하세요.",
+            "not_editor": "이 분석을 편집할 수 없습니다.",
+            "not_streaming": "먼저 방송을 시작하세요."
+        },
+        "editors": "공동 분석자",
+        "editors_description": "초대된 플레이어는 나와 함께 분석을 편집할 수 있습니다: 수를 두고, 트리를 탐색하며, 커서가 모두에게 표시됩니다. AI 분석은 내 것으로 유지되며, 초대된 플레이어는 관전자처럼 봅니다.",
+        "invite_editor": "초대",
+        "invite_editor_placeholder": "플레이어 초대",
+        "remove_editor": "제거",
+        "co_analyzing": "공동 분석 중입니다",
+        "leave_editing": "편집 그만하기",
+        "editor_invitation_toast": "{{pseudo}}님이 Hexplorer에서 함께 분석하자고 초대했습니다.",
+        "editor_invitation_open": "참여"
     },
     "social_preview": {
         "default_description": "보드게임 Hex를 온라인에서 다른 플레이어나 AI와 즐기세요. 대회, 퍼즐, 대국 분석.",
@@ -2199,10 +2223,23 @@
             "cijm_2026": {
                 "title": "Hex 대회 – 파리 2026",
                 "description": "2026년 5월 24일 일요일, 파리 생쉴피스 광장의 '문화와 수학 게임 박람회'에서 열리는 대형 Hex 대회. 무료, 모든 레벨, 8세 이상."
+            },
+            "katahex": {
+                "title": "KataHex",
+                "description": "HZY가 만든 가장 강한 Hex AI, KataHex. KataHex 신경망 모델을 다운로드하세요."
             }
         },
         "n_days_other": "{{count}}일",
-        "n_hours_other": "{{count}}시간"
+        "n_hours_other": "{{count}}시간",
+        "retrospective": {
+            "title": "{{player}}님의 {{year}}년 돌아보기",
+            "description": "PlayHex에서 {{player}}님의 한 해: {{games}}판, 실시간 대국 {{duration}}.",
+            "description_tournament": "PlayHex에서 {{player}}님의 한 해: {{games}}판, 실시간 대국 {{duration}}, 최고의 토너먼트: {{tournament}} ({{rank}}위).",
+            "image_alt": "PlayHex에서 {{player}}님의 {{year}}년 돌아보기",
+            "games": "1대1 대국",
+            "live_play": "실시간 대국",
+            "active_days": "활동한 날"
+        }
     },
     "game_outcome": {
         "path": "연결",
@@ -2233,5 +2270,101 @@
         "week": "주",
         "month": "월"
     },
-    "n_games_found_other": "대국 {{count}}개를 찾았습니다."
+    "n_games_found_other": "대국 {{count}}개를 찾았습니다.",
+    "y_hex_description": "Hex와 매우 비슷한 게임 Y를 플레이하세요: 삼각형 보드에서 세 변을 모두 연결하면 승리합니다.",
+    "puzzle_royale_description": "실시간으로 함께 퍼즐을 풀어 보세요: 시간이 다 되기 전에 이기는 수를 찾고, 마지막까지 남은 사람이 승리합니다.",
+    "another_experiment": "또 하나의 실험…",
+    "matiks_welcome": {
+        "title": "Matiks 플레이어 여러분, 환영합니다! 👋",
+        "description": "Matiks 색상으로 보드 테마를 만들었습니다 :D",
+        "enable": "켜기",
+        "disable": "취소"
+    },
+    "hex_experiments": {
+        "title": "Hex 실험실",
+        "intro": "PlayHex 계정으로 사용하는 Hex 관련 실험적인 앱입니다. 사용해 보고 의견을 들려주세요!"
+    },
+    "game_player_vs_player": "대국 {{ red }} vs {{ blue }}",
+    "open_challenge": "공개 도전",
+    "retrospective": {
+        "title": "{{year}}년 돌아보기",
+        "title_of": "{{player}}님의 {{year}}년 돌아보기",
+        "list_title": "한 해 돌아보기",
+        "list_title_of": "{{player}}님의 한 해 돌아보기",
+        "list_empty": "아직 돌아보기가 없습니다. PlayHex에서의 한 해 돌아보기는 매년 초에 공개됩니다.",
+        "not_found": "이 돌아보기는 존재하지 않거나 아직 공개되지 않았습니다.",
+        "share": "공유",
+        "link_copied": "링크를 복사했습니다!",
+        "share_private_note": "이 돌아보기는 비공개입니다: 링크를 공유받은 사람만 볼 수 있습니다.",
+        "all_retrospectives": "모든 돌아보기",
+        "top_percent": "상위 {{percent}}%",
+        "vs_year": "({{year}}년)",
+        "trend_up": "{{year}}년보다 상승",
+        "trend_down": "{{year}}년보다 하락",
+        "trend_same": "{{year}}년과 같음",
+        "duration_hours_minutes": "{{hours}}시간 {{minutes}}분",
+        "duration_minutes": "{{minutes}}분",
+        "section": {
+            "activity": "활동",
+            "level": "실력",
+            "competition": "경쟁",
+            "game_of_the_year": "올해의 대국",
+            "blunder": "올해의 악수",
+            "challenges": "{{year}}년 도전 과제",
+            "strongest_opponent": "이긴 가장 강한 상대",
+            "social": "소셜",
+            "calendar": "월별로 보는 나의 한 해"
+        },
+        "live_play_time": "실시간 대국 플레이 시간",
+        "live_thinking_time": "내 수를 고민한 시간",
+        "rating": "연말 평점",
+        "rating_rank_explain": "평점이 확정된 다른 활동 중인 플레이어와 비교한 결과입니다.",
+        "accuracy": "정확도",
+        "accuracy_explain": "분석된 랭크 대국 {{count}}판에서 내가 둔 각 수마다 평균적으로 유지한 승률입니다.",
+        "best_tournaments": "최고의 토너먼트",
+        "rank_out_of": "{{count}}명 중 {{rank}}",
+        "ladder_best_position": "최고 순위",
+        "game_context_tournament": "토너먼트",
+        "game_context_round": "{{round}}라운드",
+        "game_context_ladder": "{{ladder}}, {{place}}위 자리를 건 대국",
+        "victory": "승리",
+        "review_game": "대국 다시 보기",
+        "blunder_context": "{player}님과의 이 대국을 압도하고 있었는데…",
+        "blunder_description": "{{move}}, 대국을 지게 만든 수.",
+        "blunder_best_move": "최선의 수는 {{move}}였습니다.",
+        "challenge": {
+            "tournament_podium": "토너먼트에서 입상하기",
+            "tournament_win": "토너먼트 우승하기",
+            "beat_bot": "{{bot}} 이기기",
+            "ladder_king": "킹 오브 더 힐 되기",
+            "ladder_king_female": "퀸 오브 더 힐 되기",
+            "ladder_reclaim": "정당한 나의 왕좌 되찾기",
+            "ladder_defenses_other": "왕좌 {{count}}번 지키기"
+        },
+        "lobby_card_title": "{{year}}년 돌아보기가 공개되었습니다!",
+        "lobby_card_description": "대국, 토너먼트, 성장… PlayHex에서의 한 해를 확인해 보세요.",
+        "lobby_card_button": "내 돌아보기 보기",
+        "duration_days_hours": "{{days}}일 {{hours}}시간",
+        "strongest_opponent_explain": "랭크 대국 기준, 현재 평점순입니다.",
+        "ladder_best_win_streak": "최고 연승",
+        "ladder_time_as_king": "왕으로서",
+        "ladder_time_as_king_female": "여왕으로서",
+        "calendar_ladder_best_position": "올해 최고 순위: {{position}}위",
+        "rival": "올해의 라이벌",
+        "rival_record": "승 – 패",
+        "years_on_playhex_other": "PlayHex와 함께한 {{count}}년",
+        "games_1v1_other": "1대1 대국",
+        "bot_games_other": "봇과의 대국",
+        "active_days_other": "활동한 날",
+        "chat_messages_other": "채팅 메시지",
+        "ranked_wins_other": "랭크 대국 승리",
+        "tournaments_played_other": "참가한 토너먼트",
+        "tournament_matches_won_out_of_other": "토너먼트 경기 승리 (총 {{total}}경기)",
+        "ladder_defenses_other": "왕좌 방어",
+        "moves_played_other": "둔 수",
+        "distinct_opponents_other": "만난 상대",
+        "ladder_challenges_won_other": "승리 (총 {{total}}판)",
+        "month_games_other": "판",
+        "rank_ordinal_other": "{{count}}위"
+    }
 }

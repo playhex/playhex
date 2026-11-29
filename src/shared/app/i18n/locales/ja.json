@@ -925,7 +925,11 @@
         "help_how_setup": "配置モードでは盤にマークを付けたり、局面を自由に編集したりできます",
         "help_how_file": "研究を保存（Ctrl+S）、共有、またはSGFとしてエクスポート",
         "help_dismiss": "了解、今後表示しない",
-        "study_nodes_other": "{{count}} ノード"
+        "study_nodes_other": "{{count}} ノード",
+        "analyze_together": "一緒に解析",
+        "tab_ai": "AI",
+        "ai_enabled": "AI解析",
+        "ai_description": "AIエンジンが計算した勝率と最善手。デフォルトでは無効です：AIを使うには有効にしてください。"
     },
     "player_menu": {
         "open_menu": "プレイヤーメニューを開く",
@@ -1109,7 +1113,8 @@
         "challenge_same_target": "同じプレイヤーへの再チャレンジ",
         "analyze_position": "局面の分析",
         "channel_slow_mode": "スローモード",
-        "create_hexplorer_study": "Hexplorer研究の作成"
+        "create_hexplorer_study": "Hexplorer研究の作成",
+        "hexplorer_live_invite": "Hexplorerでの解析にプレイヤーを招待すること"
     },
     "head_to_head": "対戦成績",
     "never_played_together": "このプレイヤーとはまだ対戦していません。",
@@ -1891,6 +1896,14 @@
             "offline_access": {
                 "title": "接続を維持",
                 "description": "アプリケーションを使っていない間もアクセスを維持します。"
+            },
+            "read_profile": {
+                "title": "プロフィールの閲覧",
+                "description": "公開プロフィール：ユーザー名、アバター、国、レーティング..."
+            },
+            "read_ai-worker-keys": {
+                "title": "AIワーカーキーの閲覧",
+                "description": "あなたのキーでAIワーカーを動かすため。"
             }
         },
         "check_device_code": "このコードが端末に表示されているコードと一致することを確認してください："
@@ -2044,8 +2057,19 @@
             "not_a_player": "あなたはこの対局のプレイヤーではありません。",
             "invalid_data": "無効なデータです。",
             "illegal_move": "この手は打てません。",
-            "study_required": "先に解析を研究として保存してください。"
-        }
+            "study_required": "先に解析を研究として保存してください。",
+            "not_editor": "この解析を編集することはできません。",
+            "not_streaming": "先に配信を開始してください。"
+        },
+        "editors": "共同解析者",
+        "editors_description": "招待したプレイヤーはあなたと一緒に解析を編集できます：手を打ち、ツリーを移動でき、カーソルは全員に表示されます。AI解析はあなたのもので、招待者には観戦者と同じように表示されます。",
+        "invite_editor": "招待",
+        "invite_editor_placeholder": "プレイヤーを招待",
+        "remove_editor": "削除",
+        "co_analyzing": "共同解析中",
+        "leave_editing": "編集をやめる",
+        "editor_invitation_toast": "{{pseudo}} からHexplorerでの共同解析に招待されました。",
+        "editor_invitation_open": "参加"
     },
     "social_preview": {
         "default_description": "ボードゲームHexをオンラインで、他のプレイヤーやAIと対戦。大会、パズル、対局解析。",
@@ -2197,10 +2221,23 @@
             "cijm_2026": {
                 "title": "Hex大会 – パリ 2026",
                 "description": "2026年5月24日（日）、パリのサン＝シュルピス広場で開催される「文化と数学ゲームの見本市」でジャイアントHex大会。参加無料、全レベル対象、8歳から。"
+            },
+            "katahex": {
+                "title": "KataHex",
+                "description": "HZYが開発した最強のHex AI、KataHex。KataHexのニューラルネットワークモデルをダウンロードできます。"
             }
         },
         "n_days_other": "{{count}} 日",
-        "n_hours_other": "{{count}} 時間"
+        "n_hours_other": "{{count}} 時間",
+        "retrospective": {
+            "title": "{{player}}の{{year}}年ふりかえり",
+            "description": "{{player}}のPlayHexでの1年：{{games}}局、ライブ対局{{duration}}。",
+            "description_tournament": "{{player}}のPlayHexでの1年：{{games}}局、ライブ対局{{duration}}、ベストトーナメント：{{tournament}}（{{rank}}位）。",
+            "image_alt": "PlayHexでの{{player}}の{{year}}年ふりかえり",
+            "games": "1対1の対局",
+            "live_play": "ライブ対局",
+            "active_days": "アクティブ日数"
+        }
     },
     "game_outcome": {
         "path": "接続",
@@ -2231,5 +2268,101 @@
         "week": "週",
         "month": "月"
     },
-    "n_games_found_other": "{{count}} 局見つかりました。"
+    "n_games_found_other": "{{count}} 局見つかりました。",
+    "y_hex_description": "Hexにとても近いゲーム「Y」をプレイ：三角形の盤上で、3辺すべてをつなげば勝ちです。",
+    "puzzle_royale_description": "みんなでリアルタイムにパズルを解こう：時間切れになる前に勝ちの一手を見つけ、最後まで残った人が勝ちです。",
+    "another_experiment": "また新しい実験…",
+    "matiks_welcome": {
+        "title": "Matiksプレイヤーの皆さん、ようこそ！👋",
+        "description": "Matiksカラーのボードテーマを用意しました :D",
+        "enable": "有効にする",
+        "disable": "キャンセル"
+    },
+    "hex_experiments": {
+        "title": "Hexの実験",
+        "intro": "PlayHexアカウントで使える、Hexまわりの実験的なアプリです。試してフィードバックをお寄せください！"
+    },
+    "game_player_vs_player": "対局 {{ red }} 対 {{ blue }}",
+    "open_challenge": "オープン挑戦",
+    "retrospective": {
+        "title": "{{year}}年ふりかえり",
+        "title_of": "{{player}}の{{year}}年ふりかえり",
+        "list_title": "ふりかえり",
+        "list_title_of": "{{player}}のふりかえり",
+        "list_empty": "まだふりかえりはありません。PlayHexでのあなたの1年のふりかえりは、毎年初めに公開されます。",
+        "not_found": "このふりかえりは存在しないか、まだ公開されていません。",
+        "share": "共有",
+        "link_copied": "リンクをコピーしました！",
+        "share_private_note": "このふりかえりは非公開です：リンクを共有した人だけが見ることができます。",
+        "all_retrospectives": "すべてのふりかえり",
+        "top_percent": "上位{{percent}}%",
+        "vs_year": "（{{year}}年）",
+        "trend_up": "{{year}}年より上昇",
+        "trend_down": "{{year}}年より低下",
+        "trend_same": "{{year}}年と同じ",
+        "duration_hours_minutes": "{{hours}}時間{{minutes}}分",
+        "duration_minutes": "{{minutes}}分",
+        "section": {
+            "activity": "アクティビティ",
+            "level": "レベル",
+            "competition": "競技",
+            "game_of_the_year": "今年のベスト対局",
+            "blunder": "今年の大悪手",
+            "challenges": "{{year}}年のチャレンジ",
+            "strongest_opponent": "倒した最強の相手",
+            "social": "交流",
+            "calendar": "月ごとのあなたの1年"
+        },
+        "live_play_time": "ライブ対局のプレイ時間",
+        "live_thinking_time": "自分の手を考えた時間",
+        "rating": "年末のレーティング",
+        "rating_rank_explain": "レーティングが確定している他のアクティブなプレイヤーとの比較です。",
+        "accuracy": "正確さ",
+        "accuracy_explain": "解析済みのランク戦{{count}}局で、あなたの各手で平均して保たれた勝率です。",
+        "best_tournaments": "ベストトーナメント",
+        "rank_out_of": "{{count}}人中{{rank}}",
+        "ladder_best_position": "最高順位",
+        "game_context_tournament": "トーナメント",
+        "game_context_round": "ラウンド{{round}}",
+        "game_context_ladder": "{{ladder}}、{{place}}位をかけた対局",
+        "victory": "勝利",
+        "review_game": "対局をふりかえる",
+        "blunder_context": "{player}との対局で優勢だったのに…",
+        "blunder_description": "{{move}}、この一手で対局を落としました。",
+        "blunder_best_move": "最善手は{{move}}でした。",
+        "challenge": {
+            "tournament_podium": "トーナメントで表彰台に上がる",
+            "tournament_win": "トーナメントで優勝する",
+            "beat_bot": "{{bot}}に勝つ",
+            "ladder_king": "キング・オブ・ザ・ヒルになる",
+            "ladder_king_female": "クイーン・オブ・ザ・ヒルになる",
+            "ladder_reclaim": "本来あなたのものである王座を取り戻す",
+            "ladder_defenses_other": "王座を{{count}}回防衛する"
+        },
+        "lobby_card_title": "{{year}}年のふりかえりが公開されました！",
+        "lobby_card_description": "対局、トーナメント、成長… PlayHexでのあなたの1年をふりかえりましょう。",
+        "lobby_card_button": "ふりかえりを見る",
+        "duration_days_hours": "{{days}}日{{hours}}時間",
+        "strongest_opponent_explain": "ランク戦で、現在のレーティング順。",
+        "ladder_best_win_streak": "最高連勝記録",
+        "ladder_time_as_king": "王として",
+        "ladder_time_as_king_female": "女王として",
+        "calendar_ladder_best_position": "今年の最高順位：{{position}}位",
+        "rival": "今年のライバル",
+        "rival_record": "勝ち – 負け",
+        "years_on_playhex_other": "PlayHex歴{{count}}年",
+        "games_1v1_other": "1対1の対局",
+        "bot_games_other": "ボットとの対局",
+        "active_days_other": "アクティブ日数",
+        "chat_messages_other": "チャットメッセージ",
+        "ranked_wins_other": "ランク戦の勝利",
+        "tournaments_played_other": "参加したトーナメント",
+        "tournament_matches_won_out_of_other": "トーナメントの勝利数（全{{total}}試合）",
+        "ladder_defenses_other": "王座の防衛",
+        "moves_played_other": "打った手",
+        "distinct_opponents_other": "対戦した相手の数",
+        "ladder_challenges_won_other": "勝利（全{{total}}局）",
+        "month_games_other": "局",
+        "rank_ordinal_other": "{{count}}位"
+    }
 }

@@ -6,6 +6,7 @@ import usePlayerSettingsStore from '../../../stores/playerSettingsStore.js';
 import { lobbyRetrospectiveYear, shouldShowLobbyCard } from '../../../../shared/app/retrospective/retrospectiveRules.js';
 import { useMyRetrospectives } from '../composables/useMyRetrospectives.js';
 import { IconPartyPopper } from '../../icons.js';
+import { playerGender } from '../../../../shared/app/playerPronouns.js';
 
 /**
  * Promotes last year retrospective on lobby, from January to April, until dismissed.
@@ -52,7 +53,7 @@ const dismiss = async () => {
                 {{ $t('retrospective.lobby_card_title', { year }) }}
             </h5>
 
-            <p class="card-text">{{ $t('retrospective.lobby_card_description') }}</p>
+            <p class="card-text">{{ $t('retrospective.lobby_card_description', { context: playerGender(loggedInPlayer) }) }}</p>
 
             <router-link
                 :to="{ name: 'player-retrospective', params: { slug: loggedInPlayer.slug, year, shareCode } }"

@@ -175,6 +175,8 @@ const cancelRequestPseudo = computed<string>(() => {
     return player ? pseudoString(player, 'pseudo') : '';
 });
 
+const cancelRequestGender = computed(() => playerGender(game.value?.cancelRequest == null ? null : players.value[game.value.cancelRequest]));
+
 /*
  * Add pixi view
  */
@@ -417,7 +419,7 @@ onUnmounted(() => {
 
         <!-- Opponent proposed to cancel the game: accept or reject it -->
         <div class="rewind-controls takeback-request" v-else-if="shouldDisplayAnswerCancel">
-            <p class="takeback-request-text">{{ $t('cancel_request.player_wants_to_cancel', { player: cancelRequestPseudo }) }}</p>
+            <p class="takeback-request-text">{{ $t('cancel_request.player_wants_to_cancel', { player: cancelRequestPseudo, context: cancelRequestGender }) }}</p>
 
             <!-- Accept cancel -->
             <button type="button" @click="answerCancel(true)" class="btn btn-success">

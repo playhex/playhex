@@ -944,7 +944,11 @@
         "help_how_file": "Sla je studie op (Ctrl+S), deel haar of exporteer haar als SGF",
         "help_dismiss": "Begrepen, niet meer tonen",
         "study_nodes_one": "{{count}} knoop",
-        "study_nodes_other": "{{count}} knopen"
+        "study_nodes_other": "{{count}} knopen",
+        "analyze_together": "Samen analyseren",
+        "tab_ai": "AI",
+        "ai_enabled": "AI-analyse",
+        "ai_description": "Winstkans en beste zetten berekend door een AI-engine. Standaard uitgeschakeld: schakel het in om AI te gebruiken."
     },
     "player_menu": {
         "open_menu": "Spelersmenu openen",
@@ -1187,7 +1191,8 @@
         "challenge_player": "een speler uitdagen",
         "challenge_same_target": "deze speler opnieuw uitdagen",
         "analyze_position": "posities analyseren",
-        "create_hexplorer_study": "Hexplorer-studies aanmaken"
+        "create_hexplorer_study": "Hexplorer-studies aanmaken",
+        "hexplorer_live_invite": "spelers uitnodigen om in Hexplorer te analyseren"
     },
     "head_to_head": "Onderling",
     "never_played_together": "Je hebt nog nooit tegen deze speler gespeeld.",
@@ -1923,6 +1928,14 @@
             "offline_access": {
                 "title": "Verbonden blijven",
                 "description": "Toegang behouden terwijl je de applicatie niet gebruikt."
+            },
+            "read_profile": {
+                "title": "Je profiel bekijken",
+                "description": "Je openbare profiel: gebruikersnaam, avatar, land, rating..."
+            },
+            "read_ai-worker-keys": {
+                "title": "Je AI-workersleutels bekijken",
+                "description": "Om een AI-worker met je sleutels te draaien."
             }
         },
         "check_device_code": "Controleer of deze code overeenkomt met de code op je apparaat:"
@@ -2084,8 +2097,19 @@
             "not_a_player": "Je speelt niet mee in deze partij.",
             "invalid_data": "Ongeldige gegevens.",
             "illegal_move": "Deze zet kan niet gespeeld worden.",
-            "study_required": "Sla de analyse eerst op als studie."
-        }
+            "study_required": "Sla de analyse eerst op als studie.",
+            "not_editor": "Je kunt deze analyse niet bewerken.",
+            "not_streaming": "Start eerst de stream."
+        },
+        "editors": "Mede-analisten",
+        "editors_description": "Uitgenodigde spelers kunnen de analyse met je bewerken: zetten spelen, door de boom navigeren, en hun cursor is voor iedereen zichtbaar. De AI-analyse blijft van jou, zij zien die zoals kijkers.",
+        "invite_editor": "Uitnodigen",
+        "invite_editor_placeholder": "Een speler uitnodigen",
+        "remove_editor": "Verwijderen",
+        "co_analyzing": "Je analyseert mee",
+        "leave_editing": "Stoppen met bewerken",
+        "editor_invitation_toast": "{{pseudo}} nodigt je uit om samen te analyseren in Hexplorer.",
+        "editor_invitation_open": "Meedoen"
     },
     "social_preview": {
         "default_description": "Speel het bordspel Hex online, tegen andere spelers of tegen AI. Toernooien, puzzels, partijanalyse.",
@@ -2246,12 +2270,25 @@
             "cijm_2026": {
                 "title": "Hex-toernooi – Parijs 2026",
                 "description": "Reuzen-Hex-toernooi op zondag 24 mei 2026, op de Salon Culture & Jeux Mathématiques, Place Saint-Sulpice, Parijs. Gratis, alle niveaus, vanaf 8 jaar."
+            },
+            "katahex": {
+                "title": "KataHex",
+                "description": "KataHex, de sterkste Hex-AI, gemaakt door HZY. Download de neurale-netwerkmodellen van KataHex."
             }
         },
         "n_days_one": "{{count}} dag",
         "n_days_other": "{{count}} dagen",
         "n_hours_one": "{{count}} uur",
-        "n_hours_other": "{{count}} uur"
+        "n_hours_other": "{{count}} uur",
+        "retrospective": {
+            "title": "Jaaroverzicht {{year}} van {{player}}",
+            "description": "Het jaar van {{player}} op PlayHex: {{games}} partijen, {{duration}} live gespeeld.",
+            "description_tournament": "Het jaar van {{player}} op PlayHex: {{games}} partijen, {{duration}} live gespeeld, beste toernooi: {{tournament}} (#{{rank}}).",
+            "image_alt": "Jaaroverzicht {{year}} van {{player}} op PlayHex",
+            "games": "1v1-partijen",
+            "live_play": "live gespeeld",
+            "active_days": "actieve dagen"
+        }
     },
     "game_outcome": {
         "path": "Verbinding",
@@ -2283,5 +2320,115 @@
         "month": "Maand"
     },
     "n_games_found_one": "{{count}} partij gevonden.",
-    "n_games_found_other": "{{count}} partijen gevonden."
+    "n_games_found_other": "{{count}} partijen gevonden.",
+    "y_hex_description": "Speel Y, een spel dat sterk op Hex lijkt: verbind op een driehoekig bord alle drie de zijden om te winnen.",
+    "puzzle_royale_description": "Los samen in realtime puzzels op: vind de winnende zet voordat de tijd om is, de laatste die overblijft wint.",
+    "another_experiment": "Weer een experiment…",
+    "matiks_welcome": {
+        "title": "Welkom, Matiks-spelers! 👋",
+        "description": "Er is een bordthema voor je gemaakt, in Matiks-kleuren :D",
+        "enable": "Inschakelen",
+        "disable": "Annuleren"
+    },
+    "hex_experiments": {
+        "title": "Hex-experimenten",
+        "intro": "Experimentele apps rond Hex, met je PlayHex-account. Probeer ze en geef je feedback!"
+    },
+    "game_player_vs_player": "Partij {{ red }} tegen {{ blue }}",
+    "open_challenge": "Open uitdaging",
+    "retrospective": {
+        "title": "Jaaroverzicht {{year}}",
+        "title_of": "Jaaroverzicht {{year}} van {{player}}",
+        "list_title": "Jaaroverzichten",
+        "list_title_of": "Jaaroverzichten van {{player}}",
+        "list_empty": "Nog geen jaaroverzicht. Aan het begin van elk jaar wordt een overzicht van je jaar op PlayHex gepubliceerd.",
+        "not_found": "Dit jaaroverzicht bestaat niet, of is nog niet beschikbaar.",
+        "share": "Delen",
+        "link_copied": "Link gekopieerd!",
+        "share_private_note": "Dit jaaroverzicht is privé: alleen mensen met wie je de link deelt kunnen het zien.",
+        "all_retrospectives": "Alle jaaroverzichten",
+        "top_percent": "Top {{percent}}%",
+        "vs_year": "in {{year}}",
+        "trend_up": "Beter dan in {{year}}",
+        "trend_down": "Lager dan in {{year}}",
+        "trend_same": "Gelijk aan {{year}}",
+        "duration_hours_minutes": "{{hours}}u {{minutes}}min",
+        "duration_minutes": "{{minutes}}min",
+        "section": {
+            "activity": "Activiteit",
+            "level": "Niveau",
+            "competition": "Competitie",
+            "game_of_the_year": "Partij van het jaar",
+            "blunder": "Blunder van het jaar",
+            "challenges": "Uitdagingen voor {{year}}",
+            "strongest_opponent": "Sterkste verslagen tegenstander",
+            "social": "Sociaal",
+            "calendar": "Je jaar, maand voor maand"
+        },
+        "live_play_time": "gespeeld in livepartijen",
+        "live_thinking_time": "nagedacht over je zetten",
+        "rating": "Rating aan het eind van het jaar",
+        "rating_rank_explain": "Vergeleken met andere actieve spelers met een vastgestelde rating.",
+        "accuracy": "Nauwkeurigheid",
+        "accuracy_explain": "Gemiddeld behouden winstkans bij elk van je zetten, in je {{count}} geanalyseerde gerangschikte partijen.",
+        "best_tournaments": "Beste toernooien",
+        "rank_out_of": "{{rank}} van {{count}}",
+        "ladder_best_position": "Beste positie",
+        "game_context_tournament": "Toernooi",
+        "game_context_round": "Ronde {{round}}",
+        "game_context_ladder": "{{ladder}}, partij om plaats {{place}}",
+        "victory": "Overwinning",
+        "review_game": "Partij terugkijken",
+        "blunder_context": "Je domineerde deze partij tegen {player}, tot…",
+        "blunder_description": "{{move}}, de zet waardoor je de partij verloor.",
+        "blunder_best_move": "De beste zet was {{move}}.",
+        "challenge": {
+            "tournament_podium": "Sta op het podium van een toernooi",
+            "tournament_win": "Win een toernooi",
+            "beat_bot": "Versla {{bot}}",
+            "ladder_king": "Word Koning van de heuvel",
+            "ladder_king_female": "Word Koningin van de heuvel",
+            "ladder_reclaim": "Herover de troon die rechtmatig van jou is",
+            "ladder_defenses_one": "Verdedig je troon {{count}} keer",
+            "ladder_defenses_other": "Verdedig je troon {{count}} keer"
+        },
+        "lobby_card_title": "Je jaaroverzicht {{year}} is er!",
+        "lobby_card_description": "Partijen, toernooien, vooruitgang… Ontdek je jaar op PlayHex.",
+        "lobby_card_button": "Bekijk mijn jaaroverzicht",
+        "duration_days_hours": "{{days}}d {{hours}}u",
+        "strongest_opponent_explain": "In een gerangschikte partij, volgens de huidige rating.",
+        "ladder_best_win_streak": "Langste winstreeks",
+        "ladder_time_as_king": "Als koning",
+        "ladder_time_as_king_female": "Als koningin",
+        "calendar_ladder_best_position": "Beste plaats van het jaar: #{{position}}",
+        "rival": "Rivaal van het jaar",
+        "rival_record": "winst – verlies",
+        "years_on_playhex_one": "{{count}} jaar op PlayHex",
+        "years_on_playhex_other": "{{count}} jaar op PlayHex",
+        "games_1v1_one": "1v1-partij",
+        "games_1v1_other": "1v1-partijen",
+        "bot_games_one": "partij tegen bots",
+        "bot_games_other": "partijen tegen bots",
+        "active_days_one": "actieve dag",
+        "active_days_other": "actieve dagen",
+        "chat_messages_one": "chatbericht",
+        "chat_messages_other": "chatberichten",
+        "ranked_wins_one": "gerangschikte overwinning",
+        "ranked_wins_other": "gerangschikte overwinningen",
+        "tournaments_played_one": "gespeeld toernooi",
+        "tournaments_played_other": "gespeelde toernooien",
+        "tournament_matches_won_out_of_one": "gewonnen toernooiwedstrijd van {{total}}",
+        "tournament_matches_won_out_of_other": "gewonnen toernooiwedstrijden van {{total}}",
+        "ladder_defenses_one": "troonverdediging",
+        "ladder_defenses_other": "troonverdedigingen",
+        "moves_played_one": "gespeelde zet",
+        "moves_played_other": "gespeelde zetten",
+        "distinct_opponents_one": "verschillende tegenstander",
+        "distinct_opponents_other": "verschillende tegenstanders",
+        "ladder_challenges_won_one": "overwinning van {{total}}",
+        "ladder_challenges_won_other": "overwinningen van {{total}}",
+        "month_games_one": "partij",
+        "month_games_other": "partijen",
+        "rank_ordinal_other": "{{count}}e"
+    }
 }

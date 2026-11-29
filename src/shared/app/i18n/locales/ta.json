@@ -940,7 +940,11 @@
         "help_how_file": "உங்கள் ஆய்வைச் சேமியுங்கள் (Ctrl+S), பகிருங்கள் அல்லது SGF ஆக ஏற்றுமதி செய்யுங்கள்",
         "help_dismiss": "புரிந்தது, மீண்டும் காட்ட வேண்டாம்",
         "study_nodes_one": "{{count}} கணு",
-        "study_nodes_other": "{{count}} கணுக்கள்"
+        "study_nodes_other": "{{count}} கணுக்கள்",
+        "analyze_together": "ஒன்றாகப் பகுப்பாய்வு செய்",
+        "tab_ai": "AI",
+        "ai_enabled": "AI பகுப்பாய்வு",
+        "ai_description": "AI இயந்திரம் கணக்கிட்ட வெற்றி விகிதமும் சிறந்த நகர்வுகளும். இயல்பாக முடக்கப்பட்டுள்ளது: AI-ஐப் பயன்படுத்த அதை இயக்குங்கள்."
     },
     "player_menu": {
         "open_menu": "வீரர் மெனுவைத் திற",
@@ -1182,7 +1186,8 @@
         "challenge_player": "வீரருக்குச் சவால் விடுதல்",
         "challenge_same_target": "இந்த வீரருக்கு மீண்டும் சவால் விடுதல்",
         "analyze_position": "நிலைகளைப் பகுப்பாய்தல்",
-        "create_hexplorer_study": "Hexplorer ஆய்வுகளை உருவாக்குதல்"
+        "create_hexplorer_study": "Hexplorer ஆய்வுகளை உருவாக்குதல்",
+        "hexplorer_live_invite": "Hexplorer-இல் பகுப்பாய்வு செய்ய ஆட்டக்காரர்களை அழைத்தல்"
     },
     "head_to_head": "நேருக்கு நேர்",
     "never_played_together": "இந்த வீரருக்கு எதிராக நீங்கள் இன்னும் விளையாடியதில்லை.",
@@ -1914,6 +1919,14 @@
             "offline_access": {
                 "title": "இணைப்பில் இருத்தல்",
                 "description": "நீங்கள் பயன்பாட்டைப் பயன்படுத்தாதபோதும் அணுகலைத் தக்கவைத்தல்."
+            },
+            "read_profile": {
+                "title": "உங்கள் சுயவிவரத்தைப் பார்க்க",
+                "description": "உங்கள் பொது சுயவிவரம்: புனைப்பெயர், அவதார், நாடு, மதிப்பீடு..."
+            },
+            "read_ai-worker-keys": {
+                "title": "உங்கள் AI worker விசைகளைப் பார்க்க",
+                "description": "உங்கள் விசைகளுடன் ஒரு AI worker-ஐ இயக்க."
             }
         },
         "check_device_code": "இந்தக் குறியீடு உங்கள் சாதனத்தில் காட்டப்படும் குறியீட்டுடன் பொருந்துகிறதா எனச் சரிபார்க்கவும்:"
@@ -2075,8 +2088,19 @@
             "not_a_player": "இந்த ஆட்டத்தில் நீங்கள் ஆடவில்லை.",
             "invalid_data": "தவறான தரவு.",
             "illegal_move": "இந்த நகர்வை ஆட முடியாது.",
-            "study_required": "முதலில் பகுப்பாய்வை ஆய்வாகச் சேமியுங்கள்."
-        }
+            "study_required": "முதலில் பகுப்பாய்வை ஆய்வாகச் சேமியுங்கள்.",
+            "not_editor": "இந்தப் பகுப்பாய்வை உங்களால் திருத்த முடியாது.",
+            "not_streaming": "முதலில் ஒளிபரப்பைத் தொடங்குங்கள்."
+        },
+        "editors": "இணை பகுப்பாய்வாளர்கள்",
+        "editors_description": "அழைக்கப்பட்ட ஆட்டக்காரர்கள் உங்களுடன் பகுப்பாய்வைத் திருத்தலாம்: நகர்வுகளை ஆடலாம், மரத்தில் வழிசெல்லலாம், அவர்களின் சுட்டி அனைவருக்கும் தெரியும். AI பகுப்பாய்வு உங்களுடையதாகவே இருக்கும், அவர்கள் அதைப் பார்வையாளர்களைப் போலவே பார்ப்பார்கள்.",
+        "invite_editor": "அழை",
+        "invite_editor_placeholder": "ஒரு ஆட்டக்காரரை அழையுங்கள்",
+        "remove_editor": "நீக்கு",
+        "co_analyzing": "நீங்கள் இணைந்து பகுப்பாய்வு செய்கிறீர்கள்",
+        "leave_editing": "திருத்துவதை நிறுத்து",
+        "editor_invitation_toast": "Hexplorer-இல் ஒன்றாகப் பகுப்பாய்வு செய்ய {{pseudo}} உங்களை அழைக்கிறார்.",
+        "editor_invitation_open": "சேர்"
     },
     "social_preview": {
         "default_description": "Hex பலகை விளையாட்டை இணையத்தில், மற்ற வீரர்கள் அல்லது AI-க்கு எதிராக ஆடுங்கள். போட்டிகள், புதிர்கள், ஆட்டப் பகுப்பாய்வு.",
@@ -2237,12 +2261,25 @@
             "cijm_2026": {
                 "title": "Hex போட்டி – பாரிஸ் 2026",
                 "description": "மே 24, 2026 ஞாயிறு அன்று பாரிஸ், சான்-சுல்பிஸ் சதுக்கத்தில் நடக்கும் பண்பாடு & கணித விளையாட்டுக் கண்காட்சியில் மாபெரும் Hex போட்டி. இலவசம், அனைத்து நிலைகளுக்கும், 8 வயது முதல்."
+            },
+            "katahex": {
+                "title": "KataHex",
+                "description": "HZY உருவாக்கிய, மிக வலிமையான Hex AI ஆன KataHex. KataHex நரம்பியல் வலையமைப்பு மாதிரிகளைப் பதிவிறக்குங்கள்."
             }
         },
         "n_days_one": "{{count}} நாள்",
         "n_days_other": "{{count}} நாட்கள்",
         "n_hours_one": "{{count}} மணி நேரம்",
-        "n_hours_other": "{{count}} மணி நேரம்"
+        "n_hours_other": "{{count}} மணி நேரம்",
+        "retrospective": {
+            "title": "{{player}}-இன் {{year}} ஆண்டு மீள்பார்வை",
+            "description": "PlayHex-இல் {{player}}-இன் ஆண்டு: {{games}} ஆட்டங்கள், {{duration}} நேரலை ஆட்டம்.",
+            "description_tournament": "PlayHex-இல் {{player}}-இன் ஆண்டு: {{games}} ஆட்டங்கள், {{duration}} நேரலை ஆட்டம், சிறந்த போட்டி: {{tournament}} (#{{rank}}).",
+            "image_alt": "PlayHex-இல் {{player}}-இன் {{year}} ஆண்டு மீள்பார்வை",
+            "games": "1v1 ஆட்டங்கள்",
+            "live_play": "நேரலை ஆட்டம்",
+            "active_days": "செயலில் இருந்த நாட்கள்"
+        }
     },
     "game_outcome": {
         "path": "இணைப்பு",
@@ -2274,5 +2311,115 @@
         "month": "மாதம்"
     },
     "n_games_found_one": "{{count}} ஆட்டம் கண்டறியப்பட்டது.",
-    "n_games_found_other": "{{count}} ஆட்டங்கள் கண்டறியப்பட்டன."
+    "n_games_found_other": "{{count}} ஆட்டங்கள் கண்டறியப்பட்டன.",
+    "y_hex_description": "Hex-க்கு மிக நெருக்கமான Y விளையாட்டை ஆடுங்கள்: முக்கோணப் பலகையில், வெல்ல மூன்று பக்கங்களையும் இணையுங்கள்.",
+    "puzzle_royale_description": "நேரலையில் ஒன்றாகப் புதிர்களைத் தீருங்கள்: நேரம் முடிவதற்குள் வெற்றி நகர்வைக் கண்டறியுங்கள், கடைசி வரை நிற்பவர் வெல்வார்.",
+    "another_experiment": "இன்னொரு சோதனை…",
+    "matiks_welcome": {
+        "title": "Matiks ஆட்டக்காரர்களே, வருக! 👋",
+        "description": "உங்களுக்காக Matiks வண்ணங்களில் ஒரு பலகை தீம் உருவாக்கப்பட்டுள்ளது :D",
+        "enable": "இயக்கு",
+        "disable": "ரத்துசெய்"
+    },
+    "hex_experiments": {
+        "title": "Hex சோதனைகள்",
+        "intro": "உங்கள் PlayHex கணக்கைப் பயன்படுத்தும், Hex சார்ந்த சோதனை செயலிகள். முயன்று பார்த்து உங்கள் கருத்தைத் தெரிவியுங்கள்!"
+    },
+    "game_player_vs_player": "ஆட்டம் {{ red }} vs {{ blue }}",
+    "open_challenge": "திறந்த சவால்",
+    "retrospective": {
+        "title": "{{year}} ஆண்டு மீள்பார்வை",
+        "title_of": "{{player}}-இன் {{year}} ஆண்டு மீள்பார்வை",
+        "list_title": "ஆண்டு மீள்பார்வைகள்",
+        "list_title_of": "{{player}}-இன் ஆண்டு மீள்பார்வைகள்",
+        "list_empty": "இன்னும் மீள்பார்வை இல்லை. PlayHex-இல் உங்கள் ஆண்டின் மீள்பார்வை ஒவ்வொரு ஆண்டின் தொடக்கத்திலும் வெளியிடப்படும்.",
+        "not_found": "இந்த மீள்பார்வை இல்லை, அல்லது இன்னும் கிடைக்கவில்லை.",
+        "share": "பகிர்",
+        "link_copied": "இணைப்பு நகலெடுக்கப்பட்டது!",
+        "share_private_note": "இந்த மீள்பார்வை தனிப்பட்டது: நீங்கள் இணைப்பைப் பகிரும் நபர்கள் மட்டுமே இதைப் பார்க்க முடியும்.",
+        "all_retrospectives": "அனைத்து மீள்பார்வைகள்",
+        "top_percent": "முதல் {{percent}}%",
+        "vs_year": "{{year}}-இல்",
+        "trend_up": "{{year}}-ஐ விடச் சிறப்பு",
+        "trend_down": "{{year}}-ஐ விடக் குறைவு",
+        "trend_same": "{{year}}-ஐப் போலவே",
+        "duration_hours_minutes": "{{hours}}ம {{minutes}}நி",
+        "duration_minutes": "{{minutes}}நி",
+        "section": {
+            "activity": "செயல்பாடு",
+            "level": "நிலை",
+            "competition": "போட்டித்தன்மை",
+            "game_of_the_year": "ஆண்டின் ஆட்டம்",
+            "blunder": "ஆண்டின் பெரும் தவறு",
+            "challenges": "{{year}}-க்கான சவால்கள்",
+            "strongest_opponent": "வென்ற மிக வலிமையான எதிரி",
+            "social": "சமூகம்",
+            "calendar": "உங்கள் ஆண்டு, மாதம் மாதமாக"
+        },
+        "live_play_time": "நேரலை ஆட்டங்களில் ஆடியது",
+        "live_thinking_time": "உங்கள் நகர்வுகளைச் சிந்திக்கச் செலவிட்டது",
+        "rating": "ஆண்டு இறுதி மதிப்பீடு",
+        "rating_rank_explain": "நிலைபெற்ற மதிப்பீடு கொண்ட பிற செயலில் உள்ள ஆட்டக்காரர்களுடன் ஒப்பிடுகையில்.",
+        "accuracy": "துல்லியம்",
+        "accuracy_explain": "பகுப்பாய்வு செய்யப்பட்ட உங்கள் {{count}} தரவரிசை ஆட்டங்களில், உங்கள் ஒவ்வொரு நகர்விலும் சராசரியாகத் தக்கவைத்த வெற்றி விகிதம்.",
+        "best_tournaments": "சிறந்த போட்டிகள்",
+        "rank_out_of": "{{count}}-இல் {{rank}}",
+        "ladder_best_position": "சிறந்த இடம்",
+        "game_context_tournament": "போட்டி",
+        "game_context_round": "சுற்று {{round}}",
+        "game_context_ladder": "{{ladder}}, #{{place}} இடத்துக்கான ஆட்டம்",
+        "victory": "வெற்றி",
+        "review_game": "ஆட்டத்தை மீள்பார்வையிடு",
+        "blunder_context": "{player}-க்கு எதிரான இந்த ஆட்டத்தில் நீங்கள் ஆதிக்கம் செலுத்தினீர்கள், அதுவரை…",
+        "blunder_description": "{{move}}, உங்களை ஆட்டத்தில் தோற்கடித்த நகர்வு.",
+        "blunder_best_move": "சிறந்த நகர்வு {{move}}.",
+        "challenge": {
+            "tournament_podium": "ஒரு போட்டியில் முதல் மூன்று இடங்களில் வாருங்கள்",
+            "tournament_win": "ஒரு போட்டியை வெல்லுங்கள்",
+            "beat_bot": "{{bot}}-ஐ வெல்லுங்கள்",
+            "ladder_king": "மலையின் அரசன் ஆகுங்கள்",
+            "ladder_king_female": "மலையின் அரசி ஆகுங்கள்",
+            "ladder_reclaim": "உரிமையாக உங்களுக்குச் சேர வேண்டிய அரியணையை மீட்டெடுங்கள்",
+            "ladder_defenses_one": "உங்கள் அரியணையை {{count}} முறை காத்திடுங்கள்",
+            "ladder_defenses_other": "உங்கள் அரியணையை {{count}} முறை காத்திடுங்கள்"
+        },
+        "lobby_card_title": "உங்கள் {{year}} ஆண்டு மீள்பார்வை வெளியாகிவிட்டது!",
+        "lobby_card_description": "ஆட்டங்கள், போட்டிகள், முன்னேற்றம்… PlayHex-இல் உங்கள் ஆண்டைக் கண்டறியுங்கள்.",
+        "lobby_card_button": "என் மீள்பார்வையைப் பார்",
+        "duration_days_hours": "{{days}}நா {{hours}}ம",
+        "strongest_opponent_explain": "தரவரிசை ஆட்டத்தில், அவர்களின் தற்போதைய மதிப்பீட்டின்படி.",
+        "ladder_best_win_streak": "சிறந்த தொடர் வெற்றி",
+        "ladder_time_as_king": "அரசனாக",
+        "ladder_time_as_king_female": "அரசியாக",
+        "calendar_ladder_best_position": "ஆண்டின் சிறந்த இடம்: #{{position}}",
+        "rival": "ஆண்டின் போட்டியாளர்",
+        "rival_record": "வெற்றிகள் – தோல்விகள்",
+        "years_on_playhex_one": "PlayHex-இல் {{count}} ஆண்டு",
+        "years_on_playhex_other": "PlayHex-இல் {{count}} ஆண்டுகள்",
+        "games_1v1_one": "1v1 ஆட்டம்",
+        "games_1v1_other": "1v1 ஆட்டங்கள்",
+        "bot_games_one": "பாட்களுக்கு எதிரான ஆட்டம்",
+        "bot_games_other": "பாட்களுக்கு எதிரான ஆட்டங்கள்",
+        "active_days_one": "செயலில் இருந்த நாள்",
+        "active_days_other": "செயலில் இருந்த நாட்கள்",
+        "chat_messages_one": "அரட்டைச் செய்தி",
+        "chat_messages_other": "அரட்டைச் செய்திகள்",
+        "ranked_wins_one": "தரவரிசை வெற்றி",
+        "ranked_wins_other": "தரவரிசை வெற்றிகள்",
+        "tournaments_played_one": "ஆடிய போட்டி",
+        "tournaments_played_other": "ஆடிய போட்டிகள்",
+        "tournament_matches_won_out_of_one": "{{total}}-இல் வென்ற போட்டி ஆட்டம்",
+        "tournament_matches_won_out_of_other": "{{total}}-இல் வென்ற போட்டி ஆட்டங்கள்",
+        "ladder_defenses_one": "அரியணைக் காப்பு",
+        "ladder_defenses_other": "அரியணைக் காப்புகள்",
+        "moves_played_one": "ஆடிய நகர்வு",
+        "moves_played_other": "ஆடிய நகர்வுகள்",
+        "distinct_opponents_one": "வெவ்வேறு எதிரி",
+        "distinct_opponents_other": "வெவ்வேறு எதிரிகள்",
+        "ladder_challenges_won_one": "{{total}}-இல் வெற்றி",
+        "ladder_challenges_won_other": "{{total}}-இல் வெற்றிகள்",
+        "month_games_one": "ஆட்டம்",
+        "month_games_other": "ஆட்டங்கள்",
+        "rank_ordinal_other": "{{count}}-ஆவது"
+    }
 }

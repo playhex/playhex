@@ -869,7 +869,8 @@
         "challenge_same_target": "volver a desafiar a este jugador",
         "analyze_position": "analizar posiciones",
         "channel_slow_mode": "modo lento",
-        "create_hexplorer_study": "crear estudios de Hexplorer"
+        "create_hexplorer_study": "crear estudios de Hexplorer",
+        "hexplorer_live_invite": "invitar jugadores a analizar en Hexplorer"
     },
     "observe_all_playing_games": "Observar todas las partidas en curso",
     "enable_notifications_overlay": {
@@ -993,7 +994,11 @@
         "help_dismiss": "Entendido, no volver a mostrar",
         "study_nodes_one": "{{count}} nodo",
         "study_nodes_many": "{{count}} nodos",
-        "study_nodes_other": "{{count}} nodos"
+        "study_nodes_other": "{{count}} nodos",
+        "analyze_together": "Analizar juntos",
+        "tab_ai": "IA",
+        "ai_enabled": "Análisis de IA",
+        "ai_description": "Porcentaje de victoria y mejores jugadas calculados por un motor de IA. Desactivado por defecto: actívalo para usar la IA."
     },
     "player_menu": {
         "open_menu": "Abrir menú del jugador",
@@ -2032,6 +2037,14 @@
             "offline_access": {
                 "title": "Mantener la conexión",
                 "description": "Conservar el acceso mientras no usas la aplicación."
+            },
+            "read_profile": {
+                "title": "Ver tu perfil",
+                "description": "Tu perfil público: nombre de usuario, avatar, país, clasificación..."
+            },
+            "read_ai-worker-keys": {
+                "title": "Ver tus claves de worker de IA",
+                "description": "Para ejecutar un worker de IA con tus claves."
             }
         },
         "check_device_code": "Asegúrate de que este código coincide con el que se muestra en tu dispositivo:"
@@ -2189,8 +2202,19 @@
             "not_a_player": "No juegas en esta partida.",
             "invalid_data": "Datos no válidos.",
             "illegal_move": "Esta jugada no se puede jugar.",
-            "study_required": "Guarda primero el análisis como estudio."
-        }
+            "study_required": "Guarda primero el análisis como estudio.",
+            "not_editor": "No puedes editar este análisis.",
+            "not_streaming": "Inicia primero el stream."
+        },
+        "editors": "Coanalistas",
+        "editors_description": "Los jugadores invitados pueden editar el análisis contigo: jugar jugadas, navegar por el árbol, y su cursor es visible para todos. El análisis de IA sigue siendo tuyo, ellos lo ven como los espectadores.",
+        "invite_editor": "Invitar",
+        "invite_editor_placeholder": "Invitar a un jugador",
+        "remove_editor": "Quitar",
+        "co_analyzing": "Estás coanalizando",
+        "leave_editing": "Dejar de editar",
+        "editor_invitation_toast": "{{pseudo}} te invita a analizar juntos en Hexplorer.",
+        "editor_invitation_open": "Unirse"
     },
     "social_preview": {
         "default_description": "Juega al juego de mesa Hex en línea, contra otras personas o contra la IA. Torneos, puzzles, análisis de partidas.",
@@ -2361,6 +2385,10 @@
             "cijm_2026": {
                 "title": "Torneo de Hex – París 2026",
                 "description": "Torneo gigante de Hex el domingo 24 de mayo de 2026, en el Salón Cultura y Juegos Matemáticos, Place Saint-Sulpice, París. Gratis, todos los niveles, a partir de 8 años."
+            },
+            "katahex": {
+                "title": "KataHex",
+                "description": "KataHex, la IA de Hex más fuerte, creada por HZY. Descarga los modelos de red neuronal de KataHex."
             }
         },
         "n_days_one": "{{count}} día",
@@ -2368,7 +2396,16 @@
         "n_days_other": "{{count}} días",
         "n_hours_one": "{{count}} hora",
         "n_hours_many": "{{count}} horas",
-        "n_hours_other": "{{count}} horas"
+        "n_hours_other": "{{count}} horas",
+        "retrospective": {
+            "title": "Resumen {{year}} de {{player}}",
+            "description": "El año de {{player}} en PlayHex: {{games}} partidas, {{duration}} de juego en directo.",
+            "description_tournament": "El año de {{player}} en PlayHex: {{games}} partidas, {{duration}} de juego en directo, mejor torneo: {{tournament}} (#{{rank}}).",
+            "image_alt": "Resumen {{year}} de {{player}} en PlayHex",
+            "games": "partidas 1v1",
+            "live_play": "de juego en directo",
+            "active_days": "días activos"
+        }
     },
     "game_outcome": {
         "path": "Conexión",
@@ -2401,5 +2438,129 @@
     },
     "n_games_found_one": "{{count}} partida encontrada.",
     "n_games_found_many": "{{count}} partidas encontradas.",
-    "n_games_found_other": "{{count}} partidas encontradas."
+    "n_games_found_other": "{{count}} partidas encontradas.",
+    "y_hex_description": "Juega a Y, un juego muy parecido al Hex: en un tablero triangular, conecta los tres lados para ganar.",
+    "puzzle_royale_description": "Resuelve rompecabezas con otros jugadores en tiempo real: encuentra la jugada ganadora antes de que se acabe el tiempo, el último en pie gana.",
+    "another_experiment": "Otro experimento más…",
+    "matiks_welcome": {
+        "title": "¡Bienvenidos, jugadores de Matiks! 👋",
+        "description": "Se ha creado un tema de tablero para ti, con los colores de Matiks :D",
+        "enable": "Activar",
+        "disable": "Cancelar"
+    },
+    "hex_experiments": {
+        "title": "Experimentos Hex",
+        "intro": "Aplicaciones experimentales en torno al Hex, con tu cuenta de PlayHex. ¡Pruébalas y danos tu opinión!"
+    },
+    "game_player_vs_player": "Partida {{ red }} contra {{ blue }}",
+    "open_challenge": "Desafío abierto",
+    "retrospective": {
+        "title": "Resumen {{year}}",
+        "title_of": "Resumen {{year}} de {{player}}",
+        "list_title": "Resúmenes del año",
+        "list_title_of": "Resúmenes del año de {{player}}",
+        "list_empty": "Todavía no hay ningún resumen. Al principio de cada año se publica un resumen de tu año en PlayHex.",
+        "not_found": "Este resumen no existe o todavía no está disponible.",
+        "share": "Compartir",
+        "link_copied": "¡Enlace copiado!",
+        "share_private_note": "Este resumen es privado: solo las personas con las que compartas el enlace pueden verlo.",
+        "all_retrospectives": "Todos los resúmenes",
+        "top_percent": "Top {{percent}} %",
+        "vs_year": "en {{year}}",
+        "trend_up": "Mejor que en {{year}}",
+        "trend_down": "Más bajo que en {{year}}",
+        "trend_same": "Igual que en {{year}}",
+        "duration_hours_minutes": "{{hours}} h {{minutes}} min",
+        "duration_minutes": "{{minutes}} min",
+        "section": {
+            "activity": "Actividad",
+            "level": "Nivel",
+            "competition": "Competición",
+            "game_of_the_year": "Partida del año",
+            "blunder": "Error del año",
+            "challenges": "Desafíos para {{year}}",
+            "strongest_opponent": "Contrincante más fuerte derrotado",
+            "social": "Social",
+            "calendar": "Tu año, mes a mes"
+        },
+        "live_play_time": "jugado en partidas en directo",
+        "live_thinking_time": "pensando tus jugadas",
+        "rating": "Clasificación a final de año",
+        "rating_rank_explain": "Comparado con otros jugadores activos con una clasificación establecida.",
+        "accuracy": "Precisión",
+        "accuracy_explain": "Porcentaje de victoria conservado de media en cada una de tus jugadas, en tus {{count}} partidas clasificatorias analizadas.",
+        "best_tournaments": "Mejores torneos",
+        "rank_out_of": "{{rank}} de {{count}}",
+        "ladder_best_position": "Mejor posición",
+        "game_context_tournament": "Torneo",
+        "game_context_round": "Ronda {{round}}",
+        "game_context_ladder": "{{ladder}}, partida por el puesto n.º {{place}}",
+        "victory": "Victoria",
+        "review_game": "Revisar la partida",
+        "blunder_context": "Dominabas esta partida contra {player}, hasta que…",
+        "blunder_description": "{{move}}, la jugada que te hizo perder la partida.",
+        "blunder_best_move": "La mejor jugada era {{move}}.",
+        "challenge": {
+            "tournament_podium": "Sube al podio de un torneo",
+            "tournament_win": "Gana un torneo",
+            "beat_bot": "Vence a {{bot}}",
+            "ladder_king": "Conviértete en Rey de la colina",
+            "ladder_king_female": "Conviértete en Reina de la colina",
+            "ladder_reclaim": "Recupera el trono que te pertenece por derecho",
+            "ladder_defenses_one": "Defiende tu trono {{count}} vez",
+            "ladder_defenses_many": "Defiende tu trono {{count}} de veces",
+            "ladder_defenses_other": "Defiende tu trono {{count}} veces"
+        },
+        "lobby_card_title": "¡Ya está disponible tu resumen {{year}}!",
+        "lobby_card_description": "Partidas, torneos, progreso… Descubre tu año en PlayHex.",
+        "lobby_card_button": "Ver mi resumen",
+        "duration_days_hours": "{{days}} d {{hours}} h",
+        "strongest_opponent_explain": "En una partida clasificatoria, según su clasificación actual.",
+        "ladder_best_win_streak": "Mejor racha de victorias",
+        "ladder_time_as_king": "Como rey",
+        "ladder_time_as_king_female": "Como reina",
+        "calendar_ladder_best_position": "Mejor puesto del año: n.º {{position}}",
+        "rival": "Rival del año",
+        "rival_record": "victorias – derrotas",
+        "years_on_playhex_one": "{{count}} año en PlayHex",
+        "years_on_playhex_many": "{{count}} de años en PlayHex",
+        "years_on_playhex_other": "{{count}} años en PlayHex",
+        "games_1v1_one": "partida 1v1",
+        "games_1v1_many": "partidas 1v1",
+        "games_1v1_other": "partidas 1v1",
+        "bot_games_one": "partida contra bots",
+        "bot_games_many": "partidas contra bots",
+        "bot_games_other": "partidas contra bots",
+        "active_days_one": "día activo",
+        "active_days_many": "días activos",
+        "active_days_other": "días activos",
+        "chat_messages_one": "mensaje en el chat",
+        "chat_messages_many": "mensajes en el chat",
+        "chat_messages_other": "mensajes en el chat",
+        "ranked_wins_one": "victoria clasificatoria",
+        "ranked_wins_many": "victorias clasificatorias",
+        "ranked_wins_other": "victorias clasificatorias",
+        "tournaments_played_one": "torneo jugado",
+        "tournaments_played_many": "torneos jugados",
+        "tournaments_played_other": "torneos jugados",
+        "tournament_matches_won_out_of_one": "enfrentamiento de torneo ganado de {{total}}",
+        "tournament_matches_won_out_of_many": "enfrentamientos de torneo ganados de {{total}}",
+        "tournament_matches_won_out_of_other": "enfrentamientos de torneo ganados de {{total}}",
+        "ladder_defenses_one": "defensa del trono",
+        "ladder_defenses_many": "defensas del trono",
+        "ladder_defenses_other": "defensas del trono",
+        "moves_played_one": "jugada realizada",
+        "moves_played_many": "jugadas realizadas",
+        "moves_played_other": "jugadas realizadas",
+        "distinct_opponents_one": "contrincante diferente",
+        "distinct_opponents_many": "contrincantes diferentes",
+        "distinct_opponents_other": "contrincantes diferentes",
+        "ladder_challenges_won_one": "victoria de {{total}}",
+        "ladder_challenges_won_many": "victorias de {{total}}",
+        "ladder_challenges_won_other": "victorias de {{total}}",
+        "month_games_one": "partida",
+        "month_games_many": "partidas",
+        "month_games_other": "partidas",
+        "rank_ordinal_other": "{{count}}.º"
+    }
 }

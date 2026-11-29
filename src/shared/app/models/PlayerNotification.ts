@@ -62,9 +62,9 @@ type PlayerNotificationTypes = {
 
         /**
          * Grammatical gender of the moderated player when the notification was created.
-         * Missing on older notifications.
+         * Missing on older notifications, or 'other' (now base key fallback).
          */
-        context?: 'male' | 'female' | 'other';
+        context?: 'male' | 'female';
 
         /**
          * One of the game with the relevant moderated chat messages

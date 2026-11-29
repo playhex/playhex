@@ -8,6 +8,7 @@ import useSocketStore from './socketStore.js';
 import { notifier } from '../services/notifications/notifier.js';
 import useToastsStore from './toastsStore.js';
 import { t } from 'i18next';
+import { playerGender } from '../../shared/app/playerPronouns.js';
 
 /**
  * Stores player notifications: the ones in the header.
@@ -178,7 +179,7 @@ const usePlayerNotificationsStore = defineStore('playerNotificationsStore', () =
     });
 
     socket.on('hexplorerMatchInvitation', (publicId, host) => {
-        useToastsStore().addToast(t('hexplorer_live.invitation_toast', { pseudo: host.pseudo }), {
+        useToastsStore().addToast(t('hexplorer_live.invitation_toast', { pseudo: host.pseudo, context: playerGender(host) }), {
             level: 'success',
             autoCloseAfter: 0,
             actions: [{
@@ -190,7 +191,7 @@ const usePlayerNotificationsStore = defineStore('playerNotificationsStore', () =
     });
 
     socket.on('hexplorerLiveInvitation', (publicId, host) => {
-        useToastsStore().addToast(t('hexplorer_live.editor_invitation_toast', { pseudo: host.pseudo }), {
+        useToastsStore().addToast(t('hexplorer_live.editor_invitation_toast', { pseudo: host.pseudo, context: playerGender(host) }), {
             level: 'success',
             autoCloseAfter: 0,
             actions: [{

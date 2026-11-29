@@ -49,7 +49,7 @@ Players can set their pronouns: he/him, she/her, they/them, or nothing.
 Some strings are translated with an i18next context depending on these pronouns:
 
 ```ts
-t('ladder.king', { context: playerGender(player) }) // 'male' | 'female' | 'other'
+t('ladder.king', { context: playerGender(player) }) // 'male' | 'female' | undefined
 ```
 
 (`playerGender()` is in `src/shared/app/playerPronouns.ts`.)
@@ -84,10 +84,11 @@ Check whose gender is (or must be) passed as context, because this is what the s
 
 - the logged-in player, when the text talks to "you":
   `confirm_overlay.are_you_sure?`, `tournament_subscribe`, `ladder.intro`, `ladder.nobody_to_challenge`, `ladder.notification.*`, `i_play.first`,
+  `retrospective.*` (the retrospective's player),
 - another player:
-  `undo.*`, `ladder.event.*` (`ladder.event.challenge_defended` uses the opponent's gender),
+  `undo.*`, `cancel_request.player_wants_to_cancel`, `ladder.event.*` (`ladder.event.challenge_defended` uses the opponent's gender),
   `ladder.refusal.*` (the challenged player), `ladder.title` and `ladder.king` (the current leader),
-  `tournament_history.player_*`, `social_preview.*`.
+  `tournament_history.player_*`, `social_preview.*`, `hexplorer_live.*invitation_toast` (the host).
 
 Never use the context to gender a word about someone else.
 For example in `ladder.notification.challenge`, the context is the viewer, not `{{player}}`.
@@ -107,8 +108,14 @@ For example in `ladder.notification.challenge`, the context is the viewer, not `
 - When the language genders the sentence, the base key should be inclusive or neutral, in a way natural for this language,
   and the masculine wording goes in `_male`.
   Examples: es `seguro/a`, it `sicuro/a`, pt `certo(a)`, pl `zostałeś(-aś)`, ru `отменил(а)`, cs `byl(a)`, ar `متأكد/ة`, de `Aufsteiger*in`.
-  A neutral rephrasing is better when it exists: de `Diese Person` instead of `Dieser Spieler`,
+  The base key is for unknown gender: pick the most natural and lightest of the two. Short inclusive marks like `sûr(e)` are fine,
+  but prefer a neutral rephrasing over heavy forms like `joueur/joueuse`: de `Diese Person` instead of `Dieser Spieler`,
   ru `Последняя победа:` instead of `Последний победитель:`.
+- In strings translated without context, avoid the masculine when a neutral wording is just as natural:
+  verbal nouns for buttons (ar `الانضمام إلى لعبة`), `فوز {{player}}` rather than `{{player}} يفوز`.
+  Otherwise keep the usual wording of the language: same natural tone as other locales, never an administrative one.
+- When the code knows the gender, pass it as context and add `_male` / `_female` variants, even if a neutral wording exists:
+  the neutral base key is then only shown when the gender is unknown.
 - Titles like King keep the usual masculine base key, with only a `_female` variant, as in `en.json`.
 - i18next supports plural and gender together (`key_female_one`), but avoid it unless really needed.
 

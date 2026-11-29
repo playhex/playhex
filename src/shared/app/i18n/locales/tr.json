@@ -940,7 +940,11 @@
         "help_how_file": "Çalışmanızı kaydedin (Ctrl+S), paylaşın veya SGF olarak dışa aktarın",
         "help_dismiss": "Anladım, tekrar gösterme",
         "study_nodes_one": "{{count}} düğüm",
-        "study_nodes_other": "{{count}} düğüm"
+        "study_nodes_other": "{{count}} düğüm",
+        "analyze_together": "Birlikte analiz et",
+        "tab_ai": "Yapay zekâ",
+        "ai_enabled": "Yapay zekâ analizi",
+        "ai_description": "Bir yapay zekâ motoru tarafından hesaplanan kazanma oranı ve en iyi hamleler. Varsayılan olarak kapalı: yapay zekâyı kullanmak için etkinleştirin."
     },
     "player_menu": {
         "open_menu": "Oyuncu menüsünü aç",
@@ -1128,7 +1132,8 @@
         "challenge_same_target": "bu oyuncuya tekrar meydan okuma",
         "analyze_position": "konumları analiz etme",
         "channel_slow_mode": "yavaş mod",
-        "create_hexplorer_study": "Hexplorer çalışması oluşturma"
+        "create_hexplorer_study": "Hexplorer çalışması oluşturma",
+        "hexplorer_live_invite": "oyuncuları Hexplorer'da analize davet etme"
     },
     "head_to_head": "Bire bir",
     "never_played_together": "Bu oyuncuyla henüz hiç karşılaşmadınız.",
@@ -1920,6 +1925,14 @@
             "offline_access": {
                 "title": "Bağlı kalmak",
                 "description": "Uygulamayı kullanmadığınız sırada erişimi korumak."
+            },
+            "read_profile": {
+                "title": "Profilinizi görme",
+                "description": "Herkese açık profiliniz: kullanıcı adı, avatar, ülke, puan..."
+            },
+            "read_ai-worker-keys": {
+                "title": "Yapay zekâ worker anahtarlarınızı görme",
+                "description": "Anahtarlarınızla bir yapay zekâ worker'ı çalıştırmak için."
             }
         },
         "check_device_code": "Bu kodun cihazınızda gösterilen kodla aynı olduğundan emin olun:"
@@ -2075,8 +2088,19 @@
             "not_a_player": "Bu oyunda oynamıyorsunuz.",
             "invalid_data": "Geçersiz veri.",
             "illegal_move": "Bu hamle oynanamaz.",
-            "study_required": "Önce analizi çalışma olarak kaydedin."
-        }
+            "study_required": "Önce analizi çalışma olarak kaydedin.",
+            "not_editor": "Bu analizi düzenleyemezsiniz.",
+            "not_streaming": "Önce yayını başlatın."
+        },
+        "editors": "Ortak analistler",
+        "editors_description": "Davet edilen oyuncular analizi sizinle birlikte düzenleyebilir: hamle oynayabilir, ağaçta gezinebilir ve imleçleri herkese görünür. Yapay zekâ analizi sizde kalır, onlar bunu izleyiciler gibi görür.",
+        "invite_editor": "Davet et",
+        "invite_editor_placeholder": "Bir oyuncu davet et",
+        "remove_editor": "Kaldır",
+        "co_analyzing": "Ortak analiz yapıyorsunuz",
+        "leave_editing": "Düzenlemeyi bırak",
+        "editor_invitation_toast": "{{pseudo}} sizi Hexplorer'da birlikte analiz yapmaya davet ediyor.",
+        "editor_invitation_open": "Katıl"
     },
     "social_preview": {
         "default_description": "Hex masa oyununu diğer oyunculara veya YZ'ye karşı çevrimiçi oynayın. Turnuvalar, bulmacalar, oyun analizi.",
@@ -2237,12 +2261,25 @@
             "cijm_2026": {
                 "title": "Hex turnuvası – Paris 2026",
                 "description": "24 Mayıs 2026 Pazar günü Kültür ve Matematik Oyunları Fuarı'nda, Place Saint-Sulpice, Paris'te dev Hex turnuvası. Ücretsiz, her seviyeye açık, 8 yaşından itibaren."
+            },
+            "katahex": {
+                "title": "KataHex",
+                "description": "HZY tarafından geliştirilen en güçlü Hex yapay zekâsı KataHex. KataHex sinir ağı modellerini indirin."
             }
         },
         "n_days_one": "{{count}} gün",
         "n_days_other": "{{count}} gün",
         "n_hours_one": "{{count}} saat",
-        "n_hours_other": "{{count}} saat"
+        "n_hours_other": "{{count}} saat",
+        "retrospective": {
+            "title": "{{player}}: {{year}} yılı özeti",
+            "description": "{{player}} için PlayHex'te bir yıl: {{games}} oyun, {{duration}} canlı oyun.",
+            "description_tournament": "{{player}} için PlayHex'te bir yıl: {{games}} oyun, {{duration}} canlı oyun, en iyi turnuva: {{tournament}} (#{{rank}}).",
+            "image_alt": "{{player}}: PlayHex'te {{year}} yılı özeti",
+            "games": "1v1 oyun",
+            "live_play": "canlı oyun",
+            "active_days": "aktif gün"
+        }
     },
     "game_outcome": {
         "path": "Bağlantı",
@@ -2274,5 +2311,115 @@
         "month": "Ay"
     },
     "n_games_found_one": "{{count}} oyun bulundu.",
-    "n_games_found_other": "{{count}} oyun bulundu."
+    "n_games_found_other": "{{count}} oyun bulundu.",
+    "y_hex_description": "Hex'e çok yakın bir oyun olan Y'yi oynayın: üçgen bir tahtada, kazanmak için üç kenarı birbirine bağlayın.",
+    "puzzle_royale_description": "Bulmacaları gerçek zamanlı olarak birlikte çözün: süre dolmadan kazandıran hamleyi bulun, ayakta kalan son kişi kazanır.",
+    "another_experiment": "Bir deney daha…",
+    "matiks_welcome": {
+        "title": "Hoş geldiniz Matiks oyuncuları! 👋",
+        "description": "Sizin için Matiks renklerinde bir tahta teması hazırlandı :D",
+        "enable": "Etkinleştir",
+        "disable": "İptal"
+    },
+    "hex_experiments": {
+        "title": "Hex Deneyleri",
+        "intro": "PlayHex hesabınızla kullanabileceğiniz, Hex etrafında deneysel uygulamalar. Deneyin ve görüşlerinizi paylaşın!"
+    },
+    "game_player_vs_player": "Oyun: {{ red }} - {{ blue }}",
+    "open_challenge": "Açık meydan okuma",
+    "retrospective": {
+        "title": "{{year}} yılı özeti",
+        "title_of": "{{player}}: {{year}} yılı özeti",
+        "list_title": "Yıl özetleri",
+        "list_title_of": "{{player}}: yıl özetleri",
+        "list_empty": "Henüz yıl özeti yok. PlayHex'teki yılının özeti her yılın başında yayınlanır.",
+        "not_found": "Bu yıl özeti mevcut değil veya henüz yayınlanmadı.",
+        "share": "Paylaş",
+        "link_copied": "Bağlantı kopyalandı!",
+        "share_private_note": "Bu yıl özeti gizli: yalnızca bağlantıyı paylaştığın kişiler görebilir.",
+        "all_retrospectives": "Tüm yıl özetleri",
+        "top_percent": "İlk %{{percent}}",
+        "vs_year": "{{year}} yılında",
+        "trend_up": "{{year}} yılından daha iyi",
+        "trend_down": "{{year}} yılından daha düşük",
+        "trend_same": "{{year}} yılıyla aynı",
+        "duration_hours_minutes": "{{hours}} sa {{minutes}} dk",
+        "duration_minutes": "{{minutes}} dk",
+        "section": {
+            "activity": "Etkinlik",
+            "level": "Seviye",
+            "competition": "Rekabet",
+            "game_of_the_year": "Yılın oyunu",
+            "blunder": "Yılın hatası",
+            "challenges": "{{year}} için hedefler",
+            "strongest_opponent": "Yenilen en güçlü rakip",
+            "social": "Sosyal",
+            "calendar": "Ay ay senin yılın"
+        },
+        "live_play_time": "canlı oyunlarda oynandı",
+        "live_thinking_time": "hamlelerini düşünerek geçti",
+        "rating": "Yıl sonu puanı",
+        "rating_rank_explain": "Puanı kesinleşmiş diğer aktif oyuncularla karşılaştırıldığında.",
+        "accuracy": "İsabet",
+        "accuracy_explain": "Analiz edilen {{count}} sıralı oyununda, her hamlende ortalama korunan kazanma oranı.",
+        "best_tournaments": "En iyi turnuvalar",
+        "rank_out_of": "{{count}} kişide {{rank}}",
+        "ladder_best_position": "En iyi sıra",
+        "game_context_tournament": "Turnuva",
+        "game_context_round": "{{round}}. tur",
+        "game_context_ladder": "{{ladder}}, {{place}}. sıra için oyun",
+        "victory": "Zafer",
+        "review_game": "Oyunu incele",
+        "blunder_context": "{player} karşısında bu oyunda üstündün, ta ki…",
+        "blunder_description": "{{move}}, sana oyunu kaybettiren hamle.",
+        "blunder_best_move": "En iyi hamle {{move}} idi.",
+        "challenge": {
+            "tournament_podium": "Bir turnuvada podyuma çık",
+            "tournament_win": "Bir turnuva kazan",
+            "beat_bot": "{{bot}} botunu yen",
+            "ladder_king": "Tepenin Kralı ol",
+            "ladder_king_female": "Tepenin Kraliçesi ol",
+            "ladder_reclaim": "Hakkın olan tahtı geri al",
+            "ladder_defenses_one": "Tahtını {{count}} kez savun",
+            "ladder_defenses_other": "Tahtını {{count}} kez savun"
+        },
+        "lobby_card_title": "{{year}} yılı özetin yayında!",
+        "lobby_card_description": "Oyunlar, turnuvalar, gelişim… PlayHex'teki yılını keşfet.",
+        "lobby_card_button": "Yıl özetimi gör",
+        "duration_days_hours": "{{days}} g {{hours}} sa",
+        "strongest_opponent_explain": "Sıralı bir oyunda, güncel puanına göre.",
+        "ladder_best_win_streak": "En uzun galibiyet serisi",
+        "ladder_time_as_king": "Kral olarak",
+        "ladder_time_as_king_female": "Kraliçe olarak",
+        "calendar_ladder_best_position": "Yılın en iyi sırası: #{{position}}",
+        "rival": "Yılın rakibi",
+        "rival_record": "galibiyet – mağlubiyet",
+        "years_on_playhex_one": "PlayHex'te {{count}} yıl",
+        "years_on_playhex_other": "PlayHex'te {{count}} yıl",
+        "games_1v1_one": "1v1 oyun",
+        "games_1v1_other": "1v1 oyun",
+        "bot_games_one": "botlara karşı oyun",
+        "bot_games_other": "botlara karşı oyun",
+        "active_days_one": "aktif gün",
+        "active_days_other": "aktif gün",
+        "chat_messages_one": "sohbet mesajı",
+        "chat_messages_other": "sohbet mesajı",
+        "ranked_wins_one": "sıralı galibiyet",
+        "ranked_wins_other": "sıralı galibiyet",
+        "tournaments_played_one": "oynanan turnuva",
+        "tournaments_played_other": "oynanan turnuva",
+        "tournament_matches_won_out_of_one": "kazanılan turnuva maçı ({{total}} maçta)",
+        "tournament_matches_won_out_of_other": "kazanılan turnuva maçı ({{total}} maçta)",
+        "ladder_defenses_one": "taht savunması",
+        "ladder_defenses_other": "taht savunması",
+        "moves_played_one": "oynanan hamle",
+        "moves_played_other": "oynanan hamle",
+        "distinct_opponents_one": "farklı rakip",
+        "distinct_opponents_other": "farklı rakip",
+        "ladder_challenges_won_one": "galibiyet ({{total}} maçta)",
+        "ladder_challenges_won_other": "galibiyet ({{total}} maçta)",
+        "month_games_one": "oyun",
+        "month_games_other": "oyun",
+        "rank_ordinal_other": "{{count}}."
+    }
 }

@@ -981,7 +981,11 @@
         "help_dismiss": "Rozumím, už nezobrazovat",
         "study_nodes_one": "{{count}} uzel",
         "study_nodes_few": "{{count}} uzly",
-        "study_nodes_other": "{{count}} uzlů"
+        "study_nodes_other": "{{count}} uzlů",
+        "analyze_together": "Analyzovat společně",
+        "tab_ai": "AI",
+        "ai_enabled": "AI analýza",
+        "ai_description": "Pravděpodobnost výhry a nejlepší tahy spočítané AI enginem. Ve výchozím stavu vypnuto: zapněte, chcete-li AI používat."
     },
     "player_menu": {
         "open_menu": "Otevřít menu hráče",
@@ -1226,7 +1230,8 @@
         "challenge_player": "vyzývání hráče",
         "challenge_same_target": "opětovné vyzývání tohoto hráče",
         "analyze_position": "analyzování pozic",
-        "create_hexplorer_study": "vytváření studií v Hexploreru"
+        "create_hexplorer_study": "vytváření studií v Hexploreru",
+        "hexplorer_live_invite": "zvaní hráčů k analýze v Hexploreru"
     },
     "head_to_head": "Vzájemné zápasy",
     "never_played_together": "S tímto hráčem jste ještě nikdy nehráli.",
@@ -2006,6 +2011,14 @@
             "offline_access": {
                 "title": "Zůstat připojen",
                 "description": "Zachovat přístup, i když aplikaci nepoužíváte."
+            },
+            "read_profile": {
+                "title": "Zobrazit váš profil",
+                "description": "Váš veřejný profil: přezdívka, avatar, země, hodnocení..."
+            },
+            "read_ai-worker-keys": {
+                "title": "Zobrazit vaše klíče AI workerů",
+                "description": "Pro spuštění AI workeru s vašimi klíči."
             }
         },
         "check_device_code": "Ověřte, že tento kód odpovídá kódu zobrazenému na vašem zařízení:"
@@ -2172,8 +2185,19 @@
             "not_a_player": "V této partii nehrajete.",
             "invalid_data": "Neplatná data.",
             "illegal_move": "Tento tah nelze zahrát.",
-            "study_required": "Nejdřív uložte analýzu jako studii."
-        }
+            "study_required": "Nejdřív uložte analýzu jako studii.",
+            "not_editor": "Tuto analýzu nemůžete upravovat.",
+            "not_streaming": "Nejprve spusťte stream."
+        },
+        "editors": "Spoluanalytici",
+        "editors_description": "Pozvaní hráči mohou upravovat analýzu s vámi: hrát tahy, procházet strom a jejich kurzor vidí všichni. AI analýza zůstává vaše, vidí ji stejně jako diváci.",
+        "invite_editor": "Pozvat",
+        "invite_editor_placeholder": "Pozvat hráče",
+        "remove_editor": "Odebrat",
+        "co_analyzing": "Spoluanalyzujete",
+        "leave_editing": "Přestat upravovat",
+        "editor_invitation_toast": "{{pseudo}} vás zve ke společné analýze v Hexploreru.",
+        "editor_invitation_open": "Připojit se"
     },
     "social_preview": {
         "default_description": "Hrajte deskovou hru Hex online proti ostatním hráčům nebo AI. Turnaje, úlohy, analýza her.",
@@ -2344,6 +2368,10 @@
             "cijm_2026": {
                 "title": "Turnaj v Hexu – Paříž 2026",
                 "description": "Obří turnaj v Hexu v neděli 24. května 2026 na veletrhu Kultura a matematické hry, Place Saint-Sulpice, Paříž. Zdarma, všechny úrovně, od 8 let."
+            },
+            "katahex": {
+                "title": "KataHex",
+                "description": "KataHex, nejsilnější AI pro Hex, vytvořená HZY. Stáhněte si modely neuronových sítí KataHex."
             }
         },
         "n_days_one": "{{count}} den",
@@ -2351,7 +2379,16 @@
         "n_days_other": "{{count}} dní",
         "n_hours_one": "{{count}} hodina",
         "n_hours_few": "{{count}} hodiny",
-        "n_hours_other": "{{count}} hodin"
+        "n_hours_other": "{{count}} hodin",
+        "retrospective": {
+            "title": "Ohlédnutí za rokem {{year}}: {{player}}",
+            "description": "{{player}} – rok na PlayHexu: partie {{games}}, živá hra {{duration}}.",
+            "description_tournament": "{{player}} – rok na PlayHexu: partie {{games}}, živá hra {{duration}}, nejlepší turnaj: {{tournament}} (#{{rank}}).",
+            "image_alt": "Ohlédnutí za rokem {{year}}: {{player}} na PlayHexu",
+            "games": "partií 1v1",
+            "live_play": "živé hry",
+            "active_days": "aktivních dní"
+        }
     },
     "game_outcome": {
         "path": "Spojení",
@@ -2384,5 +2421,131 @@
     },
     "n_games_found_one": "Nalezena {{count}} hra.",
     "n_games_found_few": "Nalezeny {{count}} hry.",
-    "n_games_found_other": "Nalezeno {{count}} her."
+    "n_games_found_other": "Nalezeno {{count}} her.",
+    "y_hex_description": "Hrajte Y, hru velmi podobnou Hexu: na trojúhelníkové desce propojte všechny tři strany a vyhrajte.",
+    "puzzle_royale_description": "Řešte úlohy společně v reálném čase: najděte vítězný tah, než vyprší čas. Kdo vydrží nejdéle, vyhrává.",
+    "another_experiment": "Další experiment…",
+    "matiks_welcome": {
+        "title": "Vítejte, hráči Matiks! 👋",
+        "description": "Připravili jsme pro vás motiv desky v barvách Matiks :D",
+        "enable": "Zapnout",
+        "disable": "Zrušit"
+    },
+    "hex_experiments": {
+        "title": "Experimenty s Hexem",
+        "intro": "Experimentální aplikace kolem Hexu, s vaším účtem PlayHex. Vyzkoušejte je a dejte nám zpětnou vazbu!"
+    },
+    "game_player_vs_player": "Partie {{ red }} proti {{ blue }}",
+    "open_challenge": "Otevřená výzva",
+    "retrospective": {
+        "title": "Ohlédnutí za rokem {{year}}",
+        "title_of": "Ohlédnutí za rokem {{year}}: {{player}}",
+        "list_title": "Ohlédnutí za rokem",
+        "list_title_of": "Ohlédnutí za rokem: {{player}}",
+        "list_empty": "Zatím žádné ohlédnutí. Ohlédnutí za vaším rokem na PlayHexu se zveřejňuje na začátku každého roku.",
+        "not_found": "Toto ohlédnutí neexistuje, nebo ještě není dostupné.",
+        "share": "Sdílet",
+        "link_copied": "Odkaz zkopírován!",
+        "share_private_note": "Toto ohlédnutí je soukromé: vidí ho jen lidé, se kterými sdílíte odkaz.",
+        "all_retrospectives": "Všechna ohlédnutí",
+        "top_percent": "Top {{percent}} %",
+        "vs_year": "v roce {{year}}",
+        "trend_up": "Lepší než v roce {{year}}",
+        "trend_down": "Nižší než v roce {{year}}",
+        "trend_same": "Stejné jako v roce {{year}}",
+        "duration_hours_minutes": "{{hours}} h {{minutes}} min",
+        "duration_minutes": "{{minutes}} min",
+        "section": {
+            "activity": "Aktivita",
+            "level": "Úroveň",
+            "competition": "Soutěž",
+            "game_of_the_year": "Partie roku",
+            "blunder": "Hrubka roku",
+            "challenges": "Výzvy na rok {{year}}",
+            "strongest_opponent": "Nejsilnější poražený soupeř",
+            "social": "Komunita",
+            "calendar": "Váš rok měsíc po měsíci"
+        },
+        "live_play_time": "odehráno v živých partiích",
+        "live_thinking_time": "přemýšlení nad vašimi tahy",
+        "rating": "Hodnocení na konci roku",
+        "rating_rank_explain": "Ve srovnání s ostatními aktivními hráči s ustáleným hodnocením.",
+        "accuracy": "Přesnost",
+        "accuracy_explain": "Průměrně udržená pravděpodobnost výhry u každého vašeho tahu, ve vašich {{count}} analyzovaných žebříčkových partiích.",
+        "best_tournaments": "Nejlepší turnaje",
+        "rank_out_of": "{{rank}} z {{count}}",
+        "ladder_best_position": "Nejlepší pozice",
+        "game_context_tournament": "Turnaj",
+        "game_context_round": "Kolo {{round}}",
+        "game_context_ladder": "{{ladder}}, partie o místo č. {{place}}",
+        "victory": "Výhra",
+        "review_game": "Prohlédnout partii",
+        "blunder_context": "Ovládal(a) jste tuto partii proti {player}, dokud…",
+        "blunder_context_male": "Ovládal jste tuto partii proti {player}, dokud…",
+        "blunder_context_female": "Ovládala jste tuto partii proti {player}, dokud…",
+        "blunder_description": "{{move}}, tah, který vás stál partii.",
+        "blunder_best_move": "Nejlepší tah byl {{move}}.",
+        "challenge": {
+            "tournament_podium": "Dostaňte se na stupně vítězů turnaje",
+            "tournament_win": "Vyhrajte turnaj",
+            "beat_bot": "Porazte {{bot}}",
+            "ladder_king": "Staňte se Králem kopce",
+            "ladder_king_female": "Staňte se Královnou kopce",
+            "ladder_reclaim": "Získejte zpět trůn, který vám právem patří",
+            "ladder_defenses_one": "Ubraňte svůj trůn {{count}}krát",
+            "ladder_defenses_few": "Ubraňte svůj trůn {{count}}krát",
+            "ladder_defenses_other": "Ubraňte svůj trůn {{count}}krát"
+        },
+        "lobby_card_title": "Vaše ohlédnutí za rokem {{year}} je tady!",
+        "lobby_card_description": "Partie, turnaje, pokrok… Objevte svůj rok na PlayHexu.",
+        "lobby_card_button": "Zobrazit moje ohlédnutí",
+        "duration_days_hours": "{{days}} d {{hours}} h",
+        "strongest_opponent_explain": "V žebříčkové partii, podle aktuálního hodnocení.",
+        "ladder_best_win_streak": "Nejdelší série výher",
+        "ladder_time_as_king": "Jako král",
+        "ladder_time_as_king_female": "Jako královna",
+        "calendar_ladder_best_position": "Nejlepší místo roku: č. {{position}}",
+        "rival": "Rival roku",
+        "rival_record": "výhry – prohry",
+        "years_on_playhex_one": "{{count}} rok na PlayHexu",
+        "years_on_playhex_few": "{{count}} roky na PlayHexu",
+        "years_on_playhex_other": "{{count}} let na PlayHexu",
+        "games_1v1_one": "partie 1v1",
+        "games_1v1_few": "partie 1v1",
+        "games_1v1_other": "partií 1v1",
+        "bot_games_one": "partie proti botům",
+        "bot_games_few": "partie proti botům",
+        "bot_games_other": "partií proti botům",
+        "active_days_one": "aktivní den",
+        "active_days_few": "aktivní dny",
+        "active_days_other": "aktivních dní",
+        "chat_messages_one": "zpráva v chatu",
+        "chat_messages_few": "zprávy v chatu",
+        "chat_messages_other": "zpráv v chatu",
+        "ranked_wins_one": "žebříčková výhra",
+        "ranked_wins_few": "žebříčkové výhry",
+        "ranked_wins_other": "žebříčkových výher",
+        "tournaments_played_one": "odehraný turnaj",
+        "tournaments_played_few": "odehrané turnaje",
+        "tournaments_played_other": "odehraných turnajů",
+        "tournament_matches_won_out_of_one": "vyhraný turnajový zápas z {{total}}",
+        "tournament_matches_won_out_of_few": "vyhrané turnajové zápasy z {{total}}",
+        "tournament_matches_won_out_of_other": "vyhraných turnajových zápasů z {{total}}",
+        "ladder_defenses_one": "obrana trůnu",
+        "ladder_defenses_few": "obrany trůnu",
+        "ladder_defenses_other": "obran trůnu",
+        "moves_played_one": "odehraný tah",
+        "moves_played_few": "odehrané tahy",
+        "moves_played_other": "odehraných tahů",
+        "distinct_opponents_one": "různý soupeř",
+        "distinct_opponents_few": "různí soupeři",
+        "distinct_opponents_other": "různých soupeřů",
+        "ladder_challenges_won_one": "výhra z {{total}}",
+        "ladder_challenges_won_few": "výhry z {{total}}",
+        "ladder_challenges_won_other": "výher z {{total}}",
+        "month_games_one": "partie",
+        "month_games_few": "partie",
+        "month_games_other": "partií",
+        "rank_ordinal_other": "{{count}}."
+    }
 }

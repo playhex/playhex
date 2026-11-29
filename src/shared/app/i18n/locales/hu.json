@@ -940,7 +940,11 @@
         "help_how_file": "Mentsd a tanulmányt (Ctrl+S), oszd meg, vagy exportáld SGF-ként",
         "help_dismiss": "Értem, ne mutasd újra",
         "study_nodes_one": "{{count}} csomópont",
-        "study_nodes_other": "{{count}} csomópont"
+        "study_nodes_other": "{{count}} csomópont",
+        "analyze_together": "Közös elemzés",
+        "tab_ai": "MI",
+        "ai_enabled": "MI-elemzés",
+        "ai_description": "Egy MI-motor által számolt nyerési esély és legjobb lépések. Alapértelmezés szerint ki van kapcsolva: kapcsold be az MI használatához."
     },
     "player_menu": {
         "open_menu": "Játékosmenü megnyitása",
@@ -1182,7 +1186,8 @@
         "challenge_player": "játékos kihívása",
         "challenge_same_target": "ugyanannak a játékosnak az újbóli kihívása",
         "analyze_position": "állások elemzése",
-        "create_hexplorer_study": "Hexplorer-tanulmányok létrehozása"
+        "create_hexplorer_study": "Hexplorer-tanulmányok létrehozása",
+        "hexplorer_live_invite": "játékosok meghívása elemzésre a Hexplorerben"
     },
     "head_to_head": "Egymás ellen",
     "never_played_together": "Még soha nem játszottál ez ellen a játékos ellen.",
@@ -1914,6 +1919,14 @@
             "offline_access": {
                 "title": "Kapcsolatban maradni",
                 "description": "Hozzáférés megtartása, amíg nem használod az alkalmazást."
+            },
+            "read_profile": {
+                "title": "A profilod megtekintése",
+                "description": "A nyilvános profilod: becenév, avatar, ország, pontszám..."
+            },
+            "read_ai-worker-keys": {
+                "title": "Az AI worker kulcsaid megtekintése",
+                "description": "Egy AI worker futtatásához a kulcsaiddal."
             }
         },
         "check_device_code": "Ellenőrizd, hogy ez a kód megegyezik-e az eszközödön megjelenő kóddal:"
@@ -2075,8 +2088,19 @@
             "not_a_player": "Nem játszol ebben a játszmában.",
             "invalid_data": "Érvénytelen adatok.",
             "illegal_move": "Ez a lépés nem játszható meg.",
-            "study_required": "Előbb mentsd el az elemzést tanulmányként."
-        }
+            "study_required": "Előbb mentsd el az elemzést tanulmányként.",
+            "not_editor": "Nem szerkesztheted ezt az elemzést.",
+            "not_streaming": "Először indítsd el a streamet."
+        },
+        "editors": "Társelemzők",
+        "editors_description": "A meghívott játékosok veled együtt szerkeszthetik az elemzést: lépéseket játszhatnak, navigálhatnak a fában, és a kurzoruk mindenki számára látható. Az MI-elemzés a tiéd marad, ők a nézőkhöz hasonlóan látják.",
+        "invite_editor": "Meghívás",
+        "invite_editor_placeholder": "Játékos meghívása",
+        "remove_editor": "Eltávolítás",
+        "co_analyzing": "Társelemzőként veszel részt",
+        "leave_editing": "Szerkesztés befejezése",
+        "editor_invitation_toast": "{{pseudo}} meghív, hogy elemezzetek együtt a Hexplorerben.",
+        "editor_invitation_open": "Csatlakozás"
     },
     "social_preview": {
         "default_description": "Játssz Hex társasjátékot online más játékosok vagy MI ellen. Versenyek, feladványok, játszmaelemzés.",
@@ -2237,12 +2261,25 @@
             "cijm_2026": {
                 "title": "Hex-verseny – Párizs 2026",
                 "description": "Óriás Hex-verseny 2026. május 24-én, vasárnap, a Kultúra és Matematikai Játékok Szalonján, Place Saint-Sulpice, Párizs. Ingyenes, minden szintnek, 8 éves kortól."
+            },
+            "katahex": {
+                "title": "KataHex",
+                "description": "KataHex, a legerősebb Hex MI, HZY készítette. Töltsd le a KataHex neurális hálózati modelljeit."
             }
         },
         "n_days_one": "{{count}} nap",
         "n_days_other": "{{count}} nap",
         "n_hours_one": "{{count}} óra",
-        "n_hours_other": "{{count}} óra"
+        "n_hours_other": "{{count}} óra",
+        "retrospective": {
+            "title": "{{player}} évértékelője: {{year}}",
+            "description": "{{player}} éve a PlayHexen: {{games}} játszma, {{duration}} élő játék.",
+            "description_tournament": "{{player}} éve a PlayHexen: {{games}} játszma, {{duration}} élő játék, legjobb verseny: {{tournament}} (#{{rank}}).",
+            "image_alt": "{{player}} évértékelője a PlayHexen: {{year}}",
+            "games": "1v1 játszma",
+            "live_play": "élő játék",
+            "active_days": "aktív nap"
+        }
     },
     "game_outcome": {
         "path": "Összeköttetés",
@@ -2274,5 +2311,116 @@
         "month": "Hónap"
     },
     "n_games_found_one": "{{count}} játszma található.",
-    "n_games_found_other": "{{count}} játszma található."
+    "n_games_found_other": "{{count}} játszma található.",
+    "y_hex_description": "Játssz Y-t, a Hexhez nagyon hasonló játékot: egy háromszög alakú táblán kösd össze mindhárom oldalt a győzelemhez.",
+    "puzzle_royale_description": "Oldj meg feladványokat másokkal együtt, valós időben: találd meg a nyerő lépést, mielőtt lejár az idő. Aki utolsóként marad, nyer.",
+    "another_experiment": "Még egy kísérlet…",
+    "matiks_welcome": {
+        "title": "Üdv, Matiks-játékosok! 👋",
+        "description": "Készült nektek egy táblatéma, Matiks-színekben :D",
+        "enable": "Bekapcsolás",
+        "disable": "Mégse"
+    },
+    "hex_experiments": {
+        "title": "Hex-kísérletek",
+        "intro": "Kísérleti alkalmazások a Hex körül, a PlayHex-fiókoddal. Próbáld ki őket, és mondd el a véleményed!"
+    },
+    "game_player_vs_player": "Játszma: {{ red }} – {{ blue }}",
+    "open_challenge": "Nyílt kihívás",
+    "retrospective": {
+        "title": "Évértékelő {{year}}",
+        "title_of": "{{player}} évértékelője: {{year}}",
+        "list_title": "Évértékelők",
+        "list_title_of": "{{player}} évértékelői",
+        "list_empty": "Még nincs évértékelő. A PlayHexen töltött évedről minden év elején megjelenik egy értékelő.",
+        "not_found": "Ez az évértékelő nem létezik, vagy még nem érhető el.",
+        "share": "Megosztás",
+        "link_copied": "Link kimásolva!",
+        "share_private_note": "Ez az évértékelő privát: csak azok láthatják, akikkel megosztod a linket.",
+        "all_retrospectives": "Összes évértékelő",
+        "top_percent": "Top {{percent}}%",
+        "vs_year": "a {{year}}. évben",
+        "trend_up": "Jobb, mint a {{year}}. évben",
+        "trend_down": "Alacsonyabb, mint a {{year}}. évben",
+        "trend_same": "Ugyanannyi, mint a {{year}}. évben",
+        "duration_hours_minutes": "{{hours}} ó {{minutes}} p",
+        "duration_minutes": "{{minutes}} p",
+        "section": {
+            "activity": "Aktivitás",
+            "level": "Szint",
+            "competition": "Verseny",
+            "game_of_the_year": "Az év játszmája",
+            "blunder": "Az év bakija",
+            "challenges": "Kihívások: {{year}}",
+            "strongest_opponent": "A legerősebb legyőzött ellenfél",
+            "social": "Közösség",
+            "calendar": "Az éved hónapról hónapra"
+        },
+        "live_play_time": "élő játszmákban játszva",
+        "live_thinking_time": "gondolkodás a lépéseiden",
+        "rating": "Pontszám az év végén",
+        "rating_rank_explain": "Más aktív, megalapozott pontszámmal rendelkező játékosokhoz képest.",
+        "accuracy": "Pontosság",
+        "accuracy_explain": "Átlagosan megtartott nyerési esély minden lépésednél, a {{count}} elemzett rangsorolt játszmádban.",
+        "best_tournaments": "Legjobb versenyek",
+        "rank_out_of": "{{rank}} / {{count}}",
+        "ladder_best_position": "Legjobb helyezés",
+        "game_context_tournament": "Verseny",
+        "game_context_round": "{{round}}. forduló",
+        "game_context_ladder": "{{ladder}}, játszma a(z) {{place}}. helyért",
+        "victory": "Győzelem",
+        "review_game": "Játszma visszanézése",
+        "blunder_context": "Uraltad ezt a játszmát {player} ellen, egészen addig, amíg…",
+        "blunder_description": "{{move}}, a lépés, amivel elvesztetted a játszmát.",
+        "blunder_best_move": "A legjobb lépés {{move}} lett volna.",
+        "challenge": {
+            "tournament_podium": "Állj dobogóra egy versenyen",
+            "tournament_win": "Nyerj meg egy versenyt",
+            "beat_bot": "Győzd le: {{bot}}",
+            "ladder_king": "Légy a domb királya",
+            "ladder_king_female": "Légy a domb királynője",
+            "ladder_reclaim": "Szerezd vissza a trónt, amely jogosan a tiéd",
+            "ladder_defenses_one": "Védd meg a trónod {{count}} alkalommal",
+            "ladder_defenses_other": "Védd meg a trónod {{count}} alkalommal"
+        },
+        "lobby_card_title": "Megjelent az évértékelőd: {{year}}!",
+        "lobby_card_description": "Játszmák, versenyek, fejlődés… Fedezd fel az éved a PlayHexen.",
+        "lobby_card_button": "Évértékelőm megtekintése",
+        "duration_days_hours": "{{days}} n {{hours}} ó",
+        "strongest_opponent_explain": "Rangsorolt játszmában, a jelenlegi pontszáma alapján.",
+        "ladder_best_win_streak": "Leghosszabb győzelmi sorozat",
+        "ladder_time_as_king": "Királyként",
+        "ladder_time_as_king_female": "Királynőként",
+        "calendar_ladder_best_position": "Az év legjobb helyezése: {{position}}.",
+        "rival": "Az év riválisa",
+        "rival_record": "győzelem – vereség",
+        "years_on_playhex_one": "{{count}} év a PlayHexen",
+        "years_on_playhex_other": "{{count}} év a PlayHexen",
+        "games_1v1_one": "1v1 játszma",
+        "games_1v1_other": "1v1 játszma",
+        "bot_games_one": "játszma botok ellen",
+        "bot_games_other": "játszma botok ellen",
+        "active_days_one": "aktív nap",
+        "active_days_other": "aktív nap",
+        "chat_messages_one": "chatüzenet",
+        "chat_messages_other": "chatüzenet",
+        "ranked_wins_one": "rangsorolt győzelem",
+        "ranked_wins_other": "rangsorolt győzelem",
+        "tournaments_played_one": "lejátszott verseny",
+        "tournaments_played_other": "lejátszott verseny",
+        "tournament_matches_won_out_of_one": "megnyert versenymérkőzés ennyiből: {{total}}",
+        "tournament_matches_won_out_of_other": "megnyert versenymérkőzés ennyiből: {{total}}",
+        "ladder_defenses_one": "trónvédés",
+        "ladder_defenses_other": "trónvédés",
+        "moves_played_one": "megtett lépés",
+        "moves_played_other": "megtett lépés",
+        "distinct_opponents_one": "különböző ellenfél",
+        "distinct_opponents_other": "különböző ellenfél",
+        "ladder_challenges_won_one": "győzelem ennyiből: {{total}}",
+        "ladder_challenges_won_other": "győzelem ennyiből: {{total}}",
+        "month_games_one": "játszma",
+        "month_games_other": "játszma",
+        "rank_ordinal_one": "{{count}}.",
+        "rank_ordinal_other": "{{count}}."
+    }
 }

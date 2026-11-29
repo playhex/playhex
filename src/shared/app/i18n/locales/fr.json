@@ -68,7 +68,8 @@
             "notifications": "Notifications",
             "ai_workers": "Workers IA",
             "connected_applications": "Applications connectées",
-            "technical_info": "Infos techniques"
+            "technical_info": "Infos techniques",
+            "security": "Sécurité"
         },
         "audio": "Audio",
         "moderation": "Modération"
@@ -747,7 +748,11 @@
             "stones_other": "{{player}} place encore {{count}} pierres.",
             "stones_you_one": "Placez encore 1 pierre.",
             "stones_you_other": "Placez encore {{count}} pierres.",
-            "refuse_swap": "Ne pas swapper"
+            "refuse_swap": "Ne pas swapper",
+            "no_swap_many": "Swap désactivé : {{player}} place {{count}} pierres.",
+            "no_swap_you_many": "Swap désactivé : placez {{count}} pierres.",
+            "stones_many": "{{player}} place encore {{count}} pierres.",
+            "stones_you_many": "Placez encore {{count}} pierres."
         }
     },
     "chat": "Tchat",
@@ -1699,7 +1704,8 @@
         "abstract_play_url": "Abstract Play : URL",
         "abstract_play_debug": "Abstract Play : copier depuis « Debugging information » sous le plateau",
         "policy_show_numbers": "Afficher les valeurs de policy",
-        "policy_show_best_mark": "Marquer le meilleur coup"
+        "policy_show_best_mark": "Marquer le meilleur coup",
+        "study_nodes_many": "{{count}} nœuds"
     },
     "hexplorer_live": {
         "title": "Hexplorer live",
@@ -2358,6 +2364,10 @@
             "cijm_2026": {
                 "title": "Tournoi de Hex – Paris 2026",
                 "description": "Tournoi géant de Hex le dimanche 24 mai 2026, au Salon Culture & Jeux Mathématiques, place Saint-Sulpice à Paris. Gratuit, tous niveaux, dès 8 ans."
+            },
+            "katahex": {
+                "title": "KataHex",
+                "description": "KataHex, l'IA de Hex la plus forte, créée par HZY. Téléchargez les modèles de réseau de neurones KataHex."
             }
         },
         "retrospective": {
@@ -2456,8 +2466,8 @@
         "best_tournaments": "Meilleurs tournois",
         "rank_out_of": "{{rank}} sur {{count}}",
         "ladder_best_position": "Meilleure place",
-        "ladder_defenses_one": "défense en tant que roi",
-        "ladder_defenses_other": "défenses en tant que roi",
+        "ladder_defenses_one": "défense du trône",
+        "ladder_defenses_other": "défenses du trône",
         "game_context_tournament": "Tournoi",
         "game_context_round": "Manche {{round}}",
         "game_context_ladder": "{{ladder}}, partie pour la place n°{{place}}",
@@ -2474,7 +2484,8 @@
             "ladder_king_female": "Devenez Reine de la colline",
             "ladder_reclaim": "Reconquérez le trône qui vous revient de droit",
             "ladder_defenses_one": "Défendez votre trône {{count}} fois",
-            "ladder_defenses_other": "Défendez votre trône {{count}} fois"
+            "ladder_defenses_other": "Défendez votre trône {{count}} fois",
+            "ladder_defenses_many": "Défendez votre trône {{count}} fois"
         },
         "lobby_card_title": "Votre rétro {{year}} est disponible !",
         "lobby_card_description": "Parties, tournois, progression… Découvrez votre année sur PlayHex.",
@@ -2496,6 +2507,79 @@
         "rival": "Rival de l'année",
         "rival_record": "victoires – défaites",
         "rank_ordinal_one": "{{count}}er",
-        "rank_ordinal_other": "{{count}}e"
+        "rank_ordinal_other": "{{count}}e",
+        "years_on_playhex_many": "{{count}} ans sur PlayHex",
+        "games_1v1_many": "parties 1v1",
+        "bot_games_many": "parties contre les bots",
+        "active_days_many": "jours actifs",
+        "chat_messages_many": "messages dans le chat",
+        "ranked_wins_many": "victoires classées",
+        "tournaments_played_many": "tournois joués",
+        "tournament_matches_won_out_of_many": "matchs de tournoi gagnés sur {{total}}",
+        "ladder_defenses_many": "défenses du trône",
+        "moves_played_many": "coups joués",
+        "distinct_opponents_many": "adversaires différents",
+        "ladder_challenges_won_many": "victoires sur {{total}}",
+        "month_games_many": "parties"
+    },
+    "set_password": "Définir un mot de passe",
+    "set_password_explain": "Votre compte n'a pas encore de mot de passe. Définissez-en un pour pouvoir aussi vous connecter avec votre pseudo \"{{login}}\".",
+    "saved": "Enregistré",
+    "or": "ou",
+    "log_in_with_discord": "Se connecter avec Discord",
+    "must_be_logged_in": "Vous devez être connecté(e)",
+    "same_pseudo": "C'est déjà votre pseudo",
+    "pseudo_change_limit_reached": "Vous avez changé de pseudo trop de fois récemment",
+    "must_set_password_first": "Définissez d'abord un mot de passe, sinon vous ne pourriez plus vous connecter",
+    "discord_login_failed": "La connexion avec Discord a échoué, veuillez réessayer",
+    "discord_login_cancelled": "La connexion avec Discord a été annulée",
+    "discord_already_linked": "Ce compte Discord est déjà lié à un autre compte PlayHex",
+    "discord_account_creation_rate_limited": "Trop de comptes ont été créés récemment, veuillez réessayer plus tard",
+    "change_pseudo": {
+        "title": "Changer de pseudo",
+        "new_pseudo": "Nouveau pseudo",
+        "submit": "Changer de pseudo",
+        "confirm": "Changer votre pseudo en \"{{pseudo}}\" ?",
+        "success": "Votre pseudo a été changé.",
+        "next_allowed_at": "Vous avez changé de pseudo trop de fois récemment. Vous pourrez le changer à nouveau le {{date}}.",
+        "old_pseudo_released": "Votre ancien pseudo sera disponible pour les autres joueurs. Les liens vers votre ancien profil redirigeront vers le nouveau. Vous vous connecterez aussi avec votre nouveau pseudo.",
+        "remaining_one": "Vous pouvez encore changer de pseudo {{count}} fois sur 30 jours.",
+        "remaining_many": "Vous pouvez encore changer de pseudo {{count}} fois sur 30 jours.",
+        "remaining_other": "Vous pouvez encore changer de pseudo {{count}} fois sur 30 jours.",
+        "former_pseudo_note_one": "Votre profil affichera \"anciennement {pseudo}\" pendant {{count}} jour.",
+        "former_pseudo_note_many": "Votre profil affichera \"anciennement {pseudo}\" pendant {{count}} jours.",
+        "former_pseudo_note_other": "Votre profil affichera \"anciennement {pseudo}\" pendant {{count}} jours."
+    },
+    "formerly": "anciennement",
+    "discord_account": {
+        "title": "Discord",
+        "private": "Votre compte Discord lié n'est visible que par vous, il n'est pas affiché sur votre profil.",
+        "explain": "Liez votre compte Discord pour vous connecter avec Discord.",
+        "link": "Lier mon compte Discord",
+        "linked_to": "Lié au compte Discord {username}. Vous pouvez vous connecter avec Discord.",
+        "unlink": "Délier",
+        "unlink_confirm": "Délier votre compte Discord ? Vous ne pourrez plus vous connecter avec Discord.",
+        "set_password_to_unlink": "Pour délier votre compte Discord, définissez d'abord un mot de passe, pour pouvoir toujours vous connecter."
+    },
+    "recovery_email": {
+        "title": "Email de récupération",
+        "explain": "Optionnel. Utilisé pour vous contacter au sujet de la sécurité de votre compte, par exemple si vous perdez votre mot de passe.",
+        "email": "Email",
+        "private": "Votre email est privé, jamais affiché aux autres joueurs. Laissez vide pour le supprimer.",
+        "invalid": "Email invalide"
+    },
+    "cancel_request": {
+        "ask": "Proposer d'annuler",
+        "player_wants_to_cancel": "{{ player }} propose d'annuler la partie",
+        "accept": "Accepter l'annulation",
+        "reject": "Refuser",
+        "request_denied": "La demande d'annulation de {{ player }} a été refusée.",
+        "game_canceled_by_agreement": "Partie annulée d'un commun accord, à la demande de {{ player }}.",
+        "confirm_overlay": {
+            "title": "Proposer d'annuler la partie ?",
+            "message": "Une demande est envoyée à votre adversaire, qui peut l'accepter ou la refuser. Si elle est acceptée, la partie est annulée et ne comptera pas.",
+            "confirmLabel": "Oui, envoyer la demande",
+            "cancelLabel": "Non, continuer à jouer"
+        }
     }
 }

@@ -925,7 +925,11 @@
         "help_how_setup": "Mode penyusunan memungkinkan Anda menambahkan tanda di papan dan mengedit posisi dengan bebas",
         "help_how_file": "Simpan studi Anda (Ctrl+S), bagikan, atau ekspor sebagai SGF",
         "help_dismiss": "Mengerti, jangan tampilkan lagi",
-        "study_nodes_other": "{{count}} node"
+        "study_nodes_other": "{{count}} node",
+        "analyze_together": "Analisis bersama",
+        "tab_ai": "AI",
+        "ai_enabled": "Analisis AI",
+        "ai_description": "Peluang menang dan langkah terbaik yang dihitung oleh mesin AI. Nonaktif secara default: aktifkan untuk menggunakan AI."
     },
     "lobby_challenges_you_badge": "Menantang Anda!",
     "decline_challenge": "Tolak tantangan",
@@ -939,7 +943,8 @@
         "challenge_same_target": "menantang pemain ini lagi",
         "channel_slow_mode": "mode lambat",
         "analyze_position": "menganalisis posisi",
-        "create_hexplorer_study": "membuat studi Hexplorer"
+        "create_hexplorer_study": "membuat studi Hexplorer",
+        "hexplorer_live_invite": "mengundang pemain untuk menganalisis di Hexplorer"
     },
     "challenge_player": "Tantang pemain",
     "player_challenged_you": "{{ player }} telah menantang Anda ke sebuah permainan!",
@@ -1889,6 +1894,14 @@
             "offline_access": {
                 "title": "Tetap terhubung",
                 "description": "Mempertahankan akses saat Anda tidak menggunakan aplikasi."
+            },
+            "read_profile": {
+                "title": "Melihat profil Anda",
+                "description": "Profil publik Anda: nama pengguna, avatar, negara, peringkat..."
+            },
+            "read_ai-worker-keys": {
+                "title": "Melihat kunci worker AI Anda",
+                "description": "Untuk menjalankan worker AI dengan kunci Anda."
             }
         },
         "check_device_code": "Pastikan kode ini sama dengan yang ditampilkan di perangkat Anda:"
@@ -2045,8 +2058,19 @@
             "not_a_player": "Anda tidak bermain dalam permainan ini.",
             "invalid_data": "Data tidak valid.",
             "illegal_move": "Langkah ini tidak dapat dimainkan.",
-            "study_required": "Simpan analisis sebagai studi terlebih dahulu."
-        }
+            "study_required": "Simpan analisis sebagai studi terlebih dahulu.",
+            "not_editor": "Anda tidak dapat mengedit analisis ini.",
+            "not_streaming": "Mulai siaran terlebih dahulu."
+        },
+        "editors": "Rekan analis",
+        "editors_description": "Pemain yang diundang dapat mengedit analisis bersama Anda: memainkan langkah, menjelajahi pohon, dan kursor mereka terlihat oleh semua orang. Analisis AI tetap milik Anda, mereka melihatnya seperti penonton.",
+        "invite_editor": "Undang",
+        "invite_editor_placeholder": "Undang pemain",
+        "remove_editor": "Hapus",
+        "co_analyzing": "Anda sedang menganalisis bersama",
+        "leave_editing": "Berhenti mengedit",
+        "editor_invitation_toast": "{{pseudo}} mengundang Anda untuk menganalisis bersama di Hexplorer.",
+        "editor_invitation_open": "Gabung"
     },
     "social_preview": {
         "default_description": "Mainkan permainan papan Hex secara daring, melawan pemain lain atau AI. Turnamen, teka-teki, analisis permainan.",
@@ -2199,10 +2223,23 @@
             "cijm_2026": {
                 "title": "Turnamen Hex – Paris 2026",
                 "description": "Turnamen Hex raksasa pada Minggu, 24 Mei 2026, di Salon Budaya & Permainan Matematika, Place Saint-Sulpice, Paris. Gratis, semua tingkat, mulai usia 8 tahun."
+            },
+            "katahex": {
+                "title": "KataHex",
+                "description": "KataHex, AI Hex terkuat, dibuat oleh HZY. Unduh model jaringan saraf KataHex."
             }
         },
         "n_days_other": "{{count}} hari",
-        "n_hours_other": "{{count}} jam"
+        "n_hours_other": "{{count}} jam",
+        "retrospective": {
+            "title": "Kilas balik {{year}} {{player}}",
+            "description": "Tahun {{player}} di PlayHex: {{games}} permainan, {{duration}} bermain langsung.",
+            "description_tournament": "Tahun {{player}} di PlayHex: {{games}} permainan, {{duration}} bermain langsung, turnamen terbaik: {{tournament}} (#{{rank}}).",
+            "image_alt": "Kilas balik {{year}} {{player}} di PlayHex",
+            "games": "permainan 1v1",
+            "live_play": "bermain langsung",
+            "active_days": "hari aktif"
+        }
     },
     "game_outcome": {
         "path": "Koneksi",
@@ -2233,5 +2270,101 @@
         "week": "Minggu",
         "month": "Bulan"
     },
-    "n_games_found_other": "{{count}} permainan ditemukan."
+    "n_games_found_other": "{{count}} permainan ditemukan.",
+    "y_hex_description": "Mainkan Y, permainan yang sangat mirip dengan Hex: di papan segitiga, hubungkan ketiga sisinya untuk menang.",
+    "puzzle_royale_description": "Selesaikan teka-teki bersama secara langsung: temukan langkah kemenangan sebelum waktu habis, yang bertahan terakhir menang.",
+    "another_experiment": "Satu eksperimen lagi…",
+    "matiks_welcome": {
+        "title": "Selamat datang, pemain Matiks! 👋",
+        "description": "Tema papan dibuat khusus untuk Anda, dengan warna Matiks :D",
+        "enable": "Aktifkan",
+        "disable": "Batal"
+    },
+    "hex_experiments": {
+        "title": "Eksperimen Hex",
+        "intro": "Aplikasi eksperimental seputar Hex, menggunakan akun PlayHex Anda. Cobalah dan berikan masukan Anda!"
+    },
+    "game_player_vs_player": "Permainan {{ red }} vs {{ blue }}",
+    "open_challenge": "Tantangan terbuka",
+    "retrospective": {
+        "title": "Kilas balik {{year}}",
+        "title_of": "Kilas balik {{year}} {{player}}",
+        "list_title": "Kilas balik",
+        "list_title_of": "Kilas balik {{player}}",
+        "list_empty": "Belum ada kilas balik. Kilas balik tahun Anda di PlayHex diterbitkan setiap awal tahun.",
+        "not_found": "Kilas balik ini tidak ada, atau belum tersedia.",
+        "share": "Bagikan",
+        "link_copied": "Tautan disalin!",
+        "share_private_note": "Kilas balik ini bersifat pribadi: hanya orang yang Anda beri tautannya yang dapat melihatnya.",
+        "all_retrospectives": "Semua kilas balik",
+        "top_percent": "{{percent}}% teratas",
+        "vs_year": "pada {{year}}",
+        "trend_up": "Lebih baik dari {{year}}",
+        "trend_down": "Lebih rendah dari {{year}}",
+        "trend_same": "Sama dengan {{year}}",
+        "duration_hours_minutes": "{{hours}} j {{minutes}} mnt",
+        "duration_minutes": "{{minutes}} mnt",
+        "section": {
+            "activity": "Aktivitas",
+            "level": "Level",
+            "competition": "Kompetisi",
+            "game_of_the_year": "Permainan terbaik tahun ini",
+            "blunder": "Blunder tahun ini",
+            "challenges": "Tantangan untuk {{year}}",
+            "strongest_opponent": "Lawan terkuat yang dikalahkan",
+            "social": "Sosial",
+            "calendar": "Tahun Anda, bulan demi bulan"
+        },
+        "live_play_time": "bermain di permainan langsung",
+        "live_thinking_time": "berpikir untuk langkah Anda",
+        "rating": "Peringkat di akhir tahun",
+        "rating_rank_explain": "Dibandingkan dengan pemain aktif lain yang peringkatnya sudah mapan.",
+        "accuracy": "Akurasi",
+        "accuracy_explain": "Rata-rata peluang menang yang dipertahankan di setiap langkah Anda, pada {{count}} permainan bertingkat Anda yang dianalisis.",
+        "best_tournaments": "Turnamen terbaik",
+        "rank_out_of": "{{rank}} dari {{count}}",
+        "ladder_best_position": "Posisi terbaik",
+        "game_context_tournament": "Turnamen",
+        "game_context_round": "Babak {{round}}",
+        "game_context_ladder": "{{ladder}}, permainan untuk posisi #{{place}}",
+        "victory": "Kemenangan",
+        "review_game": "Tinjau permainan",
+        "blunder_context": "Anda mendominasi permainan ini melawan {player}, sampai…",
+        "blunder_description": "{{move}}, langkah yang membuat Anda kalah.",
+        "blunder_best_move": "Langkah terbaik adalah {{move}}.",
+        "challenge": {
+            "tournament_podium": "Naik podium turnamen",
+            "tournament_win": "Menangkan turnamen",
+            "beat_bot": "Kalahkan {{bot}}",
+            "ladder_king": "Jadilah Raja Bukit",
+            "ladder_king_female": "Jadilah Ratu Bukit",
+            "ladder_reclaim": "Rebut kembali takhta yang memang milik Anda",
+            "ladder_defenses_other": "Pertahankan takhta Anda {{count}} kali"
+        },
+        "lobby_card_title": "Kilas balik {{year}} Anda sudah tersedia!",
+        "lobby_card_description": "Permainan, turnamen, kemajuan… Temukan tahun Anda di PlayHex.",
+        "lobby_card_button": "Lihat kilas balik saya",
+        "duration_days_hours": "{{days}} h {{hours}} j",
+        "strongest_opponent_explain": "Dalam permainan bertingkat, berdasarkan peringkatnya saat ini.",
+        "ladder_best_win_streak": "Rentetan kemenangan terbaik",
+        "ladder_time_as_king": "Sebagai raja",
+        "ladder_time_as_king_female": "Sebagai ratu",
+        "calendar_ladder_best_position": "Posisi terbaik tahun ini: #{{position}}",
+        "rival": "Rival tahun ini",
+        "rival_record": "menang – kalah",
+        "years_on_playhex_other": "{{count}} tahun di PlayHex",
+        "games_1v1_other": "permainan 1v1",
+        "bot_games_other": "permainan melawan bot",
+        "active_days_other": "hari aktif",
+        "chat_messages_other": "pesan obrolan",
+        "ranked_wins_other": "kemenangan bertingkat",
+        "tournaments_played_other": "turnamen dimainkan",
+        "tournament_matches_won_out_of_other": "pertandingan turnamen dimenangkan dari {{total}}",
+        "ladder_defenses_other": "pertahanan takhta",
+        "moves_played_other": "langkah dimainkan",
+        "distinct_opponents_other": "lawan berbeda",
+        "ladder_challenges_won_other": "kemenangan dari {{total}}",
+        "month_games_other": "permainan",
+        "rank_ordinal_other": "ke-{{count}}"
+    }
 }
