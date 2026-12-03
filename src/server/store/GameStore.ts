@@ -87,14 +87,14 @@ export default class GameStore
         @Inject('Repository<Player>')
         private playerRepository: Repository<Player>,
     ) {
-        this.loadActiveGamesFromMemory().catch(e => {
+        this.loadActiveGames().catch(e => {
             logger.error('Could not load active games', errorToLogger(e));
         });
     }
 
-    private async loadActiveGamesFromMemory(): Promise<void>
+    private async loadActiveGames(): Promise<void>
     {
-        logger.info('Loading active games from memory...');
+        logger.info('Loading active games from database...');
 
         await appDataSourceInitialized;
 
@@ -106,11 +106,11 @@ export default class GameStore
         });
 
         for (const game of games) {
-            logger.info(`Loading game ${game.publicId}...`);
-
             if (this.activeGames[game.publicId]) {
-                return;
+                continue;
             }
+
+            logger.info('Restoring active game', { gamePublicId: game.publicId });
 
             // Check whether data.createdAt is an instance of Date and not a string,
             // to check whether denormalization with superjson worked.
@@ -121,13 +121,17 @@ export default class GameStore
                 );
             }
 
-            this.activeGames[game.publicId] = this.createGameServer(game);
-
-            this.listenGameServer(this.activeGames[game.publicId]);
+            try {
+                const gameServer = this.createGameServer(game);
+                this.activeGames[game.publicId] = gameServer;
+                this.listenGameServer(gameServer);
+            } catch (e) {
+                delete this.activeGames[game.publicId];
+                logger.error('Could not restore active game', { gamePublicId: game.publicId, ...errorToLogger(e) });
+            }
         }
 
-        logger.info(`${games.length} games loaded.`);
-
+        logger.info('Finished loading active games.');
         this.gamesLoadedPromise.resolve(true);
     }
 
