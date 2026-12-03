@@ -1647,7 +1647,25 @@
         "bot_game_canceled": "대국 취소: 이 국면은 현재 진행 중인 대국과 너무 비슷합니다 ({{source}}). AI가 대국을 거부합니다.",
         "bot_game_canceled_mirrored_long_diagonal": "대국 취소: 이 국면은 현재 진행 중인 대국과 너무 비슷합니다 ({{source}}, 긴 대각선 기준 반전). AI가 대국을 거부합니다.",
         "bot_game_canceled_mirrored_short_diagonal": "대국 취소: 이 국면은 현재 진행 중인 대국과 너무 비슷합니다 ({{source}}, 짧은 대각선 기준 반전). AI가 대국을 거부합니다.",
-        "bot_game_canceled_mirrored_center": "대국 취소: 이 국면은 현재 진행 중인 대국과 너무 비슷합니다 ({{source}}, 중앙 기준 반전). AI가 대국을 거부합니다."
+        "bot_game_canceled_mirrored_center": "대국 취소: 이 국면은 현재 진행 중인 대국과 너무 비슷합니다 ({{source}}, 중앙 기준 반전). AI가 대국을 거부합니다.",
+        "engine_analyzed": "이 국면은 대국 중에 엔진으로 분석되었습니다.",
+        "engine_analyzed_by_player": "{{player}}님이 대국 중에 이 국면을 엔진으로 분석했습니다.",
+        "cheat_chat_message": "{{player}}님이 부정행위로 표시되었습니다.",
+        "cheat_chat_message_unranked": "{{player}}님이 부정행위로 표시되었습니다. 이 대국은 더 이상 랭크 대국이 아닙니다.",
+        "cheat_chat_message_ladder": "{{player}}님이 부정행위로 표시되었습니다. 이 대국은 더 이상 랭크 대국이 아니며, 언덕의 왕 결과가 취소되었습니다.",
+        "cheater_cannot_play_ranked": "부정행위로 표시되어 당분간 랭크 대국을 할 수 없습니다.",
+        "cheater_cannot_play_tournaments": "부정행위로 표시되어 당분간 토너먼트에 참가할 수 없습니다.",
+        "player_not_found": "플레이어를 찾을 수 없습니다.",
+        "player_not_in_game": "이 플레이어는 이 대국을 두지 않았습니다.",
+        "game_not_found": "대국을 찾을 수 없습니다.",
+        "cheat_already_reported": "이 대국에서 이 플레이어의 부정행위는 이미 신고되었습니다.",
+        "flagged_until": "부정행위로 표시됨, {{date}}까지",
+        "player_flagged": "{player}님이 부정행위로 표시되었습니다.",
+        "notification": {
+            "cheat_detected": "당신의 계정이 부정행위로 표시되었습니다 ({{reason}}).",
+            "cheat_detected_restricted": "당신의 계정이 부정행위로 표시되었습니다 ({{reason}}). {{date}}까지 랭크 대국, 토너먼트, 언덕의 왕에 참여할 수 없습니다.",
+            "opponent_cheat_detected": "상대 {{player}}님이 이 대국에서 부정행위로 표시되었습니다."
+        }
     },
     "ladder": {
         "title": "킹 오브 더 힐",
@@ -1731,7 +1749,7 @@
             "giant_slayer": "{{player}}님은 거인 사냥꾼: {{opponent}}님을 왕좌에서 끌어내렸습니다!",
             "climber": "{{player}}님이 도전 {{wins}}연승을 거두었습니다!",
             "strike": "{{player}}님이 대국에서 시간 초과되었습니다 (경고 {{strikes}})",
-            "cheat": "{{player}}님이 부정행위로 맨 아래로 이동되었고, {{opponent}}님과의 대국은 취소되었습니다",
+            "cheat": "{{player}}님 부정행위로 표시, {{opponent}}님과의 대국 취소",
             "excluded": "{{player}}님이 운영자에 의해 #{{position}} 자리에서 제외되었습니다"
         },
         "load_more": "더 불러오기",
@@ -1743,6 +1761,7 @@
             "account_too_recent": "킹 오브 더 힐에 참가하려면 계정이 생성된 지 7일 이상이어야 합니다.",
             "already_member": "이미 킹 오브 더 힐에 참가하고 있습니다.",
             "rejoin_too_early": "아직 킹 오브 더 힐에 다시 참가할 수 없습니다.",
+            "cheater": "부정행위로 표시되어 당분간 언덕의 왕에 참가할 수 없습니다.",
             "not_member": "킹 오브 더 힐에 참가하고 있지 않습니다.",
             "cannot_challenge_yourself": "자기 자신에게 도전할 수 없습니다.",
             "defender_not_member": "이 플레이어는 킹 오브 더 힐에 참가하고 있지 않습니다.",

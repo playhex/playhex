@@ -1,0 +1,15 @@
+# Posts a system message in game chat: this position was analyzed
+# with an engine during the game, by given player if known.
+# Only posts the message: use flag-game.http to flag the player.
+# Omit body when the player is unknown.
+
+@gamePublicId=df9f9c07-3afc-490d-9727-fcf8f176e4d8
+@playerPublicId=357cc45f-41c8-439e-a1aa-a6a155ae0069
+
+POST /api/admin/games/{{ gamePublicId }}/engine-analyzed
+Authorization: Bearer {{ adminPassword }}
+Content-Type: application/json
+
+{
+    "playerPublicId": "{{ playerPublicId }}"
+}

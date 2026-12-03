@@ -1,0 +1,20 @@
+# Flags player as cheater in this game, see CheatService.flagCheater() for all actions.
+# Ranked game becomes friendly (ratings already applied stay until recalculated).
+# King of the Hill game must be over: cancel or forfeit it before if still playing.
+# Reason is sent to the cheater in their notification, not displayed publicly.
+# King of the Hill game: cheater is always excluded.
+# restricted (default true): no ranked games, tournaments, ladder while flagged, excluded from all ladders.
+# days (default 182, max 365): flag duration.
+
+@gamePublicId=df9f9c07-3afc-490d-9727-fcf8f176e4d8
+@playerPublicId=357cc45f-41c8-439e-a1aa-a6a155ae0069
+
+POST /api/admin/games/{{ gamePublicId }}/players/{{ playerPublicId }}/cheat
+Authorization: Bearer {{ adminPassword }}
+Content-Type: application/json
+
+{
+    "reason": "Used an AI during the game",
+    "restricted": true,
+    "days": 30
+}

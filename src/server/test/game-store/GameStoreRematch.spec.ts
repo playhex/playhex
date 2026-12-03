@@ -76,6 +76,9 @@ const createGameStoreWithArchivedGames = (players: Player[], archivedGames: Game
         playerIdentityMap: {
             resolve: (player: Player) => player,
         },
+        playerCheatRepository: {
+            isRestricted: () => Promise.resolve(false),
+        },
         playerRepository: {
             findOne: ({ where: { publicId } }: { where: { publicId: string } }) =>
                 Promise.resolve(players.find(player => player.publicId === publicId) ?? null),

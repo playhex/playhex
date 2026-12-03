@@ -22,7 +22,6 @@ import {
     type LadderRulesChallenge,
     type LadderRulesPlayer,
     listChallengeCandidates,
-    moveToBottom,
     penalizeCheat,
     removeFromLadder,
     resolveChallengeOutcome,
@@ -178,6 +177,7 @@ describe('ladderRules', () => {
             assert.strictEqual(canJoin({ account: { ...account, isGuest: true }, ladderPlayer: null, now }), 'guest');
             assert.strictEqual(canJoin({ account: { ...account, isBot: true }, ladderPlayer: null, now }), 'bot');
             assert.strictEqual(canJoin({ account: { ...account, createdAt: ago(6 * DAY) }, ladderPlayer: null, now }), 'account_too_recent');
+            assert.strictEqual(canJoin({ account, ladderPlayer: null, isRestrictedCheater: true, now }), 'cheater');
         });
 
         it('uses creation date, including time played as guest before registering', () => {
@@ -227,27 +227,20 @@ describe('ladderRules', () => {
     });
 
     describe('cheat', () => {
-        it('moves player to the bottom', () => {
-            const players = [...createLadder(4), createPlayer(5, null)];
-
-            moveToBottom(players, players[1]);
-
-            assert.deepStrictEqual(players.map(p => p.position), [1, 4, 2, 3, null]);
-        });
-
-        it('cheater challenger moves to the bottom, victim gets their seat back', () => {
+        it('cheater challenger excluded, victim gets their seat back', () => {
             const players = createLadder(5);
 
             // 4 beat 2 by cheating: 1, 4, 2, 3, 5
             applyChallengeResult(players, players[3], players[1], 'challenger_won');
             assert.deepStrictEqual(players.map(p => p.position), [1, 3, 4, 2, 5]);
 
-            const report = penalizeCheat({ players, cheater: players[3], victim: players[1], victimSeatBefore: 2 });
+            const report = penalizeCheat({ players, cheater: players[3], victim: players[1], victimSeatBefore: 2, now });
 
-            assert.deepStrictEqual(players.map(p => p.position), [1, 2, 3, 5, 4]);
+            assert.deepStrictEqual(players.map(p => p.position), [1, 2, 3, null, 4]);
+            assert.strictEqual(players[3].state, 'excluded');
             assert.deepStrictEqual(report, {
                 cheaterPositionBefore: 2,
-                cheaterPositionAfter: 5,
+                cheaterPositionAfter: null,
                 victimPositionBefore: 3,
                 victimPositionAfter: 2,
             });
@@ -257,26 +250,27 @@ describe('ladderRules', () => {
             const players = createLadder(5);
 
             // 3 cheated against 1 and moved to seat 1, victim then climbed back to seat 1
-            const report = penalizeCheat({ players, cheater: players[2], victim: players[0], victimSeatBefore: 2 });
+            const report = penalizeCheat({ players, cheater: players[2], victim: players[0], victimSeatBefore: 2, now });
 
-            assert.deepStrictEqual(players.map(p => p.position), [1, 2, 5, 3, 4]);
+            assert.deepStrictEqual(players.map(p => p.position), [1, 2, null, 3, 4]);
             assert.strictEqual(report.victimPositionAfter, 1);
         });
 
-        it('cheater defender moves to the bottom, challenger victim keeps their seat', () => {
+        it('cheater defender excluded, challenger victim keeps their seat', () => {
             const players = createLadder(5);
 
-            penalizeCheat({ players, cheater: players[1], victim: players[3], victimSeatBefore: 4 });
+            penalizeCheat({ players, cheater: players[1], victim: players[3], victimSeatBefore: 4, now });
 
-            assert.deepStrictEqual(players.map(p => p.position), [1, 5, 2, 3, 4]);
+            assert.deepStrictEqual(players.map(p => p.position), [1, null, 2, 3, 4]);
         });
 
         it('cheater not in ladder anymore: only victim moves', () => {
             const players = [...createLadder(4), createPlayer(5, null)];
 
-            penalizeCheat({ players, cheater: players[4], victim: players[3], victimSeatBefore: 2 });
+            penalizeCheat({ players, cheater: players[4], victim: players[3], victimSeatBefore: 2, now });
 
             assert.deepStrictEqual(players.map(p => p.position), [1, 3, 4, 2, null]);
+            assert.strictEqual(players[4].state, 'left');
         });
     });
 

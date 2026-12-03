@@ -1613,7 +1613,25 @@
         "bot_game_canceled": "Partiet avbrutet: denna position är för lik ett parti som spelas just nu ({{source}}). AI:n vägrar spela den.",
         "bot_game_canceled_mirrored_long_diagonal": "Partiet avbrutet: denna position är för lik ett parti som spelas just nu ({{source}}, speglat kring den långa diagonalen). AI:n vägrar spela den.",
         "bot_game_canceled_mirrored_short_diagonal": "Partiet avbrutet: denna position är för lik ett parti som spelas just nu ({{source}}, speglat kring den korta diagonalen). AI:n vägrar spela den.",
-        "bot_game_canceled_mirrored_center": "Partiet avbrutet: denna position är för lik ett parti som spelas just nu ({{source}}, speglat kring mitten). AI:n vägrar spela den."
+        "bot_game_canceled_mirrored_center": "Partiet avbrutet: denna position är för lik ett parti som spelas just nu ({{source}}, speglat kring mitten). AI:n vägrar spela den.",
+        "engine_analyzed": "Den här ställningen analyserades med en motor under partiet.",
+        "engine_analyzed_by_player": "{{player}} analyserade den här ställningen med en motor under partiet.",
+        "cheat_chat_message": "{{player}} har flaggats för fusk.",
+        "cheat_chat_message_unranked": "{{player}} har flaggats för fusk. Det här partiet är inte längre rankat.",
+        "cheat_chat_message_ladder": "{{player}} har flaggats för fusk. Det här partiet är inte längre rankat, och dess resultat i Kungen av kullen har annullerats.",
+        "cheater_cannot_play_ranked": "Du har flaggats för fusk och kan inte spela rankade partier för tillfället.",
+        "cheater_cannot_play_tournaments": "Du har flaggats för fusk och kan inte delta i turneringar för tillfället.",
+        "player_not_found": "Spelaren hittades inte.",
+        "player_not_in_game": "Den här spelaren spelade inte det här partiet.",
+        "game_not_found": "Partiet hittades inte.",
+        "cheat_already_reported": "Fusk har redan rapporterats för den här spelaren i det här partiet.",
+        "flagged_until": "Flaggad för fusk, till {{date}}",
+        "player_flagged": "{player} har flaggats för fusk.",
+        "notification": {
+            "cheat_detected": "Ditt konto har flaggats för fusk ({{reason}}).",
+            "cheat_detected_restricted": "Ditt konto har flaggats för fusk ({{reason}}). Till {{date}} kan du inte spela rankade partier, turneringar eller Kungen av kullen.",
+            "opponent_cheat_detected": "Din motståndare {{player}} har flaggats för fusk i det här partiet."
+        }
     },
     "statistics": {
         "title": "PlayHex-statistik",
@@ -1752,7 +1770,7 @@
             "giant_slayer": "{{player}} är en Jättedödare: störtade {{opponent}}!",
             "climber": "{{player}} vann {{wins}} utmaningar i rad!",
             "strike": "{{player}} överskred tiden i ett parti (varning {{strikes}})",
-            "cheat": "{{player}} flyttades längst ned för fusk, partiet mot {{opponent}} avbröts",
+            "cheat": "{{player}} flaggad för fusk, parti mot {{opponent}} annullerat",
             "excluded": "{{player}} uteslöts av en moderator från plats #{{position}}"
         },
         "load_more": "Ladda fler",
@@ -1764,6 +1782,7 @@
             "account_too_recent": "Ditt konto måste vara minst 7 dagar gammalt för att gå med i Kung på berget.",
             "already_member": "Du är redan med i Kung på berget.",
             "rejoin_too_early": "Du kan inte gå med i Kung på berget igen än.",
+            "cheater": "Du har flaggats för fusk och kan inte gå med i Kungen av kullen för tillfället.",
             "not_member": "Du är inte med i Kung på berget.",
             "cannot_challenge_yourself": "Du kan inte utmana dig själv.",
             "defender_not_member": "Denna spelare är inte med i Kung på berget.",

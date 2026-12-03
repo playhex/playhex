@@ -1665,7 +1665,25 @@
         "bot_game_canceled": "Hra zrušena: tato pozice je příliš podobná právě hrané hře ({{source}}). AI ji odmítá hrát.",
         "bot_game_canceled_mirrored_long_diagonal": "Hra zrušena: tato pozice je příliš podobná právě hrané hře ({{source}}, zrcadlené podle dlouhé diagonály). AI ji odmítá hrát.",
         "bot_game_canceled_mirrored_short_diagonal": "Hra zrušena: tato pozice je příliš podobná právě hrané hře ({{source}}, zrcadlené podle krátké diagonály). AI ji odmítá hrát.",
-        "bot_game_canceled_mirrored_center": "Hra zrušena: tato pozice je příliš podobná právě hrané hře ({{source}}, zrcadlené podle středu). AI ji odmítá hrát."
+        "bot_game_canceled_mirrored_center": "Hra zrušena: tato pozice je příliš podobná právě hrané hře ({{source}}, zrcadlené podle středu). AI ji odmítá hrát.",
+        "engine_analyzed": "Tato pozice byla během partie analyzována enginem.",
+        "engine_analyzed_by_player": "{{player}} analyzoval(a) tuto pozici během partie enginem.",
+        "cheat_chat_message": "{{player}} byl(a) označen(a) za podvádění.",
+        "cheat_chat_message_unranked": "{{player}} byl(a) označen(a) za podvádění. Tato partie už není hodnocená.",
+        "cheat_chat_message_ladder": "{{player}} byl(a) označen(a) za podvádění. Tato partie už není hodnocená a její výsledek v Králi kopce byl zrušen.",
+        "cheater_cannot_play_ranked": "Byl(a) jsi označen(a) za podvádění, zatím nemůžeš hrát hodnocené partie.",
+        "cheater_cannot_play_tournaments": "Byl(a) jsi označen(a) za podvádění, zatím se nemůžeš účastnit turnajů.",
+        "player_not_found": "Hráč nenalezen.",
+        "player_not_in_game": "Tento hráč tuto partii nehrál.",
+        "game_not_found": "Partie nenalezena.",
+        "cheat_already_reported": "Podvádění tohoto hráče v této partii už bylo nahlášeno.",
+        "flagged_until": "Označen(a) za podvádění, do {{date}}",
+        "player_flagged": "{player} byl(a) označen(a) za podvádění.",
+        "notification": {
+            "cheat_detected": "Tvůj účet byl označen za podvádění ({{reason}}).",
+            "cheat_detected_restricted": "Tvůj účet byl označen za podvádění ({{reason}}). Do {{date}} nemůžeš hrát hodnocené partie, turnaje ani Krále kopce.",
+            "opponent_cheat_detected": "Tvůj soupeř {{player}} byl v této partii označen za podvádění."
+        }
     },
     "statistics": {
         "title": "Statistiky PlayHex",
@@ -1829,9 +1847,9 @@
             "strike": "{{player}} nechal(a) ve hře vypršet čas (prohřešek {{strikes}})",
             "strike_male": "{{player}} nechal ve hře vypršet čas (prohřešek {{strikes}})",
             "strike_female": "{{player}} nechala ve hře vypršet čas (prohřešek {{strikes}})",
-            "cheat": "{{player}} byl(a) za podvádění přesunut(a) na konec, hra proti {{opponent}} zrušena",
-            "cheat_male": "{{player}} byl za podvádění přesunut na konec, hra proti {{opponent}} zrušena",
-            "cheat_female": "{{player}} byla za podvádění přesunuta na konec, hra proti {{opponent}} zrušena",
+            "cheat": "{{player}} označen(a) za podvádění, partie proti {{opponent}} zrušena",
+            "cheat_male": "{{player}} označen za podvádění, partie proti {{opponent}} zrušena",
+            "cheat_female": "{{player}} označena za podvádění, partie proti {{opponent}} zrušena",
             "excluded": "{{player}} byl(a) moderátorem vyloučen(a) z místa #{{position}}",
             "excluded_male": "{{player}} byl moderátorem vyloučen z místa #{{position}}",
             "excluded_female": "{{player}} byla moderátorem vyloučena z místa #{{position}}"
@@ -1845,6 +1863,7 @@
             "account_too_recent": "Pro připojení ke Králi kopce musí být váš účet starý alespoň 7 dní.",
             "already_member": "Už jste v Králi kopce.",
             "rejoin_too_early": "Ke Králi kopce se zatím nemůžete znovu připojit.",
+            "cheater": "Byl(a) jsi označen(a) za podvádění, zatím se nemůžeš připojit ke Králi kopce.",
             "not_member": "Nejste v Králi kopce.",
             "cannot_challenge_yourself": "Nemůžete vyzvat sami sebe.",
             "defender_not_member": "Tento hráč není v Králi kopce.",

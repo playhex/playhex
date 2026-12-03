@@ -1,5 +1,5 @@
-# Cancels a tournament. If tournament is currently playing,
-# all games are canceled first.
+# Cancels a game, as a system cancel.
+# Game must still be active (in memory), else 404.
 
 @gamePublicId=7c2a668f-39ab-4640-8aae-43384face62a
 

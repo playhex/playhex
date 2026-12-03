@@ -6,7 +6,7 @@ import Game from './Game.js';
 
 /**
  * Player has been caught cheating, reported by an admin.
- * Can be displayed wherever needed (ladder, profile...).
+ * Player is flagged as cheater until endsAt, and restricted (no ranked, tournaments, ladder) if "restricted".
  */
 @Entity()
 @Unique(['playerId', 'gameId'])
@@ -45,4 +45,16 @@ export default class PlayerCheat
     @Expose()
     @Type(() => Date)
     createdAt: Date;
+
+    @Column()
+    @Expose()
+    @Type(() => Date)
+    endsAt: Date;
+
+    /**
+     * Whether player cannot play ranked games, tournaments and ladder until endsAt.
+     */
+    @Column({ default: true })
+    @Expose()
+    restricted: boolean = true;
 }

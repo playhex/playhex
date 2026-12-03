@@ -119,29 +119,48 @@ type PlayerNotificationTypes = {
     ladderRemovedInactive: null;
 
     /**
-     * Cheating detected in one of my ladder games, I have been moved to the bottom of the ladder
+     * I have been excluded from a ladder by a moderator
+     */
+    ladderExcluded: null;
+
+    /**
+     * Legacy, no longer created: I cheated in a ladder game, moved to the bottom
      */
     ladderCheater: {
-        /**
-         * Free text written by admin
-         */
         reason: string;
     };
 
     /**
-     * My opponent cheated in a ladder game, I got back my seat
+     * Legacy, no longer created: my ladder opponent cheated, I got back my seat
      */
     ladderCheatVictim: {
+        player: string;
+    };
+
+    /**
+     * I have been flagged as cheater, in the related game if any
+     */
+    cheatDetected: {
+        /**
+         * Free text written by admin
+         */
+        reason: string;
+
+        /**
+         * Whether I cannot play ranked games, tournaments and ladder until this date
+         */
+        restrictedUntil: null | string;
+    };
+
+    /**
+     * My opponent in the related game has been flagged as cheater
+     */
+    opponentCheatDetected: {
         /**
          * Nickname of the cheater
          */
         player: string;
     };
-
-    /**
-     * I have been excluded from a ladder by a moderator
-     */
-    ladderExcluded: null;
 
     /**
      * Custom notification to display any text

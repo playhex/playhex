@@ -1674,7 +1674,25 @@
         "bot_game_canceled": "Parti annulleret: denne stilling ligner for meget et parti, der spilles lige nu ({{source}}). AI'en nægter at spille den.",
         "bot_game_canceled_mirrored_long_diagonal": "Parti annulleret: denne stilling ligner for meget et parti, der spilles lige nu ({{source}}, spejlet om den lange diagonal). AI'en nægter at spille den.",
         "bot_game_canceled_mirrored_short_diagonal": "Parti annulleret: denne stilling ligner for meget et parti, der spilles lige nu ({{source}}, spejlet om den korte diagonal). AI'en nægter at spille den.",
-        "bot_game_canceled_mirrored_center": "Parti annulleret: denne stilling ligner for meget et parti, der spilles lige nu ({{source}}, spejlet om midten). AI'en nægter at spille den."
+        "bot_game_canceled_mirrored_center": "Parti annulleret: denne stilling ligner for meget et parti, der spilles lige nu ({{source}}, spejlet om midten). AI'en nægter at spille den.",
+        "engine_analyzed": "Denne stilling blev analyseret med en motor under partiet.",
+        "engine_analyzed_by_player": "{{player}} analyserede denne stilling med en motor under partiet.",
+        "cheat_chat_message": "{{player}} er blevet markeret for snyd.",
+        "cheat_chat_message_unranked": "{{player}} er blevet markeret for snyd. Dette parti er ikke længere ratet.",
+        "cheat_chat_message_ladder": "{{player}} er blevet markeret for snyd. Dette parti er ikke længere ratet, og dets resultat i Bakkens konge er blevet annulleret.",
+        "cheater_cannot_play_ranked": "Du er blevet markeret for snyd og kan ikke spille ratede partier for nu.",
+        "cheater_cannot_play_tournaments": "Du er blevet markeret for snyd og kan ikke deltage i turneringer for nu.",
+        "player_not_found": "Spiller ikke fundet.",
+        "player_not_in_game": "Denne spiller spillede ikke dette parti.",
+        "game_not_found": "Parti ikke fundet.",
+        "cheat_already_reported": "Snyd er allerede blevet rapporteret for denne spiller i dette parti.",
+        "flagged_until": "Markeret for snyd, indtil {{date}}",
+        "player_flagged": "{player} er blevet markeret for snyd.",
+        "notification": {
+            "cheat_detected": "Din konto er blevet markeret for snyd ({{reason}}).",
+            "cheat_detected_restricted": "Din konto er blevet markeret for snyd ({{reason}}). Indtil {{date}} kan du ikke spille ratede partier, turneringer eller Bakkens konge.",
+            "opponent_cheat_detected": "Din modstander {{player}} er blevet markeret for snyd i dette parti."
+        }
     },
     "ladder": {
         "title": "Bakkens konge",
@@ -1758,7 +1776,7 @@
             "giant_slayer": "{{player}} er en Kæmpedræber: væltede {{opponent}}!",
             "climber": "{{player}} vandt {{wins}} udfordringer i træk!",
             "strike": "{{player}} overskred tiden i et parti (advarsel {{strikes}})",
-            "cheat": "{{player}} blev flyttet til bunden for snyd, partiet mod {{opponent}} annulleret",
+            "cheat": "{{player}} markeret for snyd, parti mod {{opponent}} annulleret",
             "excluded": "{{player}} blev udelukket af en moderator fra plads #{{position}}"
         },
         "load_more": "Indlæs flere",
@@ -1770,6 +1788,7 @@
             "account_too_recent": "Din konto skal være mindst 7 dage gammel for at deltage i Bakkens konge.",
             "already_member": "Du er allerede med i Bakkens konge.",
             "rejoin_too_early": "Du kan ikke deltage i Bakkens konge igen endnu.",
+            "cheater": "Du er blevet markeret for snyd og kan ikke deltage i Bakkens konge for nu.",
             "not_member": "Du er ikke med i Bakkens konge.",
             "cannot_challenge_yourself": "Du kan ikke udfordre dig selv.",
             "defender_not_member": "Denne spiller er ikke med i Bakkens konge.",

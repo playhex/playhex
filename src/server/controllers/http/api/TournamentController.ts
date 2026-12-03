@@ -1,3 +1,4 @@
+import { TranslatableHttpError } from '../../../../shared/app/TranslatableHttpError.js';
 import { BadRequestError, Body, Delete, Get, HttpError, JsonController, NotFoundError, Param, Patch, Post, Put, QueryParam } from 'routing-controllers';
 import { Service } from 'typedi';
 import { AuthenticatedPlayer, mustBeTournamentOrganizer, mustBeTournamentSeriesHostOrAdmin } from '../middlewares.js';
@@ -11,6 +12,7 @@ import { AccountRequiredTournamentError, GamePlayerNotFoundTournamentError, NotE
 import logger from '../../../services/logger.js';
 import TournamentRepository from '../../../repositories/TournamentRepository.js';
 import PlayerModerationActionRepository from '../../../repositories/PlayerModerationActionRepository.js';
+import PlayerCheatRepository from '../../../cheat/PlayerCheatRepository.js';
 import TournamentSeriesRepository from '../../../repositories/TournamentSeriesRepository.js';
 import { TournamentListItemDto } from '../../../../shared/app/models/TournamentListItemDto.js';
 import { TournamentBanManager } from '../../../tournaments/services/TournamentBanManager.js';
@@ -26,6 +28,7 @@ export default class TournamentController
         private playerRepository: PlayerRepository,
         private tournamentBanManager: TournamentBanManager,
         private playerModerationActionRepository: PlayerModerationActionRepository,
+        private playerCheatRepository: PlayerCheatRepository,
     ) {}
 
     /**
@@ -140,6 +143,10 @@ export default class TournamentController
 
         if (activeTournament === null) {
             throw new NotFoundError(`No active tournament "${slug}"`);
+        }
+
+        if (await this.playerCheatRepository.isRestricted(player)) {
+            throw new TranslatableHttpError(403, 'anti_cheat.cheater_cannot_play_tournaments');
         }
 
         try {

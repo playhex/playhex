@@ -1,5 +1,5 @@
 import { TypedEmitter } from 'tiny-typed-emitter';
-import { ChatMessage, Game, LadderChallenge, Player, PlayerModerationAction, Tournament } from '../../../shared/app/models/index.js';
+import { ChatMessage, Game, LadderChallenge, Player, PlayerCheat, PlayerModerationAction, Tournament } from '../../../shared/app/models/index.js';
 import { TimestampedMove } from '../../../shared/game-engine/Types.js';
 
 type NotifiableEvents = {
@@ -83,17 +83,16 @@ type NotifiableEvents = {
     ladderRemovedInactive: (player: Player) => void;
 
     /**
-     * Admin reported that a player cheated in a ladder game.
-     * Cheater has been moved to the last seat, victim got back their seat.
-     *
-     * @param reason Free text written by admin
-     */
-    ladderCheatReported: (cheater: Player, victim: Player, reason: string) => void;
-
-    /**
      * Admin excluded a player from a ladder.
      */
     ladderExcluded: (player: Player) => void;
+
+    /**
+     * Admin flagged a player as cheater, on a game or not.
+     *
+     * @param victim Opponent in the game, if any
+     */
+    cheaterFlagged: (playerCheat: PlayerCheat, victim: null | Player) => void;
 };
 
 export const notifier = new TypedEmitter<NotifiableEvents>();

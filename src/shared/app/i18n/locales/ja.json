@@ -1647,7 +1647,25 @@
         "bot_game_canceled": "対局はキャンセルされました：この局面は現在進行中の対局に似すぎています（{{source}}）。AIは対局を拒否します。",
         "bot_game_canceled_mirrored_long_diagonal": "対局はキャンセルされました：この局面は現在進行中の対局に似すぎています（{{source}}、長い対角線で反転）。AIは対局を拒否します。",
         "bot_game_canceled_mirrored_short_diagonal": "対局はキャンセルされました：この局面は現在進行中の対局に似すぎています（{{source}}、短い対角線で反転）。AIは対局を拒否します。",
-        "bot_game_canceled_mirrored_center": "対局はキャンセルされました：この局面は現在進行中の対局に似すぎています（{{source}}、中心で反転）。AIは対局を拒否します。"
+        "bot_game_canceled_mirrored_center": "対局はキャンセルされました：この局面は現在進行中の対局に似すぎています（{{source}}、中心で反転）。AIは対局を拒否します。",
+        "engine_analyzed": "この局面は対局中にエンジンで解析されました。",
+        "engine_analyzed_by_player": "{{player}} は対局中にこの局面をエンジンで解析しました。",
+        "cheat_chat_message": "{{player}} は不正行為でフラグが付けられました。",
+        "cheat_chat_message_unranked": "{{player}} は不正行為でフラグが付けられました。この対局はレーティング対象外になりました。",
+        "cheat_chat_message_ladder": "{{player}} は不正行為でフラグが付けられました。この対局はレーティング対象外になり、キング・オブ・ザ・ヒルの結果は取り消されました。",
+        "cheater_cannot_play_ranked": "不正行為でフラグが付けられたため、現在レーティング対局はできません。",
+        "cheater_cannot_play_tournaments": "不正行為でフラグが付けられたため、現在トーナメントに参加できません。",
+        "player_not_found": "プレイヤーが見つかりません。",
+        "player_not_in_game": "このプレイヤーはこの対局に参加していません。",
+        "game_not_found": "対局が見つかりません。",
+        "cheat_already_reported": "この対局でのこのプレイヤーの不正行為はすでに報告されています。",
+        "flagged_until": "不正行為でフラグ付き（{{date}} まで）",
+        "player_flagged": "{player} は不正行為でフラグが付けられました。",
+        "notification": {
+            "cheat_detected": "あなたのアカウントに不正行為のフラグが付けられました（{{reason}}）。",
+            "cheat_detected_restricted": "あなたのアカウントに不正行為のフラグが付けられました（{{reason}}）。{{date}} まで、レーティング対局、トーナメント、キング・オブ・ザ・ヒルに参加できません。",
+            "opponent_cheat_detected": "対戦相手の {{player}} はこの対局で不正行為によりフラグが付けられました。"
+        }
     },
     "ladder": {
         "title": "キング・オブ・ザ・ヒル",
@@ -1730,7 +1748,7 @@
             "giant_slayer": "{{player}} はジャイアントキラー：{{opponent}} を王座から降ろしました！",
             "climber": "{{player}} が{{wins}}連続で挑戦に勝ちました！",
             "strike": "{{player}} が対局で時間切れになりました（警告{{strikes}}）",
-            "cheat": "{{player}} は不正行為のため最下位に移されました。{{opponent}} との対局はキャンセルされました",
+            "cheat": "{{player}} が不正行為でフラグ付け、{{opponent}} との対局は取り消し",
             "excluded": "{{player}} はモデレーターによって席 #{{position}} から除外されました"
         },
         "load_more": "もっと読み込む",
@@ -1742,6 +1760,7 @@
             "account_too_recent": "キング・オブ・ザ・ヒルに参加するには、アカウント作成から7日以上経っている必要があります。",
             "already_member": "すでにキング・オブ・ザ・ヒルに参加しています。",
             "rejoin_too_early": "まだキング・オブ・ザ・ヒルに再参加できません。",
+            "cheater": "不正行為でフラグが付けられたため、現在キング・オブ・ザ・ヒルに参加できません。",
             "not_member": "キング・オブ・ザ・ヒルに参加していません。",
             "cannot_challenge_yourself": "自分自身に挑戦することはできません。",
             "defender_not_member": "このプレイヤーはキング・オブ・ザ・ヒルに参加していません。",

@@ -1,0 +1,14 @@
+# Flags player as cheater, not related to a game.
+# Same as flag-game.http, without game actions.
+
+@playerPublicId=357cc45f-41c8-439e-a1aa-a6a155ae0069
+
+POST /api/admin/players/{{ playerPublicId }}/cheat
+Authorization: Bearer {{ adminPassword }}
+Content-Type: application/json
+
+{
+    "reason": "Used an AI in several games",
+    "restricted": true,
+    "days": 90
+}

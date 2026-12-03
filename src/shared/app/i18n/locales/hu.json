@@ -1613,7 +1613,25 @@
         "bot_game_canceled": "Játszma törölve: ez az állás túlságosan hasonlít egy éppen folyó játszmához ({{source}}). Az AI megtagadja a játékát.",
         "bot_game_canceled_mirrored_long_diagonal": "Játszma törölve: ez az állás túlságosan hasonlít egy éppen folyó játszmához ({{source}}, a hosszú átlóra tükrözve). Az AI megtagadja a játékát.",
         "bot_game_canceled_mirrored_short_diagonal": "Játszma törölve: ez az állás túlságosan hasonlít egy éppen folyó játszmához ({{source}}, a rövid átlóra tükrözve). Az AI megtagadja a játékát.",
-        "bot_game_canceled_mirrored_center": "Játszma törölve: ez az állás túlságosan hasonlít egy éppen folyó játszmához ({{source}}, a középpontra tükrözve). Az AI megtagadja a játékát."
+        "bot_game_canceled_mirrored_center": "Játszma törölve: ez az állás túlságosan hasonlít egy éppen folyó játszmához ({{source}}, a középpontra tükrözve). Az AI megtagadja a játékát.",
+        "engine_analyzed": "Ezt az állást a játszma közben motorral elemezték.",
+        "engine_analyzed_by_player": "{{player}} motorral elemezte ezt az állást a játszma közben.",
+        "cheat_chat_message": "{{player}} csalás miatt meg lett jelölve.",
+        "cheat_chat_message_unranked": "{{player}} csalás miatt meg lett jelölve. Ez a játszma már nem rangsorolt.",
+        "cheat_chat_message_ladder": "{{player}} csalás miatt meg lett jelölve. Ez a játszma már nem rangsorolt, és A domb királyában elért eredménye törölve lett.",
+        "cheater_cannot_play_ranked": "Csalás miatt meg lettél jelölve, egyelőre nem játszhatsz rangsorolt játszmákat.",
+        "cheater_cannot_play_tournaments": "Csalás miatt meg lettél jelölve, egyelőre nem vehetsz részt versenyeken.",
+        "player_not_found": "A játékos nem található.",
+        "player_not_in_game": "Ez a játékos nem játszotta ezt a játszmát.",
+        "game_not_found": "A játszma nem található.",
+        "cheat_already_reported": "A csalást már jelentették ennél a játékosnál ebben a játszmában.",
+        "flagged_until": "Csalás miatt megjelölve, eddig: {{date}}",
+        "player_flagged": "{player} csalás miatt meg lett jelölve.",
+        "notification": {
+            "cheat_detected": "A fiókodat csalás miatt megjelölték ({{reason}}).",
+            "cheat_detected_restricted": "A fiókodat csalás miatt megjelölték ({{reason}}). {{date}}-ig nem játszhatsz rangsorolt játszmákat, versenyeket és A domb királyát.",
+            "opponent_cheat_detected": "Az ellenfeledet, {{player}} játékost csalás miatt megjelölték ebben a játszmában."
+        }
     },
     "statistics": {
         "title": "PlayHex statisztikák",
@@ -1752,7 +1770,7 @@
             "giant_slayer": "{{player}} Óriásölő: letaszította {{opponent}} játékost!",
             "climber": "{{player}} egymás után {{wins}} kihívást nyert!",
             "strike": "{{player}} ideje lejárt egy játszmában ({{strikes}}. figyelmeztetés)",
-            "cheat": "{{player}} csalás miatt a lista aljára került, a(z) {{opponent}} elleni játszma törölve",
+            "cheat": "{{player}} csalás miatt megjelölve, a(z) {{opponent}} elleni játszma törölve",
             "excluded": "Egy moderátor kizárta {{player}} játékost a(z) #{{position}} helyről"
         },
         "load_more": "Több betöltése",
@@ -1764,6 +1782,7 @@
             "account_too_recent": "A domb királyához való csatlakozáshoz a fiókodnak legalább 7 naposnak kell lennie.",
             "already_member": "Már benne vagy A domb királyában.",
             "rejoin_too_early": "Még nem csatlakozhatsz újra A domb királyához.",
+            "cheater": "Csalás miatt meg lettél jelölve, egyelőre nem csatlakozhatsz A domb királyához.",
             "not_member": "Nem vagy benne A domb királyában.",
             "cannot_challenge_yourself": "Nem hívhatod ki saját magadat.",
             "defender_not_member": "Ez a játékos nincs benne A domb királyában.",

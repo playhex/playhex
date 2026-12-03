@@ -1,4 +1,5 @@
 import qs from 'qs';
+import type { OwnPlayerCheat, PlayerCheatFlag } from '../shared/app/cheatUtils.js';
 import { AiAvailabilityData, PlayHexContributors, WithRequired } from '../shared/app/Types.js';
 import { GameOptions, Game, Player, ClientErrorReport, ChatMessage, OnlinePlayers, PlayerFavoriteTimeControl, PlayerSettings, AIConfig, GameAnalyze, Rating, PlayerStats, PlayerHeadToHeadStats, PlayerBeatenBots, ConditionalMoves, PlayerPushSubscription, PlayerAiWorkerKey, Tournament, TournamentSeries, TournamentSubscription, TournamentBannedPlayer, PlayerNotification, PlayerModerationAction, ChannelChatMessage, HexplorerStudy, Puzzle, PuzzleCollection, Video, ExternalGame, ExternalGameImportJob, PlayerLittleGolemAccount } from '../shared/app/models/index.js';
 import { TournamentListItemDto } from '../shared/app/models/TournamentListItemDto.js';
@@ -1514,6 +1515,33 @@ export const apiGetPlayerIsCurrentlyChatRestricted = async (playerPublicId: stri
     }
 
     return response.json();
+};
+
+/**
+ * Players currently flagged as cheater, by publicId. Players not flagged are absent.
+ */
+export const apiGetPlayersCheatFlags = async (playerPublicIds: string[]): Promise<Record<string, PlayerCheatFlag>> => {
+    if (playerPublicIds.length === 0) {
+        return {};
+    }
+
+    const response = await fetch(`/api/cheat-flags?players=${playerPublicIds.join(',')}`);
+
+    await checkResponse(response);
+
+    const flags = await response.json() as Record<string, { endsAt: string, restricted: boolean }>;
+
+    return Object.fromEntries(Object.entries(flags).map(([publicId, flag]) => [publicId, { ...flag, endsAt: new Date(flag.endsAt) }]));
+};
+
+export const apiGetMyPlayerCheats = async (): Promise<OwnPlayerCheat[]> => {
+    const response = await fetch('/api/player-cheats');
+
+    await checkResponse(response);
+
+    return (await response.json() as (Omit<OwnPlayerCheat, 'createdAt' | 'endsAt'> & { createdAt: string, endsAt: string })[])
+        .map(playerCheat => ({ ...playerCheat, createdAt: new Date(playerCheat.createdAt), endsAt: new Date(playerCheat.endsAt) }))
+    ;
 };
 
 export const apiGetPlayerModerationActions = async (withPastActions?: boolean): Promise<PlayerModerationAction[]> => {

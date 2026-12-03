@@ -1,7 +1,7 @@
 /* eslint-disable require-await, @typescript-eslint/require-await -- in memory fakes of async interfaces */
 import assert from 'assert';
 import { describe, it } from 'mocha';
-import { Game, GameToPlayer, Ladder, LadderChallenge, LadderEvent, LadderPlayer, LadderReign, Player, PlayerCheat } from '../../../shared/app/models/index.js';
+import { Game, GameToPlayer, Ladder, LadderChallenge, LadderEvent, LadderPlayer, LadderReign, Player } from '../../../shared/app/models/index.js';
 import LadderService from '../../ladder/LadderService.js';
 import type { LadderEntity, LadderRepositoryInterface } from '../../ladder/LadderRepository.js';
 import type { LadderGameCreatorInterface } from '../../ladder/LadderGameCreator.js';
@@ -16,7 +16,6 @@ class InMemoryLadderRepository implements LadderRepositoryInterface
     challenges: LadderChallenge[] = [];
     reigns: LadderReign[] = [];
     events: LadderEvent[] = [];
-    playerCheats: PlayerCheat[] = [];
 
     constructor(private ladder: Ladder) {}
 
@@ -79,8 +78,7 @@ class InMemoryLadderRepository implements LadderRepositoryInterface
             const list: LadderEntity[] = entity instanceof LadderPlayer ? this.players
                 : entity instanceof LadderChallenge ? this.challenges
                     : entity instanceof LadderReign ? this.reigns
-                        : entity instanceof PlayerCheat ? this.playerCheats
-                            : this.events
+                        : this.events
             ;
 
             if (entity instanceof LadderChallenge && entity.id === undefined) {
@@ -156,12 +154,26 @@ class FakeOnlinePlayersService
     }
 }
 
+/**
+ * Players flagged as restricted cheaters
+ */
+class FakePlayerCheatRepository
+{
+    restrictedPlayerIds = new Set<string>();
+
+    async isRestricted(player: Player): Promise<boolean>
+    {
+        return this.restrictedPlayerIds.has(player.publicId);
+    }
+}
+
 const setup = async (playersCount: number) => {
     const ladder = createLadder();
     const repository = new InMemoryLadderRepository(ladder);
     const gameCreator = new FakeGameCreator();
     const onlinePlayersService = new FakeOnlinePlayersService();
-    const service = new LadderService(repository, gameCreator, onlinePlayersService, { getActiveGame: () => null });
+    const playerCheatRepository = new FakePlayerCheatRepository();
+    const service = new LadderService(repository, gameCreator, onlinePlayersService, { getActiveGame: () => null }, playerCheatRepository);
     const players: Player[] = [];
 
     for (let i = 1; i <= playersCount; ++i) {
@@ -179,7 +191,7 @@ const setup = async (playersCount: number) => {
         await service.onGameOver(game);
     };
 
-    return { ladder, repository, gameCreator, onlinePlayersService, service, players, positions, endGame };
+    return { ladder, repository, gameCreator, onlinePlayersService, playerCheatRepository, service, players, positions, endGame };
 };
 
 describe('LadderService', () => {
@@ -371,42 +383,58 @@ describe('LadderService', () => {
         assert.strictEqual(repository.reigns.find(r => r.endedAt === null)?.playerId, 2);
     });
 
-    it('cheat: voids result, cheater to the bottom, victim back to their seat, cheater tagged', async () => {
-        const { service, ladder, players, positions, gameCreator, endGame, repository } = await setup(4);
+    it('cheat: voids result, cheater excluded, victim back to their seat', async () => {
+        const { service, ladder, players, positions, gameCreator, endGame, repository, playerCheatRepository } = await setup(4);
 
         await service.challenge(ladder, players[2], players[0].publicId, 13, null);
         await endGame(gameCreator.games[0], 0);
 
         assert.deepStrictEqual(positions(), [2, 3, 1, 4]);
 
-        const { challenge } = await service.reportCheat(gameCreator.games[0].publicId, players[2].publicId, 'Used an AI');
+        const challenge = await service.onCheaterFlagged(gameCreator.games[0].publicId, players[2].publicId);
 
-        assert.deepStrictEqual(positions(), [1, 2, 4, 3]);
-        assert.strictEqual(challenge.result, 'voided');
+        assert.deepStrictEqual(positions(), [1, 2, null, 3]);
+        assert.strictEqual(challenge?.result, 'voided');
+        assert.strictEqual(repository.players[2].state, 'excluded');
         assert.strictEqual(repository.reigns.find(r => r.endedAt === null)?.playerId, 1);
-        assert.strictEqual(repository.playerCheats.length, 1);
-        assert.strictEqual(repository.playerCheats[0].playerId, 3);
-        assert.strictEqual(repository.playerCheats[0].reason, 'Used an AI');
 
         const cheatEvent = repository.events.find(e => e.type === 'cheat');
 
         assert.ok(cheatEvent);
         assert.strictEqual(cheatEvent.player.id, 3);
-        assert.strictEqual('reason' in cheatEvent.parameters, false, 'reason must not be public');
+
+        playerCheatRepository.restrictedPlayerIds.add(players[2].publicId);
+        await assert.rejects(service.join(ladder, players[2], new Date(Date.now() + 365 * DAY)), (e: LadderRefusalError) => e.reason === 'cheater');
     });
 
-    it('cheat: refused twice, on running game, or for a player not in the game', async () => {
+    it('cheat: restricted cheater excluded from ladder, even without a ladder game', async () => {
+        const { service, players, positions, repository } = await setup(4);
+
+        await service.excludeCheater(players[1].publicId);
+        await service.excludeCheater(players[1].publicId);
+
+        assert.deepStrictEqual(positions(), [1, null, 2, 3]);
+        assert.strictEqual(repository.players[1].state, 'excluded');
+        assert.strictEqual(repository.events.filter(e => e.type === 'excluded').length, 1);
+
+        await service.excludeCheater('not-a-member');
+        assert.deepStrictEqual(positions(), [1, null, 2, 3]);
+    });
+
+    it('cheat: ignored on non ladder game, refused twice, on running game, or for a player not in the game', async () => {
         const { service, ladder, players, gameCreator, endGame } = await setup(4);
+
+        assert.strictEqual(await service.onCheaterFlagged('not-a-ladder-game', players[2].publicId), null);
 
         await service.challenge(ladder, players[2], players[0].publicId, 13, null);
 
-        await assert.rejects(service.reportCheat(gameCreator.games[0].publicId, players[2].publicId, 'AI'), /challenge_not_ended/);
+        await assert.rejects(service.onCheaterFlagged(gameCreator.games[0].publicId, players[2].publicId), /challenge_not_ended/);
 
         await endGame(gameCreator.games[0], 0);
 
-        await assert.rejects(service.reportCheat(gameCreator.games[0].publicId, players[1].publicId, 'AI'), /player_not_in_challenge/);
-        await service.reportCheat(gameCreator.games[0].publicId, players[2].publicId, 'AI');
-        await assert.rejects(service.reportCheat(gameCreator.games[0].publicId, players[2].publicId, 'AI'), /cheat_already_reported/);
+        await assert.rejects(service.onCheaterFlagged(gameCreator.games[0].publicId, players[1].publicId), /player_not_in_challenge/);
+        await service.onCheaterFlagged(gameCreator.games[0].publicId, players[2].publicId);
+        await assert.rejects(service.onCheaterFlagged(gameCreator.games[0].publicId, players[2].publicId), /cheat_already_reported/);
     });
 
     it('exclude: removed, can rejoin after strikes delay', async () => {

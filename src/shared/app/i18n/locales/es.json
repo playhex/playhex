@@ -1735,7 +1735,25 @@
         "bot_game_canceled": "Partida cancelada: esta posición es demasiado parecida a una partida en curso ({{source}}). La IA se niega a jugarla.",
         "bot_game_canceled_mirrored_long_diagonal": "Partida cancelada: esta posición es demasiado parecida a una partida en curso ({{source}}, reflejada respecto a la diagonal larga). La IA se niega a jugarla.",
         "bot_game_canceled_mirrored_short_diagonal": "Partida cancelada: esta posición es demasiado parecida a una partida en curso ({{source}}, reflejada respecto a la diagonal corta). La IA se niega a jugarla.",
-        "bot_game_canceled_mirrored_center": "Partida cancelada: esta posición es demasiado parecida a una partida en curso ({{source}}, reflejada respecto al centro). La IA se niega a jugarla."
+        "bot_game_canceled_mirrored_center": "Partida cancelada: esta posición es demasiado parecida a una partida en curso ({{source}}, reflejada respecto al centro). La IA se niega a jugarla.",
+        "engine_analyzed": "Esta posición fue analizada con un motor durante la partida.",
+        "engine_analyzed_by_player": "{{player}} analizó esta posición con un motor durante la partida.",
+        "cheat_chat_message": "{{player}} ha sido señalado por hacer trampa.",
+        "cheat_chat_message_unranked": "{{player}} ha sido señalado por hacer trampa. Esta partida ya no es clasificatoria.",
+        "cheat_chat_message_ladder": "{{player}} ha sido señalado por hacer trampa. Esta partida ya no es clasificatoria, y su resultado en Rey de la colina ha sido cancelado.",
+        "cheater_cannot_play_ranked": "Has sido señalado por hacer trampa, no puedes jugar partidas clasificatorias por ahora.",
+        "cheater_cannot_play_tournaments": "Has sido señalado por hacer trampa, no puedes participar en torneos por ahora.",
+        "player_not_found": "Jugador no encontrado.",
+        "player_not_in_game": "Este jugador no jugó esta partida.",
+        "game_not_found": "Partida no encontrada.",
+        "cheat_already_reported": "Ya se ha señalado trampa para este jugador en esta partida.",
+        "flagged_until": "Señalado por trampa, hasta el {{date}}",
+        "player_flagged": "{player} ha sido señalado por hacer trampa.",
+        "notification": {
+            "cheat_detected": "Tu cuenta ha sido señalada por hacer trampa ({{reason}}).",
+            "cheat_detected_restricted": "Tu cuenta ha sido señalada por hacer trampa ({{reason}}). Hasta el {{date}}, no puedes jugar partidas clasificatorias, torneos ni Rey de la colina.",
+            "opponent_cheat_detected": "Tu oponente {{player}} ha sido señalado por hacer trampa en esta partida."
+        }
     },
     "ladder": {
         "title": "Rey de la colina",
@@ -1835,9 +1853,9 @@
             "giant_slayer_female": "¡{{player}} es una Matagigantes: destronó a {{opponent}}!",
             "climber": "¡{{player}} ganó {{wins}} desafíos seguidos!",
             "strike": "A {{player}} se le acabó el tiempo en una partida (falta {{strikes}})",
-            "cheat": "{{player}} fue enviado/a al fondo por hacer trampa, partida contra {{opponent}} cancelada",
-            "cheat_male": "{{player}} fue enviado al fondo por hacer trampa, partida contra {{opponent}} cancelada",
-            "cheat_female": "{{player}} fue enviada al fondo por hacer trampa, partida contra {{opponent}} cancelada",
+            "cheat": "{{player}} señalado por trampa, partida contra {{opponent}} cancelada",
+            "cheat_male": "{{player}} señalado por trampa, partida contra {{opponent}} cancelada",
+            "cheat_female": "{{player}} señalada por trampa, partida contra {{opponent}} cancelada",
             "excluded": "{{player}} fue excluido/a por un moderador del puesto #{{position}}",
             "excluded_male": "{{player}} fue excluido por un moderador del puesto #{{position}}",
             "excluded_female": "{{player}} fue excluida por un moderador del puesto #{{position}}"
@@ -1851,6 +1869,7 @@
             "account_too_recent": "Tu cuenta debe tener al menos 7 días para unirte a Rey de la colina.",
             "already_member": "Ya estás en Rey de la colina.",
             "rejoin_too_early": "Todavía no puedes volver a unirte a Rey de la colina.",
+            "cheater": "Has sido señalado por hacer trampa, no puedes unirte a Rey de la colina por ahora.",
             "not_member": "No estás en Rey de la colina.",
             "cannot_challenge_yourself": "No puedes desafiarte a ti mismo/a.",
             "cannot_challenge_yourself_male": "No puedes desafiarte a ti mismo.",

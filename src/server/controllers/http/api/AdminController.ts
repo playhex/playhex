@@ -1,10 +1,11 @@
 import { Service } from 'typedi';
-import { IsNumber, IsString, Max, Min } from 'class-validator';
+import { IsNumber, IsOptional, IsString, Max, Min } from 'class-validator';
 import GameStore from '../../../store/GameStore.js';
 import PlayerRepository from '../../../repositories/PlayerRepository.js';
 import { Authorized, BadRequestError, Body, Delete, Get, HttpError, JsonController, NotFoundError, Param, Patch, Post, QueryParam, Req } from 'routing-controllers';
 import type { Request } from 'express';
-import { Player, Tournament, GameOptions } from '../../../../shared/app/models/index.js';
+import { ChatMessage, Player, Tournament, GameOptions } from '../../../../shared/app/models/index.js';
+import { pseudoString } from '../../../../shared/app/pseudoUtils.js';
 import { RANKED_BOARDSIZE_MAX, RANKED_BOARDSIZE_MIN } from '../../../../shared/app/ratingUtils.js';
 import { PushNotificationSender } from '../../../services/PushNotificationsSender.js';
 import { PushPayload } from '../../../../shared/app/PushPayload.js';
@@ -31,6 +32,13 @@ class CreateAiVsAiInput
     @Min(RANKED_BOARDSIZE_MIN)
     @Max(RANKED_BOARDSIZE_MAX)
     boardsize: number = 11;
+}
+
+class EngineAnalyzedInput
+{
+    @IsOptional()
+    @IsString()
+    playerPublicId?: string;
 }
 
 @JsonController()
@@ -210,6 +218,40 @@ export default class AdminController
         }
 
         gameServer.systemCancel('admin');
+    }
+
+    /**
+     * Posts a system message in game chat: this position was analyzed with an engine, by given player if known.
+     */
+    @Post('/api/admin/games/:gamePublicId/engine-analyzed')
+    async postEngineAnalyzedMessage(
+        @Param('gamePublicId') gamePublicId: string,
+        @Body({ required: false }) input?: EngineAnalyzedInput,
+    ) {
+        const chatMessage = new ChatMessage();
+
+        chatMessage.player = null;
+        chatMessage.content = 'This position was analyzed with an engine during the game.';
+        chatMessage.contentTranslationKey = 'anti_cheat.engine_analyzed';
+        chatMessage.createdAt = new Date();
+
+        if (input?.playerPublicId) {
+            const player = await this.playerRepository.getPlayer(input.playerPublicId);
+
+            if (player === null) {
+                throw new NotFoundError(`Player "${input.playerPublicId}" not found`);
+            }
+
+            chatMessage.content = `${pseudoString(player)} analyzed this position with an engine during the game.`;
+            chatMessage.contentTranslationKey = 'anti_cheat.engine_analyzed_by_player';
+            chatMessage.translationParameters = { player: pseudoString(player) };
+        }
+
+        const result = await this.gameStore.postChatMessage(gamePublicId, chatMessage);
+
+        if (result !== true) {
+            throw new HttpError(500, `Could not post chat message: ${result}`);
+        }
     }
 
     @Post('/api/admin/persist-tournaments')

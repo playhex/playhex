@@ -290,23 +290,27 @@ notifier.on('ladderStrike', async (player, strikes, removed, beforeFirstGame) =>
 });
 
 /**
- * Tells cheater they have been moved to the bottom,
- * and victim they got back their seat.
+ * Tells cheater they have been detected, and victim their opponent has been flagged.
  */
-notifier.on('ladderCheatReported', async (cheater, victim, reason) => {
+notifier.on('cheaterFlagged', async (playerCheat, victim) => {
     await playerNotificationService.addNotification(createPlayerNotification(
-        'ladderCheater',
-        { reason },
-        cheater,
-        null,
+        'cheatDetected',
+        {
+            reason: playerCheat.reason,
+            restrictedUntil: playerCheat.restricted ? playerCheat.endsAt.toISOString() : null,
+        },
+        playerCheat.player,
+        playerCheat.game,
     ));
 
-    await playerNotificationService.addNotification(createPlayerNotification(
-        'ladderCheatVictim',
-        { player: pseudoString(cheater) },
-        victim,
-        null,
-    ));
+    if (victim !== null && !victim.isBot) {
+        await playerNotificationService.addNotification(createPlayerNotification(
+            'opponentCheatDetected',
+            { player: pseudoString(playerCheat.player) },
+            victim,
+            playerCheat.game,
+        ));
+    }
 });
 
 notifier.on('ladderExcluded', async player => {

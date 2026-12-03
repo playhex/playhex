@@ -48,6 +48,8 @@ import SurveyAnswerController from './SurveyAnswerController.js';
 import HexGameImporterController from './HexGameImporterController.js';
 import LadderController from '../../../ladder/LadderController.js';
 import AdminLadderController from '../../../ladder/AdminLadderController.js';
+import AdminCheatController from '../../../cheat/AdminCheatController.js';
+import PlayerCheatController from '../../../cheat/PlayerCheatController.js';
 import HexplorerStudyController from './HexplorerStudyController.js';
 import PuzzleController from '../../../puzzles/PuzzleController.js';
 import PuzzleCollectionController from '../../../puzzles/PuzzleCollectionController.js';
@@ -134,6 +136,8 @@ export const registerApi = (app: Express) => {
             AdminController,
             AdminModerationController,
             AdminLadderController,
+            AdminCheatController,
+            PlayerCheatController,
             PlayerModerationController,
             PlayerAvatarController,
             PlayerCountryFlagController,

@@ -1644,7 +1644,25 @@
         "bot_game_canceled": "Permainan dibatalkan: posisi ini terlalu mirip dengan permainan yang sedang berlangsung ({{source}}). AI menolak memainkannya.",
         "bot_game_canceled_mirrored_long_diagonal": "Permainan dibatalkan: posisi ini terlalu mirip dengan permainan yang sedang berlangsung ({{source}}, dicerminkan terhadap diagonal panjang). AI menolak memainkannya.",
         "bot_game_canceled_mirrored_short_diagonal": "Permainan dibatalkan: posisi ini terlalu mirip dengan permainan yang sedang berlangsung ({{source}}, dicerminkan terhadap diagonal pendek). AI menolak memainkannya.",
-        "bot_game_canceled_mirrored_center": "Permainan dibatalkan: posisi ini terlalu mirip dengan permainan yang sedang berlangsung ({{source}}, dicerminkan terhadap pusat). AI menolak memainkannya."
+        "bot_game_canceled_mirrored_center": "Permainan dibatalkan: posisi ini terlalu mirip dengan permainan yang sedang berlangsung ({{source}}, dicerminkan terhadap pusat). AI menolak memainkannya.",
+        "engine_analyzed": "Posisi ini dianalisis dengan mesin selama permainan.",
+        "engine_analyzed_by_player": "{{player}} menganalisis posisi ini dengan mesin selama permainan.",
+        "cheat_chat_message": "{{player}} telah ditandai karena curang.",
+        "cheat_chat_message_unranked": "{{player}} telah ditandai karena curang. Permainan ini tidak lagi berperingkat.",
+        "cheat_chat_message_ladder": "{{player}} telah ditandai karena curang. Permainan ini tidak lagi berperingkat, dan hasilnya di Raja Bukit telah dibatalkan.",
+        "cheater_cannot_play_ranked": "Kamu telah ditandai karena curang, untuk sementara kamu tidak bisa bermain permainan berperingkat.",
+        "cheater_cannot_play_tournaments": "Kamu telah ditandai karena curang, untuk sementara kamu tidak bisa mengikuti turnamen.",
+        "player_not_found": "Pemain tidak ditemukan.",
+        "player_not_in_game": "Pemain ini tidak memainkan permainan ini.",
+        "game_not_found": "Permainan tidak ditemukan.",
+        "cheat_already_reported": "Kecurangan pemain ini di permainan ini sudah dilaporkan.",
+        "flagged_until": "Ditandai karena curang, hingga {{date}}",
+        "player_flagged": "{player} telah ditandai karena curang.",
+        "notification": {
+            "cheat_detected": "Akunmu telah ditandai karena curang ({{reason}}).",
+            "cheat_detected_restricted": "Akunmu telah ditandai karena curang ({{reason}}). Hingga {{date}}, kamu tidak bisa bermain permainan berperingkat, turnamen, atau Raja Bukit.",
+            "opponent_cheat_detected": "Lawanmu {{player}} telah ditandai karena curang dalam permainan ini."
+        }
     },
     "ladder": {
         "title": "Raja Bukit",
@@ -1728,7 +1746,7 @@
             "giant_slayer": "{{player}} adalah Penumbang Raksasa: menggulingkan {{opponent}}!",
             "climber": "{{player}} memenangkan {{wins}} tantangan berturut-turut!",
             "strike": "{{player}} kehabisan waktu dalam permainan (pelanggaran {{strikes}})",
-            "cheat": "{{player}} dipindahkan ke bawah karena curang, permainan melawan {{opponent}} dibatalkan",
+            "cheat": "{{player}} ditandai karena curang, permainan melawan {{opponent}} dibatalkan",
             "excluded": "{{player}} dikeluarkan oleh moderator dari kursi #{{position}}"
         },
         "load_more": "Muat lebih banyak",
@@ -1740,6 +1758,7 @@
             "account_too_recent": "Akun Anda harus berusia minimal 7 hari untuk bergabung dengan Raja Bukit.",
             "already_member": "Anda sudah ada di Raja Bukit.",
             "rejoin_too_early": "Anda belum dapat bergabung kembali dengan Raja Bukit.",
+            "cheater": "Kamu telah ditandai karena curang, untuk sementara kamu tidak bisa bergabung dengan Raja Bukit.",
             "not_member": "Anda tidak ada di Raja Bukit.",
             "cannot_challenge_yourself": "Anda tidak dapat menantang diri sendiri.",
             "defender_not_member": "Pemain ini tidak ada di Raja Bukit.",

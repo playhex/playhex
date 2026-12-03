@@ -1,13 +1,9 @@
 import { Inject, Service } from 'typedi';
 import { In, IsNull, MoreThanOrEqual, Repository } from 'typeorm';
-import { Ladder, LadderChallenge, LadderEvent, LadderPlayer, LadderReign, PlayerCheat } from '../../shared/app/models/index.js';
+import { Ladder, LadderChallenge, LadderEvent, LadderPlayer, LadderReign } from '../../shared/app/models/index.js';
 import { AppDataSource } from '../data-source.js';
 
-/**
- * PlayerCheat is not a ladder entity,
- * but is saved in same transaction when a cheat is reported on a ladder game.
- */
-export type LadderEntity = LadderPlayer | LadderChallenge | LadderReign | LadderEvent | PlayerCheat;
+export type LadderEntity = LadderPlayer | LadderChallenge | LadderReign | LadderEvent;
 
 /**
  * All ladder database access.

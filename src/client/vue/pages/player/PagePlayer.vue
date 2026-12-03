@@ -1,7 +1,8 @@
 <script lang="ts" setup>
 import { storeToRefs } from 'pinia';
+import i18next from 'i18next';
 import useAuthStore from '../../../stores/authStore.js';
-import { IconPerson, IconPersonUp, IconTrophyFill, IconX, IconFlag, IconPartyPopper } from '../../icons.js';
+import { IconPerson, IconPersonUp, IconTrophyFill, IconX, IconFlag, IconPartyPopper, IconExclamationTriangleFill } from '../../icons.js';
 import { Game, GameOptions, Player, PlayerHeadToHeadStats, PlayerLittleGolemAccount, PlayerStats, Rating } from '../../../../shared/app/models/index.js';
 import { getPlayerBySlug, apiGetPlayerFormerPseudo, apiGetPlayerStats, apiGetHeadToHeadStats, apiGetPlayerCurrentRatings, getGames, apiGetPlayerActiveGames, getExternalGames, apiGetPlayerLittleGolemAccount } from '../../../apiClient.js';
 import { useCreateGameOverlay } from '../../composables/useCreateGameOverlay.js';
@@ -37,7 +38,8 @@ import { useSearchGamesSyncHash } from '../../composables/searchGamesSyncHash.js
 import { useSerialRequest } from '../../composables/useSerialRequest.js';
 import { DomainHttpError } from '../../../../shared/app/DomainHttpError.js';
 import { isMe } from '../../../services/context-utils.js';
-import { apiGetPlayerIsCurrentlyChatRestricted, apiUploadPlayerAvatar, apiUpdatePlayerCountryFlag } from '../../../apiClient.js';
+import { apiGetPlayersCheatFlags, apiGetPlayerIsCurrentlyChatRestricted, apiUploadPlayerAvatar, apiUpdatePlayerCountryFlag } from '../../../apiClient.js';
+import type { PlayerCheatFlag } from '../../../../shared/app/cheatUtils.js';
 import useToastsStore from '../../../stores/toastsStore.js';
 import { defineOverlay } from '@overlastic/vue';
 import AppAvatarCropOverlay from '../../components/overlay/AppAvatarCropOverlay.vue';
@@ -407,6 +409,22 @@ watchEffect(async () => {
     isChatRestricted.value = await apiGetPlayerIsCurrentlyChatRestricted(player.value.publicId);
 });
 
+/*
+ * Cheat flag, displayed to everyone
+ */
+const cheatFlag = ref<null | PlayerCheatFlag>(null);
+
+watchEffect(async () => {
+    if (player.value === null) {
+        cheatFlag.value = null;
+        return;
+    }
+
+    const { publicId } = player.value;
+
+    cheatFlag.value = (await apiGetPlayersCheatFlags([publicId]))[publicId] ?? null;
+});
+
 const vRating: Directive<HTMLElement, RatingCategory> = {
     mounted: (el, binding) => {
         el.classList.add('clickable-rating');
@@ -557,6 +575,9 @@ const timeRangeUpdated = (from: null | Date, to: null | Date) => {
                     ? format(player?.createdAt, 'd MMMM y')
                     : '…' })
                 }}</p>
+                <p v-if="cheatFlag" class="mb-0 text-danger">
+                    <IconExclamationTriangleFill /> {{ $t('anti_cheat.flagged_until', { date: cheatFlag.endsAt.toLocaleDateString(i18next.resolvedLanguage, { dateStyle: 'long' }) }) }}
+                </p>
 
                 <div v-if="player && isMe(player) && player.isGuest" class="player-btns mt-3">
                     <router-link

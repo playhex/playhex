@@ -1805,7 +1805,25 @@
         "bot_game_canceled": "Game canceled: this position is too similar to a currently playing game ({{source}}). AI refuses to play it.",
         "bot_game_canceled_mirrored_long_diagonal": "Game canceled: this position is too similar to a currently playing game ({{source}}, mirrored around the long diagonal). AI refuses to play it.",
         "bot_game_canceled_mirrored_short_diagonal": "Game canceled: this position is too similar to a currently playing game ({{source}}, mirrored around the short diagonal). AI refuses to play it.",
-        "bot_game_canceled_mirrored_center": "Game canceled: this position is too similar to a currently playing game ({{source}}, mirrored around the center). AI refuses to play it."
+        "bot_game_canceled_mirrored_center": "Game canceled: this position is too similar to a currently playing game ({{source}}, mirrored around the center). AI refuses to play it.",
+        "engine_analyzed": "This position was analyzed with an engine during the game.",
+        "engine_analyzed_by_player": "{{player}} analyzed this position with an engine during the game.",
+        "cheat_chat_message": "{{player}} has been flagged for cheating.",
+        "cheat_chat_message_unranked": "{{player}} has been flagged for cheating. This game is no longer ranked.",
+        "cheat_chat_message_ladder": "{{player}} has been flagged for cheating. This game is no longer ranked, and its King of the Hill result has been canceled.",
+        "cheater_cannot_play_ranked": "You have been flagged for cheating, you cannot play ranked games for now.",
+        "cheater_cannot_play_tournaments": "You have been flagged for cheating, you cannot join tournaments for now.",
+        "player_not_found": "Player not found.",
+        "player_not_in_game": "This player did not play this game.",
+        "game_not_found": "Game not found.",
+        "cheat_already_reported": "Cheating has already been reported for this player on this game.",
+        "flagged_until": "Flagged for cheating, until {{date}}",
+        "player_flagged": "{player} has been flagged for cheating.",
+        "notification": {
+            "cheat_detected": "Your account has been flagged for cheating ({{reason}}).",
+            "cheat_detected_restricted": "Your account has been flagged for cheating ({{reason}}). Until {{date}}, you cannot play ranked games, tournaments or King of the Hill.",
+            "opponent_cheat_detected": "Your opponent {{player}} has been flagged for cheating in this game."
+        }
     },
     "statistics": {
         "title": "PlayHex statistics",
@@ -1946,7 +1964,7 @@
             "giant_slayer": "{{player}} is a Giant Slayer: dethroned {{opponent}}!",
             "climber": "{{player}} won {{wins}} challenges in a row!",
             "strike": "{{player}} timed out a game (strike {{strikes}})",
-            "cheat": "{{player}} moved to the bottom for cheating, game against {{opponent}} canceled",
+            "cheat": "{{player}} flagged for cheating, game against {{opponent}} canceled",
             "excluded": "{{player}} was excluded by a moderator from seat #{{position}}"
         },
         "load_more": "Load more",
@@ -1958,6 +1976,7 @@
             "account_too_recent": "Your account must be at least 7 days old to join King of the Hill.",
             "already_member": "You are already in King of the Hill.",
             "rejoin_too_early": "You cannot join King of the Hill again yet.",
+            "cheater": "You have been flagged for cheating, you cannot join King of the Hill for now.",
             "not_member": "You are not in King of the Hill.",
             "cannot_challenge_yourself": "You cannot challenge yourself.",
             "defender_not_member": "This player is not in King of the Hill.",

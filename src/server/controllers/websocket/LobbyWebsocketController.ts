@@ -15,7 +15,7 @@ export default class LobbyWebsocketController implements WebsocketControllerInte
 
     onConnection(socket: HexSocket): void
     {
-        socket.on('joinGame', (gameId, answer) => {
+        socket.on('joinGame', async (gameId, answer) => {
             const player = getSocketPlayerAllowedToWrite(socket);
 
             if (player === null) {
@@ -23,7 +23,7 @@ export default class LobbyWebsocketController implements WebsocketControllerInte
                 return;
             }
 
-            answer(this.gameStore.playerJoinGame(player, gameId));
+            answer(await this.gameStore.playerJoinGame(player, gameId));
         });
     }
 

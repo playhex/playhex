@@ -1,6 +1,6 @@
 import { Inject, Service } from 'typedi';
 import { v4 as uuidv4 } from 'uuid';
-import { Game, Ladder, LadderChallenge, LadderEvent, LadderPlayer, LadderReign, Player, PlayerCheat } from '../../shared/app/models/index.js';
+import { Game, Ladder, LadderChallenge, LadderEvent, LadderPlayer, LadderReign, Player } from '../../shared/app/models/index.js';
 import { LADDER_PAGE_SIZE, LadderChallengeCandidateDto, LadderDto, LadderHallOfFameDto, LadderHallOfFamePlayerDto, LadderHallOfFameReignDto, LadderMeDto, LadderPlayerStatusDto } from '../../shared/app/models/LadderDto.js';
 import {
     canChallenge,
@@ -33,6 +33,7 @@ import LadderRepository, { type LadderEntity, type LadderRepositoryInterface } f
 import LadderGameCreator, { type LadderGameCreatorInterface } from './LadderGameCreator.js';
 import OnlinePlayersService from '../services/OnlinePlayersService.js';
 import GameStore from '../store/GameStore.js';
+import PlayerCheatRepository from '../cheat/PlayerCheatRepository.js';
 import { LadderError, LadderRefusalError } from './LadderError.js';
 import { KeyedMutex } from './KeyedMutex.js';
 import { notifier } from '../services/notifications/notifier.js';
@@ -108,6 +109,9 @@ export default class LadderService
 
         @Inject(() => GameStore)
         private gameStore: Pick<GameStore, 'getActiveGame'>,
+
+        @Inject(() => PlayerCheatRepository)
+        private playerCheatRepository: Pick<PlayerCheatRepository, 'isRestricted'>,
     ) {}
 
     async getLadderBySlug(slug: string): Promise<Ladder>
@@ -184,7 +188,7 @@ export default class LadderService
 
         dto.joinRefusal = ladderPlayer?.state === 'active'
             ? null
-            : canJoin({ account: player, ladderPlayer, now, config: this.config })
+            : canJoin({ account: player, ladderPlayer, isRestrictedCheater: await this.playerCheatRepository.isRestricted(player, now), now, config: this.config })
         ;
         dto.accountAgeDays = getAccountAgeDays(player, now);
         dto.candidates = [];
@@ -374,7 +378,7 @@ export default class LadderService
             const players = await this.ladderRepository.findPlayers(ladder.id);
             let ladderPlayer = players.find(p => p.playerId === player.id) ?? null;
 
-            const refusal = canJoin({ account: player, ladderPlayer, now, config: this.config });
+            const refusal = canJoin({ account: player, ladderPlayer, isRestrictedCheater: await this.playerCheatRepository.isRestricted(player, now), now, config: this.config });
 
             if (refusal !== null) {
                 throw new LadderRefusalError(refusal);
@@ -821,22 +825,20 @@ export default class LadderService
      */
 
     /**
-     * Admin found that a player cheated in a ladder game:
-     * player is tagged as cheater, game result is voided,
-     * cheater moves to the last seat, victim gets back their seat.
+     * Player has been flagged as cheater on this ladder game:
+     * game result is voided, cheater is excluded, victim gets back their seat.
      * Game must be over (cancel or forfeit it before if needed).
-     *
-     * @param reason Free text, sent to the cheater in their notification
+     * Does nothing if game is not a ladder game.
      */
-    async reportCheat(gamePublicId: string, cheaterPublicId: string, reason: string, now = new Date()): Promise<{ challenge: LadderChallenge, cheater: Player }>
+    async onCheaterFlagged(gamePublicId: string, cheaterPublicId: string, now = new Date()): Promise<null | LadderChallenge>
     {
         const challenge = await this.ladderRepository.findChallengeByGamePublicId(gamePublicId);
 
         if (challenge === null) {
-            throw new LadderError('ladder.challenge_not_found', 404);
+            return null;
         }
 
-        const { current, cheater, victim } = await this.mutex.runExclusive(challenge.ladderId, async () => {
+        return await this.mutex.runExclusive(challenge.ladderId, async () => {
             const current = await this.ladderRepository.findChallengeByGamePublicId(gamePublicId);
 
             if (current === null || current.game === null) {
@@ -874,33 +876,21 @@ export default class LadderService
                 cheater,
                 victim,
                 victimSeatBefore: cheaterIsChallenger ? current.defenderPositionBefore : current.challengerPositionBefore,
+                now,
+                config: this.config,
             });
 
             current.result = 'voided';
 
-            const playerCheat = new PlayerCheat();
-
-            playerCheat.player = cheater.player;
-            playerCheat.playerId = cheater.playerId;
-            playerCheat.game = current.game;
-            playerCheat.gameId = current.game.id ?? null;
-            playerCheat.reason = reason;
-            playerCheat.createdAt = now;
-
             await this.ladderRepository.saveAll([
                 current,
                 ...changedPlayers(players, snapshot),
-                playerCheat,
                 this.createEvent(ladder, 'cheat', cheater.player, victim.player, current, report, now),
                 ...await this.syncReign(ladder, kingBefore, players, now),
             ]);
 
-            return { current, cheater, victim };
+            return current;
         });
-
-        notifier.emit('ladderCheatReported', cheater.player, victim.player, reason);
-
-        return { challenge: current, cheater: cheater.player };
     }
 
     /**
@@ -915,6 +905,22 @@ export default class LadderService
         notifier.emit('ladderExcluded', ladderPlayer.player);
 
         return ladderPlayer;
+    }
+
+    /**
+     * Restricted cheater: excluded from every ladder they are member of, without ladder notification.
+     */
+    async excludeCheater(playerPublicId: string, now = new Date()): Promise<void>
+    {
+        for (const ladder of await this.ladderRepository.findAllLadders()) {
+            try {
+                await this.removeMember(ladder, playerPublicId, 'excluded', 'excluded', now);
+            } catch (e) {
+                if (!(e instanceof LadderRefusalError)) {
+                    throw e;
+                }
+            }
+        }
     }
 
     /*

@@ -1803,7 +1803,25 @@
         "bot_game_canceled": "Partie annulée : cette position est trop proche d'une partie en cours ({{source}}). L'IA refuse de la jouer.",
         "bot_game_canceled_mirrored_long_diagonal": "Partie annulée : cette position est trop proche d'une partie en cours ({{source}}, en miroir sur la grande diagonale). L'IA refuse de la jouer.",
         "bot_game_canceled_mirrored_short_diagonal": "Partie annulée : cette position est trop proche d'une partie en cours ({{source}}, en miroir sur la petite diagonale). L'IA refuse de la jouer.",
-        "bot_game_canceled_mirrored_center": "Partie annulée : cette position est trop proche d'une partie en cours ({{source}}, en miroir par rapport au centre). L'IA refuse de la jouer."
+        "bot_game_canceled_mirrored_center": "Partie annulée : cette position est trop proche d'une partie en cours ({{source}}, en miroir par rapport au centre). L'IA refuse de la jouer.",
+        "engine_analyzed": "Cette position a été analysée avec un moteur pendant la partie.",
+        "engine_analyzed_by_player": "{{player}} a analysé cette position avec un moteur pendant la partie.",
+        "cheat_chat_message": "{{player}} a été signalé(e) pour triche.",
+        "cheat_chat_message_unranked": "{{player}} a été signalé(e) pour triche. Cette partie n'est plus classée.",
+        "cheat_chat_message_ladder": "{{player}} a été signalé(e) pour triche. Cette partie n'est plus classée, et son résultat dans le Roi de la colline a été annulé.",
+        "cheater_cannot_play_ranked": "Vous avez été signalé(e) pour triche, vous ne pouvez pas jouer de parties classées pour le moment.",
+        "cheater_cannot_play_tournaments": "Vous avez été signalé(e) pour triche, vous ne pouvez pas participer aux tournois pour le moment.",
+        "player_not_found": "Joueur introuvable.",
+        "player_not_in_game": "Ce joueur n'a pas joué cette partie.",
+        "game_not_found": "Partie introuvable.",
+        "cheat_already_reported": "La triche a déjà été signalée pour ce joueur sur cette partie.",
+        "flagged_until": "Signalé(e) pour triche, jusqu'au {{date}}",
+        "player_flagged": "{player} a été signalé(e) pour triche.",
+        "notification": {
+            "cheat_detected": "Votre compte a été signalé pour triche ({{reason}}).",
+            "cheat_detected_restricted": "Votre compte a été signalé pour triche ({{reason}}). Jusqu'au {{date}}, vous ne pouvez plus jouer de parties classées, de tournois ni au Roi de la colline.",
+            "opponent_cheat_detected": "Votre adversaire {{player}} a été signalé(e) pour triche dans cette partie."
+        }
     },
     "statistics": {
         "title": "Statistiques PlayHex",
@@ -1969,9 +1987,9 @@
             "giant_slayer": "{{player}} a détrôné {{opponent}} : Régicide !",
             "climber": "{{player}} a gagné {{wins}} défis d'affilée !",
             "strike": "{{player}} a perdu une partie au temps (avertissement {{strikes}})",
-            "cheat": "{{player}} a été renvoyé(e) tout en bas pour triche, partie contre {{opponent}} annulée",
-            "cheat_male": "{{player}} a été renvoyé tout en bas pour triche, partie contre {{opponent}} annulée",
-            "cheat_female": "{{player}} a été renvoyée tout en bas pour triche, partie contre {{opponent}} annulée",
+            "cheat": "{{player}} signalé(e) pour triche, partie contre {{opponent}} annulée",
+            "cheat_male": "{{player}} signalé pour triche, partie contre {{opponent}} annulée",
+            "cheat_female": "{{player}} signalée pour triche, partie contre {{opponent}} annulée",
             "excluded": "{{player}} a été exclu(e) par un modérateur depuis la place n°{{position}}",
             "excluded_male": "{{player}} a été exclu par un modérateur depuis la place n°{{position}}",
             "excluded_female": "{{player}} a été exclue par un modérateur depuis la place n°{{position}}"
@@ -1985,6 +2003,7 @@
             "account_too_recent": "Votre compte doit avoir au moins 7 jours pour participer au Roi de la colline.",
             "already_member": "Vous participez déjà au Roi de la colline.",
             "rejoin_too_early": "Vous ne pouvez pas encore revenir dans le Roi de la colline.",
+            "cheater": "Vous avez été signalé(e) pour triche, vous ne pouvez pas rejoindre le Roi de la colline pour le moment.",
             "not_member": "Vous ne participez pas au Roi de la colline.",
             "cannot_challenge_yourself": "Vous ne pouvez pas vous défier vous-même.",
             "defender_not_member": "Ce(tte) joueur(se) ne participe pas au Roi de la colline.",

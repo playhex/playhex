@@ -1739,7 +1739,25 @@
         "bot_game_canceled": "Partita annullata: questa posizione è troppo simile a una partita in corso ({{source}}). L'IA si rifiuta di giocarla.",
         "bot_game_canceled_mirrored_long_diagonal": "Partita annullata: questa posizione è troppo simile a una partita in corso ({{source}}, specchiata rispetto alla diagonale lunga). L'IA si rifiuta di giocarla.",
         "bot_game_canceled_mirrored_short_diagonal": "Partita annullata: questa posizione è troppo simile a una partita in corso ({{source}}, specchiata rispetto alla diagonale corta). L'IA si rifiuta di giocarla.",
-        "bot_game_canceled_mirrored_center": "Partita annullata: questa posizione è troppo simile a una partita in corso ({{source}}, specchiata rispetto al centro). L'IA si rifiuta di giocarla."
+        "bot_game_canceled_mirrored_center": "Partita annullata: questa posizione è troppo simile a una partita in corso ({{source}}, specchiata rispetto al centro). L'IA si rifiuta di giocarla.",
+        "engine_analyzed": "Questa posizione è stata analizzata con un motore durante la partita.",
+        "engine_analyzed_by_player": "{{player}} ha analizzato questa posizione con un motore durante la partita.",
+        "cheat_chat_message": "{{player}} è stato segnalato per imbroglio.",
+        "cheat_chat_message_unranked": "{{player}} è stato segnalato per imbroglio. Questa partita non è più classificata.",
+        "cheat_chat_message_ladder": "{{player}} è stato segnalato per imbroglio. Questa partita non è più classificata, e il suo risultato in Re della collina è stato annullato.",
+        "cheater_cannot_play_ranked": "Sei stato segnalato per imbroglio, per ora non puoi giocare partite classificate.",
+        "cheater_cannot_play_tournaments": "Sei stato segnalato per imbroglio, per ora non puoi partecipare ai tornei.",
+        "player_not_found": "Giocatore non trovato.",
+        "player_not_in_game": "Questo giocatore non ha giocato questa partita.",
+        "game_not_found": "Partita non trovata.",
+        "cheat_already_reported": "L'imbroglio è già stato segnalato per questo giocatore in questa partita.",
+        "flagged_until": "Segnalato per imbroglio, fino al {{date}}",
+        "player_flagged": "{player} è stato segnalato per imbroglio.",
+        "notification": {
+            "cheat_detected": "Il tuo account è stato segnalato per imbroglio ({{reason}}).",
+            "cheat_detected_restricted": "Il tuo account è stato segnalato per imbroglio ({{reason}}). Fino al {{date}}, non puoi giocare partite classificate, tornei o Re della collina.",
+            "opponent_cheat_detected": "Il tuo avversario {{player}} è stato segnalato per imbroglio in questa partita."
+        }
     },
     "ladder": {
         "title": "Re della collina",
@@ -1837,9 +1855,9 @@
             "giant_slayer_female": "{{player}} è un'Ammazzagiganti: ha detronizzato {{opponent}}!",
             "climber": "{{player}} ha vinto {{wins}} sfide di fila!",
             "strike": "{{player}} ha esaurito il tempo in una partita (penalità {{strikes}})",
-            "cheat": "{{player}} è stato/a spostato/a in fondo per imbroglio, partita contro {{opponent}} annullata",
-            "cheat_male": "{{player}} è stato spostato in fondo per imbroglio, partita contro {{opponent}} annullata",
-            "cheat_female": "{{player}} è stata spostata in fondo per imbroglio, partita contro {{opponent}} annullata",
+            "cheat": "{{player}} segnalato per imbroglio, partita contro {{opponent}} annullata",
+            "cheat_male": "{{player}} segnalato per imbroglio, partita contro {{opponent}} annullata",
+            "cheat_female": "{{player}} segnalata per imbroglio, partita contro {{opponent}} annullata",
             "excluded": "{{player}} è stato/a escluso/a da un moderatore dal posto #{{position}}",
             "excluded_male": "{{player}} è stato escluso da un moderatore dal posto #{{position}}",
             "excluded_female": "{{player}} è stata esclusa da un moderatore dal posto #{{position}}"
@@ -1853,6 +1871,7 @@
             "account_too_recent": "Il tuo account deve avere almeno 7 giorni per partecipare a Re della collina.",
             "already_member": "Partecipi già a Re della collina.",
             "rejoin_too_early": "Non puoi ancora partecipare di nuovo a Re della collina.",
+            "cheater": "Sei stato segnalato per imbroglio, per ora non puoi unirti a Re della collina.",
             "not_member": "Non partecipi a Re della collina.",
             "cannot_challenge_yourself": "Non puoi sfidare te stesso/a.",
             "cannot_challenge_yourself_male": "Non puoi sfidare te stesso.",

@@ -1,6 +1,6 @@
 import type { Response } from 'express';
 import { format } from 'content-range';
-import GameStore, { AlreadyHaveOpenChallengeAgainstThisPlayerError, CannotChallengeYourselfError, GameError } from '../../../store/GameStore.js';
+import GameStore, { AlreadyHaveOpenChallengeAgainstThisPlayerError, CannotChallengeYourselfError, CheaterCannotPlayRankedError, GameError } from '../../../store/GameStore.js';
 import { AuthenticatedPlayer } from '../middlewares.js';
 import { Body, Get, HttpError, JsonController, Param, Post, QueryParams, Res } from 'routing-controllers';
 import { Player, GameOptions } from '../../../../shared/app/models/index.js';
@@ -132,6 +132,10 @@ export default class GameController
                 throw new TranslatableHttpError(409, 'already_have_open_challenge_against_this_player');
             }
 
+            if (e instanceof CheaterCannotPlayRankedError) {
+                throw new TranslatableHttpError(403, 'anti_cheat.cheater_cannot_play_ranked');
+            }
+
             if (e instanceof GameError) {
                 throw new HttpError(400, e.message);
             }
@@ -148,6 +152,10 @@ export default class GameController
         try {
             return await this.gameStore.rematchGame(host, publicId);
         } catch (e) {
+            if (e instanceof CheaterCannotPlayRankedError) {
+                throw new TranslatableHttpError(403, 'anti_cheat.cheater_cannot_play_ranked');
+            }
+
             if (e instanceof GameError) {
                 throw new HttpError(400, e.message);
             }
@@ -156,11 +164,11 @@ export default class GameController
     }
 
     @Post('/api/games/:publicId/join')
-    join(
+    async join(
         @Param('publicId') publicId: string,
         @AuthenticatedPlayer() player: Player,
     ) {
-        const result = this.gameStore.playerJoinGame(player, publicId);
+        const result = await this.gameStore.playerJoinGame(player, publicId);
 
         if (result !== true) {
             throw new HttpError(400, result);

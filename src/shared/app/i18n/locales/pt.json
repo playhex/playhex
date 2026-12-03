@@ -1723,7 +1723,25 @@
         "bot_game_canceled": "Partida cancelada: esta posição é parecida demais com uma partida em andamento ({{source}}). A IA se recusa a jogá-la.",
         "bot_game_canceled_mirrored_long_diagonal": "Partida cancelada: esta posição é parecida demais com uma partida em andamento ({{source}}, espelhada em torno da diagonal longa). A IA se recusa a jogá-la.",
         "bot_game_canceled_mirrored_short_diagonal": "Partida cancelada: esta posição é parecida demais com uma partida em andamento ({{source}}, espelhada em torno da diagonal curta). A IA se recusa a jogá-la.",
-        "bot_game_canceled_mirrored_center": "Partida cancelada: esta posição é parecida demais com uma partida em andamento ({{source}}, espelhada em torno do centro). A IA se recusa a jogá-la."
+        "bot_game_canceled_mirrored_center": "Partida cancelada: esta posição é parecida demais com uma partida em andamento ({{source}}, espelhada em torno do centro). A IA se recusa a jogá-la.",
+        "engine_analyzed": "Esta posição foi analisada com um motor durante a partida.",
+        "engine_analyzed_by_player": "{{player}} analisou esta posição com um motor durante a partida.",
+        "cheat_chat_message": "{{player}} foi sinalizado por trapaça.",
+        "cheat_chat_message_unranked": "{{player}} foi sinalizado por trapaça. Esta partida não é mais ranqueada.",
+        "cheat_chat_message_ladder": "{{player}} foi sinalizado por trapaça. Esta partida não é mais ranqueada, e seu resultado no Rei da Colina foi cancelado.",
+        "cheater_cannot_play_ranked": "Você foi sinalizado por trapaça, não pode jogar partidas ranqueadas por enquanto.",
+        "cheater_cannot_play_tournaments": "Você foi sinalizado por trapaça, não pode participar de torneios por enquanto.",
+        "player_not_found": "Jogador não encontrado.",
+        "player_not_in_game": "Este jogador não jogou esta partida.",
+        "game_not_found": "Partida não encontrada.",
+        "cheat_already_reported": "A trapaça já foi relatada para este jogador nesta partida.",
+        "flagged_until": "Sinalizado por trapaça, até {{date}}",
+        "player_flagged": "{player} foi sinalizado por trapaça.",
+        "notification": {
+            "cheat_detected": "Sua conta foi sinalizada por trapaça ({{reason}}).",
+            "cheat_detected_restricted": "Sua conta foi sinalizada por trapaça ({{reason}}). Até {{date}}, você não pode jogar partidas ranqueadas, torneios nem o Rei da Colina.",
+            "opponent_cheat_detected": "Seu adversário {{player}} foi sinalizado por trapaça nesta partida."
+        }
     },
     "ladder": {
         "title": "Rei da colina",
@@ -1823,9 +1841,9 @@
             "giant_slayer_female": "{{player}} é uma Matadora de gigantes: destronou {{opponent}}!",
             "climber": "{{player}} venceu {{wins}} desafios seguidos!",
             "strike": "{{player}} estourou o tempo em uma partida (advertência {{strikes}})",
-            "cheat": "{{player}} foi movido(a) para o fim por trapaça, partida contra {{opponent}} cancelada",
-            "cheat_male": "{{player}} foi movido para o fim por trapaça, partida contra {{opponent}} cancelada",
-            "cheat_female": "{{player}} foi movida para o fim por trapaça, partida contra {{opponent}} cancelada",
+            "cheat": "{{player}} sinalizado por trapaça, partida contra {{opponent}} cancelada",
+            "cheat_male": "{{player}} sinalizado por trapaça, partida contra {{opponent}} cancelada",
+            "cheat_female": "{{player}} sinalizada por trapaça, partida contra {{opponent}} cancelada",
             "excluded": "{{player}} foi excluído(a) por um moderador do lugar #{{position}}",
             "excluded_male": "{{player}} foi excluído por um moderador do lugar #{{position}}",
             "excluded_female": "{{player}} foi excluída por um moderador do lugar #{{position}}"
@@ -1839,6 +1857,7 @@
             "account_too_recent": "Sua conta deve ter pelo menos 7 dias para entrar no Rei da colina.",
             "already_member": "Você já está no Rei da colina.",
             "rejoin_too_early": "Você ainda não pode entrar novamente no Rei da colina.",
+            "cheater": "Você foi sinalizado por trapaça, não pode entrar no Rei da Colina por enquanto.",
             "not_member": "Você não está no Rei da colina.",
             "cannot_challenge_yourself": "Você não pode desafiar a si mesmo(a).",
             "cannot_challenge_yourself_male": "Você não pode desafiar a si mesmo.",

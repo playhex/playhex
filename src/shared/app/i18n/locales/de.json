@@ -1676,7 +1676,25 @@
         "bot_game_canceled": "Spiel abgebrochen: Diese Stellung ist einem laufenden Spiel zu ähnlich ({{source}}). Die KI weigert sich, sie zu spielen.",
         "bot_game_canceled_mirrored_long_diagonal": "Spiel abgebrochen: Diese Stellung ist einem laufenden Spiel zu ähnlich ({{source}}, an der langen Diagonale gespiegelt). Die KI weigert sich, sie zu spielen.",
         "bot_game_canceled_mirrored_short_diagonal": "Spiel abgebrochen: Diese Stellung ist einem laufenden Spiel zu ähnlich ({{source}}, an der kurzen Diagonale gespiegelt). Die KI weigert sich, sie zu spielen.",
-        "bot_game_canceled_mirrored_center": "Spiel abgebrochen: Diese Stellung ist einem laufenden Spiel zu ähnlich ({{source}}, am Mittelpunkt gespiegelt). Die KI weigert sich, sie zu spielen."
+        "bot_game_canceled_mirrored_center": "Spiel abgebrochen: Diese Stellung ist einem laufenden Spiel zu ähnlich ({{source}}, am Mittelpunkt gespiegelt). Die KI weigert sich, sie zu spielen.",
+        "engine_analyzed": "Diese Stellung wurde während der Partie mit einer Engine analysiert.",
+        "engine_analyzed_by_player": "{{player}} hat diese Stellung während der Partie mit einer Engine analysiert.",
+        "cheat_chat_message": "{{player}} wurde wegen Betrugs markiert.",
+        "cheat_chat_message_unranked": "{{player}} wurde wegen Betrugs markiert. Dieses Spiel ist nicht mehr gewertet.",
+        "cheat_chat_message_ladder": "{{player}} wurde wegen Betrugs markiert. Dieses Spiel ist nicht mehr gewertet, und sein Ergebnis in King of the Hill wurde annulliert.",
+        "cheater_cannot_play_ranked": "Du wurdest wegen Betrugs markiert und kannst vorerst keine gewerteten Spiele spielen.",
+        "cheater_cannot_play_tournaments": "Du wurdest wegen Betrugs markiert und kannst vorerst an keinen Turnieren teilnehmen.",
+        "player_not_found": "Spieler nicht gefunden.",
+        "player_not_in_game": "Dieser Spieler hat dieses Spiel nicht gespielt.",
+        "game_not_found": "Spiel nicht gefunden.",
+        "cheat_already_reported": "Betrug wurde für diesen Spieler in diesem Spiel bereits gemeldet.",
+        "flagged_until": "Wegen Betrugs markiert, bis {{date}}",
+        "player_flagged": "{player} wurde wegen Betrugs markiert.",
+        "notification": {
+            "cheat_detected": "Dein Konto wurde wegen Betrugs markiert ({{reason}}).",
+            "cheat_detected_restricted": "Dein Konto wurde wegen Betrugs markiert ({{reason}}). Bis {{date}} kannst du keine gewerteten Spiele, Turniere oder King of the Hill spielen.",
+            "opponent_cheat_detected": "Dein Gegner {{player}} wurde in diesem Spiel wegen Betrugs markiert."
+        }
     },
     "ladder": {
         "title": "King of the Hill",
@@ -1766,7 +1784,7 @@
             "giant_slayer_female": "{{player}} ist eine Riesentöterin: hat {{opponent}} entthront!",
             "climber": "{{player}} hat {{wins}} Herausforderungen in Folge gewonnen!",
             "strike": "{{player}} hat in einem Spiel die Zeit überschritten (Verwarnung {{strikes}})",
-            "cheat": "{{player}} wurde wegen Betrugs ans Ende verschoben, Spiel gegen {{opponent}} abgebrochen",
+            "cheat": "{{player}} wegen Betrugs markiert, Spiel gegen {{opponent}} annulliert",
             "excluded": "{{player}} wurde von einem Moderator von Platz #{{position}} ausgeschlossen"
         },
         "load_more": "Mehr laden",
@@ -1778,6 +1796,7 @@
             "account_too_recent": "Dein Konto muss mindestens 7 Tage alt sein, um King of the Hill beizutreten.",
             "already_member": "Du bist bereits bei King of the Hill.",
             "rejoin_too_early": "Du kannst King of the Hill noch nicht wieder beitreten.",
+            "cheater": "Du wurdest wegen Betrugs markiert und kannst King of the Hill vorerst nicht beitreten.",
             "not_member": "Du bist nicht bei King of the Hill.",
             "cannot_challenge_yourself": "Du kannst dich nicht selbst herausfordern.",
             "defender_not_member": "Diese Person ist nicht bei King of the Hill.",

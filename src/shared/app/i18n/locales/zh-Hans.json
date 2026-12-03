@@ -1647,7 +1647,25 @@
         "bot_game_canceled": "对局已取消：此局面与一局正在进行的对局过于相似（{{source}}）。AI 拒绝下这个局面。",
         "bot_game_canceled_mirrored_long_diagonal": "对局已取消：此局面与一局正在进行的对局过于相似（{{source}}，沿长对角线镜像）。AI 拒绝下这个局面。",
         "bot_game_canceled_mirrored_short_diagonal": "对局已取消：此局面与一局正在进行的对局过于相似（{{source}}，沿短对角线镜像）。AI 拒绝下这个局面。",
-        "bot_game_canceled_mirrored_center": "对局已取消：此局面与一局正在进行的对局过于相似（{{source}}，沿中心镜像）。AI 拒绝下这个局面。"
+        "bot_game_canceled_mirrored_center": "对局已取消：此局面与一局正在进行的对局过于相似（{{source}}，沿中心镜像）。AI 拒绝下这个局面。",
+        "engine_analyzed": "此局面在对局期间被引擎分析过。",
+        "engine_analyzed_by_player": "{{player}} 在对局期间用引擎分析了此局面。",
+        "cheat_chat_message": "{{player}} 因作弊被标记。",
+        "cheat_chat_message_unranked": "{{player}} 因作弊被标记。这局对局不再计入等级分。",
+        "cheat_chat_message_ladder": "{{player}} 因作弊被标记。这局对局不再计入等级分，其山丘之王结果也已取消。",
+        "cheater_cannot_play_ranked": "你因作弊被标记，暂时无法进行计分对局。",
+        "cheater_cannot_play_tournaments": "你因作弊被标记，暂时无法参加锦标赛。",
+        "player_not_found": "未找到玩家。",
+        "player_not_in_game": "该玩家没有参与这局对局。",
+        "game_not_found": "未找到对局。",
+        "cheat_already_reported": "已报告过该玩家在这局对局中的作弊行为。",
+        "flagged_until": "因作弊被标记，直到 {{date}}",
+        "player_flagged": "{player} 因作弊被标记。",
+        "notification": {
+            "cheat_detected": "你的账号因作弊被标记（{{reason}}）。",
+            "cheat_detected_restricted": "你的账号因作弊被标记（{{reason}}）。在 {{date}} 之前，你无法进行计分对局、锦标赛或山丘之王。",
+            "opponent_cheat_detected": "你的对手 {{player}} 在这局对局中因作弊被标记。"
+        }
     },
     "ladder": {
         "title": "山丘之王",
@@ -1731,7 +1749,7 @@
             "giant_slayer": "{{player}} 是巨人杀手：推翻了 {{opponent}}！",
             "climber": "{{player}} 连续赢得了 {{wins}} 次挑战！",
             "strike": "{{player}} 在一局对局中超时（警告 {{strikes}}）",
-            "cheat": "{{player}} 因作弊被移至底部，与 {{opponent}} 的对局已取消",
+            "cheat": "{{player}} 因作弊被标记，与 {{opponent}} 的对局已取消",
             "excluded": "{{player}} 被管理员从第 #{{position}} 位除名"
         },
         "load_more": "加载更多",
@@ -1743,6 +1761,7 @@
             "account_too_recent": "你的账号必须注册至少 7 天才能加入山丘之王。",
             "already_member": "你已经在山丘之王中了。",
             "rejoin_too_early": "你暂时还不能重新加入山丘之王。",
+            "cheater": "你因作弊被标记，暂时无法加入山丘之王。",
             "not_member": "你不在山丘之王中。",
             "cannot_challenge_yourself": "你不能挑战自己。",
             "defender_not_member": "该玩家不在山丘之王中。",

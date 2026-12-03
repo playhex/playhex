@@ -3,21 +3,27 @@ import { format, isFuture } from 'date-fns';
 import { computed, ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { PlayerModerationAction } from '../../../shared/app/models/index.js';
-import { apiGetPlayerModerationActions } from '../../apiClient.js';
+import { apiGetMyPlayerCheats, apiGetPlayerModerationActions } from '../../apiClient.js';
+import type { OwnPlayerCheat } from '../../../shared/app/cheatUtils.js';
 import useAuthStore from '../../stores/authStore.js';
 import { pseudoStringOptional } from '../../../shared/app/pseudoUtils.js';
 import { IconCheck } from '../icons.js';
 
 const { loggedInPlayer } = storeToRefs(useAuthStore());
 const moderationActions = ref<null | PlayerModerationAction[]>(null);
+const playerCheats = ref<OwnPlayerCheat[]>([]);
 
 watch(loggedInPlayer, async player => {
     if (!player) {
         moderationActions.value = null;
+        playerCheats.value = [];
         return;
     }
 
-    moderationActions.value = await apiGetPlayerModerationActions(true);
+    [moderationActions.value, playerCheats.value] = await Promise.all([
+        apiGetPlayerModerationActions(true),
+        apiGetMyPlayerCheats(),
+    ]);
 }, { immediate: true });
 
 /**
@@ -48,11 +54,39 @@ const pastModerationActions = computed(() => {
 <template>
     <template v-if="loggedInPlayer && moderationActions !== null">
         <p
-            v-if="moderationActions.length === 0"
+            v-if="moderationActions.length === 0 && playerCheats.length === 0"
             class="text-success"
         ><IconCheck /> No moderation actions on your account.</p>
 
         <template v-else>
+            <template v-if="playerCheats.length > 0">
+                <h5>Flagged for cheating</h5>
+
+                <ul class="list-group mb-3">
+                    <li
+                        v-for="(playerCheat, index) in playerCheats"
+                        :key="index"
+                        class="list-group-item"
+                        :class="{ 'list-group-item-danger': isFuture(playerCheat.endsAt) }"
+                    >
+                        <div class="d-flex justify-content-between align-items-baseline">
+                            <strong v-if="isFuture(playerCheat.endsAt)">
+                                Flagged for cheating until {{ format(playerCheat.endsAt, 'PPP') }}<template v-if="playerCheat.restricted">: you cannot play ranked games, tournaments and King of the Hill</template>
+                            </strong>
+                            <strong v-else class="text-secondary">Flagged for cheating, ended {{ format(playerCheat.endsAt, 'PPP') }}</strong>
+                            <small class="text-secondary">{{ format(playerCheat.createdAt, 'PPP') }}</small>
+                        </div>
+                        <div class="mt-1">
+                            <span class="text-secondary">Reason:</span> {{ playerCheat.reason }}
+                        </div>
+                        <div v-if="playerCheat.gamePublicId" class="mt-1">
+                            <span class="text-secondary">Game:</span>
+                            <router-link :to="{ name: 'online-game', params: { gameId: playerCheat.gamePublicId } }">{{ playerCheat.gamePublicId.slice(0, 8) }}</router-link>
+                        </div>
+                    </li>
+                </ul>
+            </template>
+
             <template v-if="activeModerationActions.length > 0">
                 <h5>Active restrictions</h5>
 

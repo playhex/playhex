@@ -41,7 +41,7 @@ import { useCoordsMarks, renderMessageWithCoords } from '../composables/useCoord
 import useCurrentGameStore from '../../stores/currentGameStore.js';
 import { useGameViewOrientation } from '../composables/useGameViewOrientation.js';
 import { useStickToBottom } from '../composables/useStickToBottom.js';
-import { apiGetPlayerIsCurrentlyChatRestricted } from '../../apiClient.js';
+import { apiGetPlayersCheatFlags, apiGetPlayerIsCurrentlyChatRestricted } from '../../apiClient.js';
 import useGameChatSubscriptionsStore from '../../stores/gameChatSubscriptionsStore.js';
 import AppHexplorerLink from '../hexplorer/components/AppHexplorerLink.vue';
 
@@ -441,6 +441,23 @@ void (async () => {
         results.filter(r => r.restricted).map(r => r.publicId),
     );
 })();
+
+/*
+ * Players currently flagged as cheater, loaded once.
+ * Not shown if already announced in chat.
+ */
+const cheaterPlayers = ref<Set<string>>(new Set());
+
+void (async () => {
+    const publicIds = getPlayers(game.value).filter(player => !player.isBot).map(player => player.publicId);
+
+    cheaterPlayers.value = new Set(Object.keys(await apiGetPlayersCheatFlags(publicIds)));
+})();
+
+const flaggedPlayersNotice = computed(() => game.value.chatMessages.some(chatMessage => chatMessage.contentTranslationKey?.startsWith('anti_cheat.cheat_chat_message'))
+    ? []
+    : getPlayers(game.value).filter(player => cheaterPlayers.value.has(player.publicId)),
+);
 
 const isChatInputEnabled = computed<boolean>(() => {
     if (!loggedInPlayer.value) {
@@ -1032,6 +1049,17 @@ watch(gameUIMode, () => {
                         class="chat-restriction-notice"
                     >
                         <i18next :translation="$t('player_chat_restricted')">
+                            <template #player>
+                                <AppPseudo :player :classes="playerColor(player)" />
+                            </template>
+                        </i18next>
+                    </div>
+                    <div
+                        v-for="player in flaggedPlayersNotice"
+                        :key="'cheat-' + player.publicId"
+                        class="chat-restriction-notice"
+                    >
+                        <i18next :translation="$t('anti_cheat.player_flagged')">
                             <template #player>
                                 <AppPseudo :player :classes="playerColor(player)" />
                             </template>

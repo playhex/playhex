@@ -230,6 +230,33 @@ export class ActiveTournament extends TypedEmitter<TournamentEvents>
     }
 
     /**
+     * Player removed by the system (flagged as cheater...).
+     * Only before tournament started, does nothing after.
+     */
+    async systemKick(playerPublicId: string): Promise<null | TournamentSubscription>
+    {
+        if (this.tournament.state !== 'created') {
+            return null;
+        }
+
+        const subscription = await this.removeSubscription(playerPublicId);
+
+        if (subscription === null) {
+            return null;
+        }
+
+        addTournamentHistory(this.tournament, 'player_kicked', {
+            playerPublicId: subscription.player.publicId,
+            playerPseudo: pseudoString(subscription.player),
+            context: playerGender(subscription.player),
+        });
+
+        await this.save();
+
+        return subscription;
+    }
+
+    /**
      * Remove subscription.
      *
      * @returns TournamentSubscription that has been removed, or null if subscription not in list.

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { PlayerNotification } from '../../../shared/app/models/index.js';
+import AppNotificationCheat from './notification-types/AppNotificationCheat.vue';
 import AppNotificationChatMessage from './notification-types/AppNotificationChatMessage.vue';
 import AppNotificationCustom from './notification-types/AppNotificationCustom.vue';
 import AppNotificationFallback from './notification-types/AppNotificationFallback.vue';
@@ -40,6 +41,10 @@ defineProps({
     />
     <AppNotificationLadder
         v-else-if="playerNotification.type.startsWith('ladder')"
+        :playerNotification
+    />
+    <AppNotificationCheat
+        v-else-if="playerNotification.type === 'cheatDetected' || playerNotification.type === 'opponentCheatDetected'"
         :playerNotification
     />
     <AppNotificationCustom

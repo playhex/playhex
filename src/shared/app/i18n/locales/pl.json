@@ -1735,7 +1735,25 @@
         "bot_game_canceled": "Gra anulowana: ta pozycja jest zbyt podobna do trwającej gry ({{source}}). AI odmawia gry.",
         "bot_game_canceled_mirrored_long_diagonal": "Gra anulowana: ta pozycja jest zbyt podobna do trwającej gry ({{source}}, odbitej względem długiej przekątnej). AI odmawia gry.",
         "bot_game_canceled_mirrored_short_diagonal": "Gra anulowana: ta pozycja jest zbyt podobna do trwającej gry ({{source}}, odbitej względem krótkiej przekątnej). AI odmawia gry.",
-        "bot_game_canceled_mirrored_center": "Gra anulowana: ta pozycja jest zbyt podobna do trwającej gry ({{source}}, odbitej względem środka). AI odmawia gry."
+        "bot_game_canceled_mirrored_center": "Gra anulowana: ta pozycja jest zbyt podobna do trwającej gry ({{source}}, odbitej względem środka). AI odmawia gry.",
+        "engine_analyzed": "Ta pozycja została przeanalizowana silnikiem w trakcie partii.",
+        "engine_analyzed_by_player": "{{player}} przeanalizował(a) tę pozycję silnikiem w trakcie partii.",
+        "cheat_chat_message": "{{player}} został(a) oznaczony(a) za oszukiwanie.",
+        "cheat_chat_message_unranked": "{{player}} został(a) oznaczony(a) za oszukiwanie. Ta partia nie jest już rankingowa.",
+        "cheat_chat_message_ladder": "{{player}} został(a) oznaczony(a) za oszukiwanie. Ta partia nie jest już rankingowa, a jej wynik w Królu wzgórza został anulowany.",
+        "cheater_cannot_play_ranked": "Zostałeś(-aś) oznaczony(a) za oszukiwanie, na razie nie możesz grać partii rankingowych.",
+        "cheater_cannot_play_tournaments": "Zostałeś(-aś) oznaczony(a) za oszukiwanie, na razie nie możesz brać udziału w turniejach.",
+        "player_not_found": "Nie znaleziono gracza.",
+        "player_not_in_game": "Ten gracz nie grał w tej partii.",
+        "game_not_found": "Nie znaleziono partii.",
+        "cheat_already_reported": "Oszustwo zostało już zgłoszone dla tego gracza w tej partii.",
+        "flagged_until": "Oznaczony(a) za oszukiwanie, do {{date}}",
+        "player_flagged": "{player} został(a) oznaczony(a) za oszukiwanie.",
+        "notification": {
+            "cheat_detected": "Twoje konto zostało oznaczone za oszukiwanie ({{reason}}).",
+            "cheat_detected_restricted": "Twoje konto zostało oznaczone za oszukiwanie ({{reason}}). Do {{date}} nie możesz grać partii rankingowych, turniejów ani w Króla wzgórza.",
+            "opponent_cheat_detected": "Twój przeciwnik {{player}} został oznaczony za oszukiwanie w tej partii."
+        }
     },
     "ladder": {
         "title": "Król wzgórza",
@@ -1847,9 +1865,9 @@
             "strike": "{{player}} przekroczył(a) czas w grze (ostrzeżenie {{strikes}})",
             "strike_male": "{{player}} przekroczył czas w grze (ostrzeżenie {{strikes}})",
             "strike_female": "{{player}} przekroczyła czas w grze (ostrzeżenie {{strikes}})",
-            "cheat": "{{player}} został(a) przeniesiony(-a) na dół za oszukiwanie, gra przeciwko {{opponent}} anulowana",
-            "cheat_male": "{{player}} został przeniesiony na dół za oszukiwanie, gra przeciwko {{opponent}} anulowana",
-            "cheat_female": "{{player}} została przeniesiona na dół za oszukiwanie, gra przeciwko {{opponent}} anulowana",
+            "cheat": "{{player}} oznaczony(a) za oszukiwanie, partia z {{opponent}} anulowana",
+            "cheat_male": "{{player}} oznaczony za oszukiwanie, partia z {{opponent}} anulowana",
+            "cheat_female": "{{player}} oznaczona za oszukiwanie, partia z {{opponent}} anulowana",
             "excluded": "{{player}} został(a) wykluczony(-a) przez moderatora z miejsca #{{position}}",
             "excluded_male": "{{player}} został wykluczony przez moderatora z miejsca #{{position}}",
             "excluded_female": "{{player}} została wykluczona przez moderatora z miejsca #{{position}}"
@@ -1863,6 +1881,7 @@
             "account_too_recent": "Twoje konto musi mieć co najmniej 7 dni, aby dołączyć do Króla wzgórza.",
             "already_member": "Już bierzesz udział w Królu wzgórza.",
             "rejoin_too_early": "Nie możesz jeszcze ponownie dołączyć do Króla wzgórza.",
+            "cheater": "Zostałeś(-aś) oznaczony(a) za oszukiwanie, na razie nie możesz dołączyć do Króla wzgórza.",
             "not_member": "Nie bierzesz udziału w Królu wzgórza.",
             "cannot_challenge_yourself": "Nie możesz wyzwać siebie.",
             "defender_not_member": "Ta osoba nie bierze udziału w Królu wzgórza.",

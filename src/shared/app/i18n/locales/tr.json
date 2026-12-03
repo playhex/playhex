@@ -1674,7 +1674,25 @@
         "bot_game_canceled": "Oyun iptal edildi: bu pozisyon şu anda oynanan bir oyuna çok benziyor ({{source}}). Yapay zekâ onu oynamayı reddediyor.",
         "bot_game_canceled_mirrored_long_diagonal": "Oyun iptal edildi: bu pozisyon şu anda oynanan bir oyuna çok benziyor ({{source}}, uzun köşegene göre aynalanmış). Yapay zekâ onu oynamayı reddediyor.",
         "bot_game_canceled_mirrored_short_diagonal": "Oyun iptal edildi: bu pozisyon şu anda oynanan bir oyuna çok benziyor ({{source}}, kısa köşegene göre aynalanmış). Yapay zekâ onu oynamayı reddediyor.",
-        "bot_game_canceled_mirrored_center": "Oyun iptal edildi: bu pozisyon şu anda oynanan bir oyuna çok benziyor ({{source}}, merkeze göre aynalanmış). Yapay zekâ onu oynamayı reddediyor."
+        "bot_game_canceled_mirrored_center": "Oyun iptal edildi: bu pozisyon şu anda oynanan bir oyuna çok benziyor ({{source}}, merkeze göre aynalanmış). Yapay zekâ onu oynamayı reddediyor.",
+        "engine_analyzed": "Bu pozisyon oyun sırasında bir motorla analiz edildi.",
+        "engine_analyzed_by_player": "{{player}} bu pozisyonu oyun sırasında bir motorla analiz etti.",
+        "cheat_chat_message": "{{player}} hile nedeniyle işaretlendi.",
+        "cheat_chat_message_unranked": "{{player}} hile nedeniyle işaretlendi. Bu oyun artık dereceli değil.",
+        "cheat_chat_message_ladder": "{{player}} hile nedeniyle işaretlendi. Bu oyun artık dereceli değil ve Tepenin Kralı sonucu iptal edildi.",
+        "cheater_cannot_play_ranked": "Hile nedeniyle işaretlendin, şimdilik dereceli oyun oynayamazsın.",
+        "cheater_cannot_play_tournaments": "Hile nedeniyle işaretlendin, şimdilik turnuvalara katılamazsın.",
+        "player_not_found": "Oyuncu bulunamadı.",
+        "player_not_in_game": "Bu oyuncu bu oyunu oynamadı.",
+        "game_not_found": "Oyun bulunamadı.",
+        "cheat_already_reported": "Bu oyuncunun bu oyundaki hilesi zaten bildirildi.",
+        "flagged_until": "Hile nedeniyle işaretli, {{date}} tarihine kadar",
+        "player_flagged": "{player} hile nedeniyle işaretlendi.",
+        "notification": {
+            "cheat_detected": "Hesabın hile nedeniyle işaretlendi ({{reason}}).",
+            "cheat_detected_restricted": "Hesabın hile nedeniyle işaretlendi ({{reason}}). {{date}} tarihine kadar dereceli oyun, turnuva veya Tepenin Kralı oynayamazsın.",
+            "opponent_cheat_detected": "Rakibin {{player}} bu oyunda hile nedeniyle işaretlendi."
+        }
     },
     "ladder": {
         "title": "Tepenin Kralı",
@@ -1758,7 +1776,7 @@
             "giant_slayer": "{{player}} bir Dev Avcısı: {{opponent}} oyuncusunu tahttan indirdi!",
             "climber": "{{player}} art arda {{wins}} meydan okuma kazandı!",
             "strike": "{{player}} bir oyunda süreyi aştı (uyarı {{strikes}})",
-            "cheat": "{{player}} hile nedeniyle en alta taşındı, {{opponent}} ile oyun iptal edildi",
+            "cheat": "{{player}} hile nedeniyle işaretlendi, {{opponent}} ile oyun iptal edildi",
             "excluded": "{{player}} bir moderatör tarafından #{{position}} sırasından çıkarıldı"
         },
         "load_more": "Daha fazla yükle",
@@ -1770,6 +1788,7 @@
             "account_too_recent": "Tepenin Kralı'na katılmak için hesabınız en az 7 günlük olmalıdır.",
             "already_member": "Zaten Tepenin Kralı'ndasınız.",
             "rejoin_too_early": "Henüz Tepenin Kralı'na yeniden katılamazsınız.",
+            "cheater": "Hile nedeniyle işaretlendin, şimdilik Tepenin Kralı'na katılamazsın.",
             "not_member": "Tepenin Kralı'nda değilsiniz.",
             "cannot_challenge_yourself": "Kendinize meydan okuyamazsınız.",
             "defender_not_member": "Bu oyuncu Tepenin Kralı'nda değil.",

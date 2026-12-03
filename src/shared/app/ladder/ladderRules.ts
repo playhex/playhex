@@ -88,6 +88,7 @@ export type LadderRefusalReason =
     | 'account_too_recent'
     | 'already_member'
     | 'rejoin_too_early'
+    | 'cheater'
 
     // challenge
     | 'not_member'
@@ -452,11 +453,16 @@ export type LadderJoinContext = {
      */
     ladderPlayer: null | LadderRulesPlayer;
 
+    /**
+     * Player is currently flagged as cheater, with restrictions.
+     */
+    isRestrictedCheater?: boolean;
+
     now: Date;
     config?: LadderRulesConfig;
 };
 
-export const canJoin = ({ account, ladderPlayer, now, config = defaultLadderRulesConfig }: LadderJoinContext): null | LadderRefusalReason => {
+export const canJoin = ({ account, ladderPlayer, isRestrictedCheater = false, now, config = defaultLadderRulesConfig }: LadderJoinContext): null | LadderRefusalReason => {
     if (account.isGuest) {
         return 'guest';
     }
@@ -467,6 +473,10 @@ export const canJoin = ({ account, ladderPlayer, now, config = defaultLadderRule
 
     if (now.getTime() < account.createdAt.getTime() + config.minAccountAgeMs) {
         return 'account_too_recent';
+    }
+
+    if (isRestrictedCheater) {
+        return 'cheater';
     }
 
     if (ladderPlayer === null) {
@@ -547,25 +557,6 @@ export const removeFromLadder = (
             --player.position;
         }
     }
-};
-
-/**
- * Moves an active player to the last seat, everyone below moves up one seat.
- */
-export const moveToBottom = (players: LadderRulesPlayer[], movedPlayer: LadderRulesPlayer): void => {
-    const movedPosition = movedPlayer.position;
-
-    if (movedPlayer.state !== 'active' || movedPosition === null) {
-        return;
-    }
-
-    for (const player of players) {
-        if (player.state === 'active' && player.position !== null && player.position > movedPosition) {
-            --player.position;
-        }
-    }
-
-    movedPlayer.position = players.filter(p => p.state === 'active').length;
 };
 
 /**
@@ -1147,6 +1138,9 @@ export type LadderCheatContext = {
      * Seat victim held before the cheated game.
      */
     victimSeatBefore: null | number;
+
+    now: Date;
+    config?: LadderRulesConfig;
 };
 
 export type LadderCheatReport = {
@@ -1158,15 +1152,17 @@ export type LadderCheatReport = {
 
 /**
  * Cheat reported on a challenge game:
- * cheater moves to the last seat,
+ * cheater is excluded,
  * victim gets back the seat they held before the game, unless they now sit higher.
  * Streaks and titles are not changed.
  */
-export const penalizeCheat = ({ players, cheater, victim, victimSeatBefore }: LadderCheatContext): LadderCheatReport => {
+export const penalizeCheat = ({ players, cheater, victim, victimSeatBefore, now, config = defaultLadderRulesConfig }: LadderCheatContext): LadderCheatReport => {
     const cheaterPositionBefore = cheater.position;
     const victimPositionBefore = victim.position;
 
-    moveToBottom(players, cheater);
+    if (cheater.state === 'active') {
+        removeFromLadder(players, cheater, 'excluded', now, config);
+    }
 
     if (victim.state === 'active' && victim.position !== null && victimSeatBefore !== null && victimSeatBefore < victim.position) {
         const victimPosition = victim.position;

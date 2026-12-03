@@ -19,6 +19,7 @@ import type { HexMove } from '@playhex/move-notation';
 import { getOtherPlayer, isBotGame, isChallengeGame, isChallengeTargetOf, isHostOf, isPublicLiveLobbyGame, isWaitingClosedGame } from '../../shared/app/gameUtils.js';
 import { GameEventsEmitter } from '../services/game-events-emitter/GameEventsEmitter.js';
 import PlayerModerationActionRepository from '../repositories/PlayerModerationActionRepository.js';
+import PlayerCheatRepository from '../cheat/PlayerCheatRepository.js';
 import { rateLimiterConsumeChatMessage } from '../services/rate-limiters.js';
 import PlayerIdentityMap from '../identity-map/PlayerIdentityMap.js';
 import GameChatNotificationService from '../services/GameChatNotificationService.js';
@@ -30,6 +31,14 @@ export class CannotChallengeYourselfError extends GameError
     constructor()
     {
         super('Cannot challenge yourself');
+    }
+}
+
+export class CheaterCannotPlayRankedError extends GameError
+{
+    constructor()
+    {
+        super('You have been flagged for cheating, you cannot play ranked games for now');
     }
 }
 
@@ -68,6 +77,7 @@ export default class GameStore
         private onlinePlayerService: OnlinePlayersService,
         private gameEventEmitter: GameEventsEmitter,
         private playerModerationActionRepository: PlayerModerationActionRepository,
+        private playerCheatRepository: PlayerCheatRepository,
 
         private playerIdentityMap: PlayerIdentityMap,
 
@@ -527,6 +537,10 @@ export default class GameStore
     ): Promise<GameServer> {
         if (params.host) {
             this.onlinePlayerService.notifyPlayerActivity(params.host);
+
+            if (params.gameOptions.ranked && await this.playerCheatRepository.isRestricted(params.host)) {
+                throw new CheaterCannotPlayRankedError();
+            }
         }
 
         let challengedOpponent: null | Player = null;
@@ -713,7 +727,7 @@ export default class GameStore
         return gameServers;
     }
 
-    playerJoinGame(player: Player, gameId: string): string | true
+    async playerJoinGame(player: Player, gameId: string): Promise<string | true>
     {
         const game = this.activeGames[gameId];
 
@@ -722,6 +736,10 @@ export default class GameStore
         }
 
         this.onlinePlayerService.notifyPlayerActivity(player);
+
+        if (game.getGame().ranked && await this.playerCheatRepository.isRestricted(player)) {
+            return new CheaterCannotPlayRankedError().message;
+        }
 
         const joinResult = game.playerJoin(player);
 

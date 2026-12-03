@@ -5,6 +5,7 @@ import { appDataSourceInitialized } from '../data-source.js';
 import { LadderPlayer, Player } from '../../shared/app/models/index.js';
 import { pseudoString } from '../../shared/app/pseudoUtils.js';
 import LadderService from '../ladder/LadderService.js';
+import PlayerCheatRepository from '../cheat/PlayerCheatRepository.js';
 import LadderRepository from '../ladder/LadderRepository.js';
 import { LadderRefusalError } from '../ladder/LadderError.js';
 
@@ -31,7 +32,7 @@ hexProgram
             isActive: () => false,
         }, {
             getActiveGame: () => null,
-        });
+        }, Container.get(PlayerCheatRepository));
         const playerRepository = Container.get<Repository<Player>>('Repository<Player>');
         const ladderPlayerRepository = Container.get<Repository<LadderPlayer>>('Repository<LadderPlayer>');
 

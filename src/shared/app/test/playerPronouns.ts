@@ -158,7 +158,7 @@ describe('player pronouns', () => {
         const i18n = i18next.createInstance();
         await i18n.init({ lng: 'fr', resources });
         assert.strictEqual(i18n.t('ladder.notification.challenge', { player: 'Alex', context: 'female' }), 'Alex vous a défiée au Roi de la colline !');
-        assert.strictEqual(i18n.t('ladder.event.cheat', { player: 'Alex', opponent: 'Sam', context: 'female' }), 'Alex a été renvoyée tout en bas pour triche, partie contre Sam annulée');
+        assert.strictEqual(i18n.t('ladder.event.cheat', { player: 'Alex', opponent: 'Sam', context: 'female' }), 'Alex signalée pour triche, partie contre Sam annulée');
         for (const context of ['male', 'female', undefined]) {
             assert.strictEqual(i18n.t('undo.player_takeback_his_move', { player: 'Alex', context }), 'Alex a repris son coup.');
         }

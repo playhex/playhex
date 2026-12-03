@@ -32,8 +32,8 @@ const text = computed((): string => {
             return t(removed ? 'ladder.notification.strike_removed' : 'ladder.notification.strike', { strikes, context });
         }
         case 'ladderRemovedInactive': return t('ladder.notification.removed_inactive', { context });
-        case 'ladderCheater': return t('ladder.notification.cheater', { ...(parameters as PlayerNotification<'ladderCheater'>['parameters']), context });
         case 'ladderExcluded': return t('ladder.notification.excluded', { context });
+        case 'ladderCheater': return t('ladder.notification.cheater', { ...(parameters as PlayerNotification<'ladderCheater'>['parameters']), context });
         case 'ladderCheatVictim': return t('ladder.notification.cheat_victim', { ...(parameters as PlayerNotification<'ladderCheatVictim'>['parameters']), context });
         default: return '';
     }
