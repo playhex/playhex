@@ -1,15 +1,19 @@
 import { Service } from 'typedi';
-import { Body, CurrentUser, Delete, Get, JsonController, Post, Req, Session } from 'routing-controllers';
+import { Body, CurrentUser, Delete, Get, JsonController, Post, Req, ResponseClassTransformOptions, Session } from 'routing-controllers';
 import type { SessionData } from 'express-session';
 import PlayerRepository, { MustBeGuestError, PseudoAlreadyTakenError } from '../../../repositories/PlayerRepository.js';
 import { authenticate, InvalidPasswordError, LoginNotExistingError } from '../../../services/security/authentication.js';
 import { Player } from '../../../../shared/app/models/index.js';
+import { defaultInstanceToPlainOptions, GROUP_DEFAULT, GROUP_ME } from '../../../../shared/app/class-transformer-custom.js';
 import { AuthenticatedPlayer } from '../middlewares.js';
 import type { Request } from 'express';
 import { IsString } from 'class-validator';
 import { DomainHttpError } from '../../../../shared/app/DomainHttpError.js';
 import { InvalidPseudoError, PseudoTooLongError, PseudoTooShortError } from '../../../../shared/app/pseudoUtils.js';
 import { rateLimiterConsumeAccountCreation, rateLimiterConsumeFailedLogin } from '../../../services/rate-limiters.js';
+
+// Logged in player receives its own hidden donor info
+const meTransformOptions = { ...defaultInstanceToPlainOptions, groups: [GROUP_DEFAULT, GROUP_ME] };
 
 class LoginPasswordInput
 {
@@ -63,6 +67,7 @@ export default class AuthController
     ) {}
 
     @Post('/api/auth/me-or-guest')
+    @ResponseClassTransformOptions(meTransformOptions)
     async meOrGuest(
         @CurrentUser() player: Player,
         @Session() session: SessionData,
@@ -161,6 +166,7 @@ export default class AuthController
     }
 
     @Post('/api/auth/login')
+    @ResponseClassTransformOptions(meTransformOptions)
     async login(
         @Body() body: LoginPasswordInput,
         @Req() request: Request,
@@ -187,6 +193,7 @@ export default class AuthController
     }
 
     @Get('/api/auth/me')
+    @ResponseClassTransformOptions(meTransformOptions)
     me(
         @AuthenticatedPlayer() player: Player,
     ) {

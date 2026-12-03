@@ -3,6 +3,7 @@ import { initI18n } from '../shared/app/i18n/index.js';
 import 'bootstrap/js/src/collapse.js';
 import 'bootstrap/js/src/offcanvas.js';
 import './base.styl';
+import './player-themes/index.styl';
 import { polyfillCountryFlagEmojis } from 'country-flag-emoji-polyfill';
 import twemojiCountryFlagsUrl from 'country-flag-emoji-polyfill/dist/TwemojiCountryFlags.woff2?no-inline';
 

@@ -9,7 +9,31 @@
         "unspecified": "Pronoms non spécifiés"
     },
     "player_popover": {
-        "on_playhex_since": "Sur PlayHex depuis {{duration}}"
+        "on_playhex_since": "Sur PlayHex depuis {{duration}}",
+        "donor_since": "Donateur · {{duration}} d’affilée !",
+        "donor_since_this_month": "Nouveau donateur !",
+        "donor_again_this_month": "À nouveau donateur !"
+    },
+    "donor_status": {
+        "active": "Vous faites un don à PlayHex. Merci !",
+        "past": "Vous avez soutenu PlayHex, merci ! Votre aide fait la différence.",
+        "never": "Les dons aident à faire vivre PlayHex. En tant que donateur, vous pouvez personnaliser votre bulle joueur.",
+        "since": "Donateur depuis le {{date}}",
+        "streak_zero": "Série en cours : commencée ce mois-ci",
+        "streak_one": "Série en cours : {{count}} mois",
+        "streak_many": "Série en cours : {{count}} mois",
+        "streak_other": "Série en cours : {{count}} mois",
+        "total_one": "{{count}} mois de dons au total",
+        "total_many": "{{count}} mois de dons au total",
+        "total_other": "{{count}} mois de dons au total",
+        "donate": "Faire un don",
+        "donate_again": "Refaire un don",
+        "manage": "Gérer mon don",
+        "manual_note": "Une fois votre don mis en place sur Liberapay, un admin activera manuellement votre statut de donateur : utilisez le même pseudo que sur PlayHex, ou demandez sur {discord}. Votre don peut rester anonyme."
+    },
+    "donor_profile": {
+        "total": "{{total}} de soutien au total",
+        "past_total": "A soutenu PlayHex pendant {{total}}"
     },
     "lobby_title": "Jouer au Hex en ligne",
     "lobby": {
@@ -62,6 +86,8 @@
         "crop_avatar": "Ajuster l'avatar",
         "panel": {
             "interface": "Interface",
+            "donor": "Faire un don",
+            "donating": "Donateur !",
             "account": "Compte",
             "game": "Partie",
             "board": "Plateau",
@@ -1885,7 +1911,8 @@
         "enable_notifications": "Activer les notifications",
         "notifications_enabled": "Notifications activées",
         "notifications_blocked": "Notifications bloquées",
-        "more_languages": "Plus de langues"
+        "more_languages": "Plus de langues",
+        "thanks": "Merci !"
     },
     "audio": "Audio",
     "sort_recently_played": "Récemment joués",
@@ -2599,6 +2626,22 @@
             "message": "Une demande est envoyée à votre adversaire, qui peut l'accepter ou la refuser. Si elle est acceptée, la partie est annulée et ne comptera pas.",
             "confirmLabel": "Oui, envoyer la demande",
             "cancelLabel": "Non, continuer à jouer"
+        }
+    },
+    "player_theme": {
+        "title": "Thème de la bulle joueur",
+        "explain": "Choisissez un thème pour la bulle qui s’ouvre quand on clique sur votre pseudo.",
+        "none": "Aucun thème",
+        "show_donor_since": "Afficher depuis quand je suis donateur sur ma bulle joueur et mon profil",
+        "save_error": "Impossible d’enregistrer. Veuillez réessayer.",
+        "themes": {
+            "hex": "Hex",
+            "gold": "Or"
+        },
+        "descriptions": {
+            "none": "Sobre et humble. Votre jeu parle pour vous.",
+            "hex": "Rouge, bleu, des hexagones. On sait pourquoi on est là.",
+            "gold": "Le bon vieux doré. Un classique, parce que certaines choses ne se démodent jamais."
         }
     }
 }

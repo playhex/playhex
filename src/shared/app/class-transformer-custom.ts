@@ -10,6 +10,11 @@ import {
 
 export const GROUP_DEFAULT = '_default';
 
+/**
+ * Added when sending logged in player its own data, i.e donor info is sent even when hidden to others.
+ */
+export const GROUP_ME = 'me';
+
 const defaultClassTransformOptions: ClassTransformOptions = {
     excludeExtraneousValues: true,
     enableImplicitConversion: true,

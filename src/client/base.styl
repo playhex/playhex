@@ -47,3 +47,30 @@ svg
     font-weight bold
     color var(--bs-info)
     cursor pointer
+
+// Liberapay yellow, same as AppLiberapayLink, see https://liberapay.com/about/logos
+liberapay-yellow = #f6c915
+liberapay-text = #1a171b
+
+.bg-liberapay
+    background-color liberapay-yellow
+    color liberapay-text !important // also on link hover
+
+.list-group-item-liberapay
+    --bs-list-group-color liberapay-text
+    --bs-list-group-bg liberapay-yellow
+    --bs-list-group-action-color liberapay-text
+    --bs-list-group-action-hover-color liberapay-text
+    --bs-list-group-action-hover-bg darken(liberapay-yellow, 8%)
+    --bs-list-group-action-active-color liberapay-text
+    --bs-list-group-action-active-bg darken(liberapay-yellow, 15%)
+
+// Settings donor tab, plain success like text-bg-success
+.list-group-item-donor
+    --bs-list-group-color #fff
+    --bs-list-group-bg var(--bs-success)
+    --bs-list-group-action-color #fff
+    --bs-list-group-action-hover-color #fff
+    --bs-list-group-action-hover-bg unquote('color-mix(in srgb, var(--bs-success), black 15%)')
+    --bs-list-group-action-active-color #fff
+    --bs-list-group-action-active-bg unquote('color-mix(in srgb, var(--bs-success), black 15%)')

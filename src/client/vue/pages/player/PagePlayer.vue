@@ -2,13 +2,14 @@
 import { storeToRefs } from 'pinia';
 import i18next from 'i18next';
 import useAuthStore from '../../../stores/authStore.js';
-import { IconPersonUp, IconTrophyFill, IconX, IconFlag, IconPartyPopper, IconExclamationTriangleFill } from '../../icons.js';
+import { IconPersonUp, IconTrophyFill, IconX, IconFlag, IconPartyPopper, IconExclamationTriangleFill, IconHeartFill } from '../../icons.js';
 import { Game, GameOptions, Player, PlayerHeadToHeadStats, PlayerLittleGolemAccount, PlayerStats, Rating } from '../../../../shared/app/models/index.js';
 import { getPlayerBySlug, apiGetPlayerFormerPseudo, apiGetPlayerStats, apiGetHeadToHeadStats, apiGetPlayerCurrentRatings, getGames, apiGetPlayerActiveGames, getExternalGames, apiGetPlayerLittleGolemAccount } from '../../../apiClient.js';
 import { useCreateGameOverlay } from '../../composables/useCreateGameOverlay.js';
 import { Ref, computed, ref, useTemplateRef, watch } from 'vue';
 import type { ComponentExposed } from 'vue-component-type-helpers';
 import { format } from 'date-fns';
+import { formatDonorStreak, formatDonorTotal } from '../../../services/donorDuration.js';
 import { formatEndedAt } from '../../../services/formatEndedAt.js';
 import useMyGamesStore from '../../../stores/myGamesStore.js';
 import AppPseudo from '../../components/AppPseudo.vue';
@@ -567,6 +568,10 @@ const timeRangeUpdated = (from: null | Date, to: null | Date) => {
                 <p v-else-if="player?.pronouns" class="mb-0 text-body-secondary">{{ $t('pronouns.' + player.pronouns) }}</p>
                 <p v-if="formerPseudo" class="mb-0 text-body-secondary">{{ $t('formerly') }} <strong>{{ formerPseudo.pseudo }}</strong></p>
 
+                <div v-if="player && (formatDonorStreak(player) || formatDonorTotal(player))" class="donor-info my-2">
+                    <p v-if="formatDonorStreak(player)" class="mb-0 lead"><IconHeartFill class="donor-heart" /> {{ formatDonorStreak(player) }}</p>
+                    <p v-if="formatDonorTotal(player)" class="mb-0 small text-body-secondary">{{ formatDonorTotal(player) }}</p>
+                </div>
                 <p v-if="player && !player.isGuest" class="mb-0">{{ $t('account_created_on', { date: player?.createdAt
                     ? format(player?.createdAt, 'd MMMM y')
                     : '…' })
@@ -824,6 +829,13 @@ const timeRangeUpdated = (from: null | Date, to: null | Date) => {
 </template>
 
 <style lang="stylus" scoped>
+.donor-heart
+    color #e0457b
+
+.donor-info
+    border-left 3px solid #e0457b
+    padding-left 0.6rem
+
 .games-results
     transition opacity .15s
 

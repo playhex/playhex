@@ -1638,6 +1638,21 @@ export const apiUpdatePlayerPronouns = async (publicId: string, pronouns: Player
     await checkResponse(response);
 };
 
+export const apiUpdateDonorSettings = async (publicId: string, settings: Pick<Player, 'playerTheme' | 'showDonorSince'>): Promise<Pick<Player, 'playerTheme' | 'showDonorSince'>> => {
+    const response = await fetch(`/api/players/${publicId}/donor-settings`, {
+        method: 'PATCH',
+        headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(settings),
+    });
+
+    await checkResponse(response);
+
+    return await response.json() as Pick<Player, 'playerTheme' | 'showDonorSince'>;
+};
+
 export const apiGetHexplorerStudies = async (params: SearchHexplorerStudiesParameters = {}): Promise<{ results: HexplorerStudy[], count: null | number }> => {
     const response = await fetch(`/api/hexplorer/studies?${qs.stringify(params)}`);
 

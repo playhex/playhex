@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { playerGender } from '../../../../shared/app/playerPronouns.js';
-import { IconDiscord, IconBrightnessHighFill, IconMoonStarsFill, IconCircleHalf, IconPcDisplayHorizontal, IconPhone, IconLightningChargeFill, IconAlarmFill, IconCalendar, IconAlphabet, IconDot, IconCheck, IconX, IconExclamationTriangleFill, IconMuteOn, IconMuteOff } from '../../icons.js';
+import { IconDiscord, IconBrightnessHighFill, IconMoonStarsFill, IconCircleHalf, IconPcDisplayHorizontal, IconPhone, IconLightningChargeFill, IconAlarmFill, IconCalendar, IconAlphabet, IconDot, IconCheck, IconX, IconExclamationTriangleFill, IconMuteOn, IconMuteOff, IconHeartFill } from '../../icons.js';
 import usePlayerLocalSettingsStore from '../../../stores/playerLocalSettingsStore.js';
 import { storeToRefs } from 'pinia';
 import usePlayerSettingsStore from '../../../stores/playerSettingsStore.js';
@@ -33,6 +33,7 @@ import copy from 'copy-to-clipboard';
 import useServerDateStore from '../../../stores/serverDateStore.js';
 import useSocketStore from '../../../stores/socketStore.js';
 import AppPlayerPronounsSelect from '../../components/AppPlayerPronounsSelect.vue';
+import AppDonorSettings from '../../components/AppDonorSettings.vue';
 
 const head = injectHead();
 
@@ -411,7 +412,7 @@ const formatThemeReleaseDate = (releaseDate: string): string => intlFormat(
 /*
  * Panels
  */
-type Panel = 'interface' | 'account' | 'security' | 'game' | 'board' | 'notifications' | 'ai_workers' | 'connected_applications' | 'technical_info';
+type Panel = 'interface' | 'donor' | 'account' | 'security' | 'game' | 'board' | 'notifications' | 'ai_workers' | 'connected_applications' | 'technical_info';
 
 /*
  * AI worker keys, only a few players have one: panel is hidden if player has none.
@@ -463,6 +464,8 @@ const revokeConnectedApplication = async (application: OAuthConnectedApplication
     }
 };
 
+const isDonor = computed(() => !!loggedInPlayer.value?.isDonorSince);
+
 const panels = computed((): Panel[] => [
     'interface',
     'account',
@@ -473,6 +476,7 @@ const panels = computed((): Panel[] => [
     ...(aiWorkerKeys.value.length > 0 ? ['ai_workers' as const] : []),
     ...(connectedApplications.value.length > 0 ? ['connected_applications' as const] : []),
     'technical_info',
+    'donor',
 ]);
 
 /*
@@ -522,6 +526,7 @@ const sectionPanels: { [sectionId: string]: Panel } = {
     'language': 'interface',
     'theme': 'interface',
     'audio': 'interface',
+    'donor': 'donor',
     'pseudo': 'account',
     'discord': 'account',
     'country-flag': 'account',
@@ -668,9 +673,16 @@ const {
                         :key="panel"
                         type="button"
                         class="list-group-item list-group-item-action"
-                        :class="{ active: currentPanel === panel }"
+                        :class="{
+                            active: currentPanel === panel,
+                            'list-group-item-donor': 'donor' === panel && isDonor,
+                            'list-group-item-liberapay': 'donor' === panel && !isDonor,
+                        }"
                         @click="currentPanel = panel"
-                    >{{ $t(`player_settings.panel.${panel}`) }}</button>
+                    >
+                        <template v-if="'donor' === panel && isDonor"><IconHeartFill /> {{ $t('player_settings.panel.donating') }}</template>
+                        <template v-else>{{ $t(`player_settings.panel.${panel}`) }}</template>
+                    </button>
                 </div>
             </nav>
 
@@ -754,6 +766,15 @@ const {
                                 <IconMuteOff /> {{ $t('muted.off') }}
                             </label>
                         </div>
+                    </section>
+                </div>
+
+                <!-- Donor -->
+                <div v-show="'donor' === currentPanel">
+                    <section id="donor">
+                        <h3 v-if="isDonor"><IconHeartFill class="donor-heart" /> {{ $t('player_settings.panel.donating') }}</h3>
+                        <h3 v-else>{{ $t('player_settings.panel.donor') }}</h3>
+                        <AppDonorSettings />
                     </section>
                 </div>
 
@@ -1318,6 +1339,9 @@ const {
 </template>
 
 <style lang="stylus" scoped>
+.donor-heart
+    color #e0457b
+
 h3
     margin 0 0 0.5em 0
 

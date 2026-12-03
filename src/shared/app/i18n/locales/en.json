@@ -9,7 +9,29 @@
         "unspecified": "Pronouns not specified"
     },
     "player_popover": {
-        "on_playhex_since": "On PlayHex for {{duration}}"
+        "on_playhex_since": "On PlayHex for {{duration}}",
+        "donor_since": "Donor · {{duration}} in a row!",
+        "donor_since_this_month": "New donor!",
+        "donor_again_this_month": "Back as a donor!"
+    },
+    "donor_status": {
+        "active": "You are donating to PlayHex. Thank you!",
+        "past": "You used to support PlayHex, thank you! Your help makes a difference.",
+        "never": "Donations help keep PlayHex running. As a donor, you can customize your player bubble.",
+        "since": "Donating since {{date}}",
+        "streak_zero": "Current streak: started this month",
+        "streak_one": "Current streak: {{count}} month",
+        "streak_other": "Current streak: {{count}} months",
+        "total_one": "{{count}} month of donations in total",
+        "total_other": "{{count}} months of donations in total",
+        "donate": "Donate",
+        "donate_again": "Donate again",
+        "manage": "Manage my donation",
+        "manual_note": "Once your donation is set up on Liberapay, an admin will activate your donor status manually: use the same username as on PlayHex, or ask on {discord}. Your donation can stay anonymous."
+    },
+    "donor_profile": {
+        "total": "{{total}} of support in total",
+        "past_total": "Supported PlayHex for {{total}}"
     },
     "lobby_title": "Play Hex online",
     "lobby": {
@@ -80,6 +102,8 @@
         "crop_avatar": "Adjust avatar",
         "panel": {
             "interface": "Interface",
+            "donor": "Donate",
+            "donating": "Donating!",
             "account": "Account",
             "game": "Game",
             "board": "Board",
@@ -99,7 +123,8 @@
         "enable_notifications": "Enable notifications",
         "notifications_enabled": "Notifications enabled",
         "notifications_blocked": "Notifications blocked",
-        "more_languages": "More languages"
+        "more_languages": "More languages",
+        "thanks": "Thanks!"
     },
     "background_theme": {
         "title": "Theme",
@@ -2453,5 +2478,21 @@
         "rank_ordinal_two": "{{count}}nd",
         "rank_ordinal_few": "{{count}}rd",
         "rank_ordinal_other": "{{count}}th"
+    },
+    "player_theme": {
+        "title": "Player bubble theme",
+        "explain": "Choose a theme for the bubble that opens when someone clicks your nickname.",
+        "none": "No theme",
+        "show_donor_since": "Show how long I’ve been a donor on my player bubble and profile",
+        "save_error": "Could not save. Please try again.",
+        "themes": {
+            "hex": "Hex",
+            "gold": "Gold"
+        },
+        "descriptions": {
+            "none": "Plain and humble. Your game does the talking.",
+            "hex": "Red, blue, hexagons. You know what this site is about.",
+            "gold": "The good old gold. A classic, because some things never go out of style."
+        }
     }
 }

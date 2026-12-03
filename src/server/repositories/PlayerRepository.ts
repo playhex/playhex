@@ -541,6 +541,18 @@ export default class PlayerRepository
         Object.assign(this.playerIdentityMap.get(publicId) ?? {}, { pronouns });
     }
 
+    async updateDonorSettings(publicId: string, settings: Pick<Player, 'playerTheme' | 'showDonorSince'>): Promise<void>
+    {
+        await this.playerRepository.createQueryBuilder('player')
+            .update()
+            .where('publicId = :publicId', { publicId })
+            .set(settings)
+            .execute()
+        ;
+
+        Object.assign(this.playerIdentityMap.get(publicId) ?? {}, settings);
+    }
+
     async updateCountryFlag(publicId: string, countryFlag: string | null): Promise<void>
     {
         await this.playerRepository.createQueryBuilder('player')

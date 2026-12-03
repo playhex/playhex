@@ -1,0 +1,30 @@
+// Gold: subtle yellow background with a plain shine band sweeping across
+@keyframes player-theme-gold-shine
+    0%
+        transform translateX(-100%)
+    30%, 100%
+        transform translateX(100%)
+
+.player-card.player-theme-gold
+    overflow hidden
+    border 1px solid #e8cf7a
+    background #fdf6dc
+
+    &::after
+        content ''
+        position absolute
+        inset 0
+        background linear-gradient(105deg, transparent 45%, rgba(255, 255, 255, 0.6) 45%, rgba(255, 255, 255, 0.6) 52%, transparent 52%)
+        animation player-theme-gold-shine 5s ease-in-out infinite
+        pointer-events none
+
+[data-bs-theme=dark] .player-card.player-theme-gold
+    border-color rgba(230, 181, 60, 0.45)
+    background #2b2616
+
+    &::after
+        background linear-gradient(105deg, transparent 45%, rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0.08) 52%, transparent 52%)
+
+@media (prefers-reduced-motion: reduce)
+    .player-card.player-theme-gold::after
+        display none

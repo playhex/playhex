@@ -22,6 +22,7 @@ import {
     IconBoxArrowRight,
     IconBrightnessHighFill,
     IconGear,
+    IconHeartFill,
     IconMoonStarsFill,
     IconMuteOff,
     IconMuteOn,
@@ -376,6 +377,21 @@ const clickLogout = async (): Promise<void> => {
                     </div>
                 </div>
 
+                <!-- Thanks donors, or invite to donate -->
+                <router-link
+                    :to="{ name: 'settings', hash: '#donor' }"
+                    class="setting-row donor-row small"
+                    :class="loggedInPlayer.isDonorSince
+                        ? 'text-bg-success'
+                        : 'bg-liberapay'
+                    "
+                    @click="closeMenu()"
+                >
+                    <span v-if="loggedInPlayer.isDonorSince"><IconHeartFill /> {{ $t('player_menu.thanks') }}</span>
+                    <span v-else-if="loggedInPlayer.alreadyDonatedMonths"><IconHeartFill /> {{ $t('donor_status.donate_again') }}</span>
+                    <span v-else><IconHeartFill /> {{ $t('donor_status.donate') }}</span>
+                </router-link>
+
                 <!-- Logout -->
                 <template v-if="!loggedInPlayer.isGuest">
                     <hr class="my-0">
@@ -442,6 +458,10 @@ avatar-size(width)
 
     & + .setting-row
         margin-top 0.25em
+
+.donor-row
+    padding-inline var(--bs-card-spacer-x)
+    text-decoration none
 
 .setting-label
     font-size 0.9em
