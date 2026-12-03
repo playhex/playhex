@@ -27,6 +27,11 @@ export const bindTimeControlToGame = (game: EngineGame, timeControl: AbstractTim
 
     // When instanciating a game from data, but chrono elapsed before instanciating (i.e while offline)
     const onElapsed = (playerLostByTime: PlayerIndex, date: Date) => {
+        // Game already ended, e.g resigned while clock was elapsing: finish() may emit a late elapsed event
+        if (game.isEnded()) {
+            return;
+        }
+
         if (playerLostByTime !== game.getCurrentPlayerIndex()) {
             throw new Error('player lose by time is not the one playing…');
         }

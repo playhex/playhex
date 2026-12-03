@@ -131,6 +131,12 @@ export default class GameServer extends TypedEmitter<GameEvents>
             }
         }
 
+        // Repair games persisted as playing while engine game had ended
+        if (this.engineGame !== null && this.engineGame.isEnded() && this.game.state === 'playing') {
+            this.logger.warning('Game ended in engine but persisted as playing, fixing state', { winner: this.engineGame.getWinner() });
+            this.game.state = this.engineGame.isCanceled() ? 'canceled' : 'ended';
+        }
+
         if (this.engineGame !== null) {
             this.bindTimeControl();
             this.makeAutomatedMoves().catch(e => {
