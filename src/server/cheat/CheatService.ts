@@ -177,13 +177,13 @@ export default class CheatService
         chatMessage.createdAt = new Date();
 
         if (isLadderGame) {
-            chatMessage.content = `${player} has been flagged for cheating. This game is no longer ranked, and its King of the Hill result has been canceled.`;
+            chatMessage.content = `${player} has been flagged for cheating in this game, which is no longer ranked, and its King of the Hill result has been canceled.`;
             chatMessage.contentTranslationKey = 'anti_cheat.cheat_chat_message_ladder';
         } else if (wasRanked) {
-            chatMessage.content = `${player} has been flagged for cheating. This game is no longer ranked.`;
+            chatMessage.content = `${player} has been flagged for cheating in this game, which is no longer ranked.`;
             chatMessage.contentTranslationKey = 'anti_cheat.cheat_chat_message_unranked';
         } else {
-            chatMessage.content = `${player} has been flagged for cheating.`;
+            chatMessage.content = `${player} has been flagged for cheating in this game.`;
             chatMessage.contentTranslationKey = 'anti_cheat.cheat_chat_message';
         }
 
