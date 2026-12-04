@@ -57,7 +57,7 @@ export const vReplayHold: ObjectDirective<HTMLElement, () => SimulatePlayingGame
 
             const repeat = (count: number) => {
                 if (step(button)) {
-                    timer = setTimeout(() => repeat(count + 1), 250 / count ** (2 / 3));
+                    timer = setTimeout(() => repeat(count + 1), 400 / count ** (2 / 3));
                 } else {
                     stop();
                 }
