@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onUnmounted, PropType } from 'vue';
 import { GameViewFacade } from '../../../services/board-view-facades/GameViewFacade.js';
+import { vReplayHold } from '../../directives/vReplayHold.js';
 import { IconChevronBarLeft, IconChevronBarRight, IconChevronLeft, IconChevronRight, IconX } from '../../icons.js';
 
 /**
@@ -50,14 +51,14 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown));
 </script>
 
 <template>
-    <div class="simulation-controls">
+    <div v-replay-hold="simulation" class="simulation-controls replay-controls">
         <button type="button" @click="rewindZero()" class="btn btn-outline-primary">
             <IconChevronBarLeft />
         </button>
-        <button type="button" @click="backward()" class="btn btn-outline-primary flex-grow-1">
+        <button type="button" data-replay-step="rewind" class="btn btn-outline-primary flex-grow-1">
             <IconChevronLeft />
         </button>
-        <button type="button" @click="forward()" class="btn btn-outline-primary flex-grow-1">
+        <button type="button" data-replay-step="forward" class="btn btn-outline-primary flex-grow-1">
             <IconChevronRight />
         </button>
         <button type="button" @click="rewindCurrent()" class="btn btn-outline-primary">
