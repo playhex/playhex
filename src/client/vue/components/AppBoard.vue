@@ -11,6 +11,7 @@ import TimeControlType from '../../../shared/time-control/TimeControlType.js';
 import { GameTimeData } from '../../../shared/time-control/TimeControl.js';
 import useCurrentGameStore from '../../stores/currentGameStore.js';
 import { useGameViewOrientation } from '../composables/useGameViewOrientation.js';
+import { vReplayHold } from '../directives/vReplayHold.js';
 import { pseudoString } from '../../../shared/app/pseudoUtils.js';
 import { errorToString } from '../../../shared/app/utils.js';
 
@@ -362,19 +363,19 @@ onUnmounted(() => {
         </div>
         <p v-else>{{ $t('initializing_game') }}</p>
 
-        <div class="rewind-controls" v-if="gameUIMode === 'simulation'">
+        <div v-if="gameUIMode === 'simulation'" v-replay-hold="enableSimulationMode" class="rewind-controls replay-controls">
             <!-- backward initial -->
             <button type="button" @click="rewindZero()" class="btn btn-outline-primary">
                 <IconChevronBarLeft />
             </button>
 
             <!-- backward -->
-            <button type="button" @click="backward()" class="btn btn-outline-primary flex-grow-1" ref="btnRewindBack">
+            <button type="button" data-replay-step="rewind" class="btn btn-outline-primary flex-grow-1" ref="btnRewindBack">
                 <IconChevronLeft />
             </button>
 
             <!-- forward -->
-            <button type="button" @click="forward()" class="btn btn-outline-primary flex-grow-1" ref="btnRewindForward">
+            <button type="button" data-replay-step="forward" class="btn btn-outline-primary flex-grow-1" ref="btnRewindForward">
                 <IconChevronRight />
             </button>
 
