@@ -37,6 +37,10 @@ svg
     button
         touch-action manipulation
 
+        // Keep a held step arrow from becoming a native scroll gesture.
+        &[data-replay-step]
+            touch-action none
+
 // Toast with centered icon + left text:
 // fix icon not centered when text is not taking full width
 .toast-body
