@@ -61,7 +61,16 @@ export class SentryTransport extends TransportStream {
             Sentry.withScope(scope => {
                 scope.setExtras(extras);
 
-                if (level === 'error' || level === 'fatal') {
+                const isException = level === 'error' || level === 'fatal';
+
+                // Stack trace is the logger's one unless a logged Error is captured, so group by message instead
+                if (!isException || !Object.values(info).some(value => value instanceof Error)) {
+                    const errorClass = info.classname ?? info.errorClass;
+
+                    scope.setFingerprint([message, typeof errorClass === 'string' ? errorClass : '']);
+                }
+
+                if (isException) {
                     Sentry.captureException(toError(info), { level });
                 } else {
                     Sentry.captureMessage(message, level);
