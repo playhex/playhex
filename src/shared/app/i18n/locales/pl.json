@@ -2597,7 +2597,6 @@
         "ladder_challenges_won_many": "wygranych z {{total}}",
         "month_games_one": "partia",
         "month_games_few": "partie",
-        "month_games_many": "partii",
-        "rank_ordinal_other": "{{count}}."
+        "month_games_many": "partii"
     }
 }
