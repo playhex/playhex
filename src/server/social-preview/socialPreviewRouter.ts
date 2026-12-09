@@ -25,6 +25,11 @@ const param = (req: Request, name: string): string => String(req.params[name]);
 const puzzlesClientPages = ['new', 'my-puzzles', 'collections'];
 
 /**
+ * Pages not worth indexing: account forms, short-lived lists.
+ */
+const noindexPaths = ['/login', '/signup', '/online-players', '/playing-games{/:mode}'];
+
+/**
  * Adds social preview meta (Open Graph, Twitter card, json-ld)
  * to pages rendered by pagesRouter, only for crawlers.
  */
@@ -119,6 +124,14 @@ export function socialPreviewRouter(): Router {
         // No export yet: page still exists, keep static page meta
         return manifest ? Container.get(ExportGamesDataMetaBuilder).buildMeta(manifest, context) : {};
     }));
+
+    router.get(noindexPaths, (_req, res, next) => {
+        if (res.locals.socialMeta) {
+            res.locals.socialMeta.noindex = true;
+        }
+
+        next();
+    });
 
     router.get('/{*path}', (req, res, next) => {
         const { socialMeta, socialMetaContext } = res.locals;
