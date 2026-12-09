@@ -30,12 +30,14 @@ import uk from './content/uk.js';
 import ur from './content/ur.js';
 import vi from './content/vi.js';
 import zhHans from './content/zh-Hans.js';
+import zhHant from './content/zh-Hant.js';
 import type { LandingIconName } from './landingIcons.js';
 
 export type LandingLocale = {
     /**
      * BCP 47 tag, used in url "/{locale}/landing", in lang and hreflang.
-     * Same as app locale, except "zh" (app locale is "zh-Hans").
+     * Same as app locale, except "zh" (app locale is "zh-Hans"),
+     * and "zh-Hant" which has no app locale yet.
      */
     locale: string;
 
@@ -90,6 +92,7 @@ export const landingLocales: LandingLocale[] = [
     { locale: 'ur', ogLocale: 'ur_PK', label: 'اردو', dir: 'rtl', content: ur },
     { locale: 'vi', ogLocale: 'vi_VN', label: 'Tiếng Việt', dir: 'ltr', content: vi },
     { locale: 'zh', ogLocale: 'zh_CN', label: '简体中文', dir: 'ltr', content: zhHans },
+    { locale: 'zh-Hant', ogLocale: 'zh_TW', label: '繁體中文', dir: 'ltr', content: zhHant },
 ];
 
 export const defaultLandingLocale = landingLocales[0];
