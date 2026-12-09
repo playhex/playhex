@@ -1,5 +1,11 @@
 import { Service } from 'typedi';
 import { Player } from '../../shared/app/models/index.js';
+import { keysOf } from '../../shared/app/utils.js';
+
+/**
+ * Null when not joined: must not erase the loaded relation on the instance.
+ */
+const relations: string[] = keysOf<Player>()('aiConfig', 'currentRating');
 
 /**
  * Keeps a single Player instance per publicId.
@@ -37,11 +43,9 @@ export default class PlayerIdentityMap
         }
 
         if (instance !== player) {
-            // Only non-empty values: a player loaded with a query builder may miss
-            // relations like currentRating, which must not be erased from the instance.
-            // Nulling a value is done by mutating the instance, see i.e PlayerRepository.updateCountryFlag().
+            // Undefined means not selected. Null is copied: column set back to null in database.
             for (const [key, value] of Object.entries(player)) {
-                if (value !== undefined && value !== null) {
+                if (value !== undefined && (value !== null || !relations.includes(key))) {
                     Object.assign(instance, { [key]: value });
                 }
             }
