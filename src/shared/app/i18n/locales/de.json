@@ -38,8 +38,8 @@
         "title": "Spiel",
         "info": "Info",
         "duration": "Spieldauer",
-        "winner": "Gewinner*in",
-        "loser": "Verlierer*in",
+        "winner": "Gewinner",
+        "loser": "Verlierer",
         "issue": "Ergebnis",
         "moves_count": "Züge"
     },
@@ -263,7 +263,7 @@
     "game_created_by_player_time_ago": "Spiel erstellt von {player}, {timeAgo}.",
     "project_under_development": "Projekt in Entwicklung",
     "already_have_account_login_instead_link_label": "anmelden",
-    "account_created_on": "Konto erstellt am {{date}}",
+    "account_created_on": "Auf PlayHex seit {{date}}",
     "game_has_been_canceled": "Spiel wurde abgebrochen.",
     "game_analysis": {
         "how_it_works": "Wie es funktioniert",
@@ -1990,11 +1990,11 @@
         "save_error": "Pronomen konnten nicht gespeichert werden. Bitte versuche es erneut.",
         "he/him": "er/ihm",
         "she/her": "sie/ihr",
-        "they/them": "neutral",
-        "unspecified": "Keine Pronomen angegeben"
+        "they/them": "sie/ihnen",
+        "unspecified": "Pronomen nicht angegeben"
     },
     "player_popover": {
-        "on_playhex_since": "Seit {{duration}} auf PlayHex"
+        "on_playhex_since": "Auf PlayHex für {{duration}}"
     },
     "closed_game": "Geschlossenes Spiel",
     "closed_game_help": "Dieses Spiel erscheint nicht in der Lobby anderer Spielender. Nur Personen mit dem Link können beitreten, auch wenn sie noch nicht auf PlayHex sind.",
