@@ -105,6 +105,7 @@ defineProps({
             </span>
 
             <component :is="is" :class="classes" class="nick">
+                <img v-if="player.isDonorSince && player.showDonorSince !== false" src="/images/glacier-badge.svg" alt="" class="donor-badge" />
                 <span v-if="player.isGuest" class="fst-italic">{{ $t('guest') }}&nbsp;</span>
                 <span>{{ player.pseudo }}</span>
             </component>
@@ -171,6 +172,11 @@ defineProps({
     overflow hidden
     text-overflow ellipsis
     min-width 0
+
+.donor-badge
+    height 1em
+    margin-right 0.2em
+    vertical-align -0.1em
 
 .meta-group
     display inline-flex
