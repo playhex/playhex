@@ -315,11 +315,10 @@ onUnmounted(() => {
                 <p v-if="players">
                     <span v-if="players[0] && plainNames" class="nickname text-danger">{{ players[0].pseudo }}</span>
                     <template v-else-if="players[0]">
-                        <AppPlayerAvatar v-if="players[0].avatarThumbnailPath ?? players[0].avatarPath" :player="players[0]" thumbnail onlineStatus class="board-avatar me-1" />
+                        <AppPlayerAvatar :player="players[0]" thumbnail onlineStatus class="board-avatar me-1" />
                         <AppPseudo
                             flag
                             rating
-                            :onlineStatus="!(players[0].avatarThumbnailPath ?? players[0].avatarPath)"
                             :player="players[0]"
                             classes="text-danger"
                             class="nickname"
@@ -340,12 +339,11 @@ onUnmounted(() => {
                     <span v-if="engineGame.getWinner() === 1"><IconTrophyFill class="text-warning" />&nbsp;</span>
                     <span v-if="players[1] && plainNames" class="nickname text-primary">{{ players[1].pseudo }}</span>
                     <template v-else-if="players[1]">
-                        <AppPlayerAvatar v-if="players[1].avatarThumbnailPath ?? players[1].avatarPath" :player="players[1]" thumbnail onlineStatus class="board-avatar me-1" />
+                        <AppPlayerAvatar :player="players[1]" thumbnail onlineStatus class="board-avatar me-1" />
                         <AppPseudo
                             flag
                             rating
                             alignItems="right"
-                            :onlineStatus="!(players[1].avatarThumbnailPath ?? players[1].avatarPath)"
                             :player="players[1]"
                             classes="text-primary"
                             class="nickname"

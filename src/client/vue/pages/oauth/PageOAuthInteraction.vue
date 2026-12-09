@@ -103,7 +103,7 @@ const submit = async (action: 'confirm' | 'abort') => {
                         <div class="oauth-link text-secondary">···</div>
 
                         <div v-if="loggedInPlayer" class="oauth-party">
-                            <span class="oauth-avatar mb-2"><AppPlayerAvatar :player="loggedInPlayer" /></span>
+                            <AppPlayerAvatar :player="loggedInPlayer" class="oauth-avatar mb-2" />
                             <h2 class="h5 mb-1">
                                 <AppPseudo :player="loggedInPlayer" />
                                 <span v-if="loggedInPlayer.isGuest" class="badge text-bg-secondary ms-1">{{ $t('guest') }}</span>
@@ -174,13 +174,6 @@ const submit = async (action: 'confirm' | 'abort') => {
     height 64px
     object-fit contain
 
-// Player avatar, or default icon if none
 .oauth-avatar
-    display inline-flex
     font-size 64px
-    line-height 1
-
-    :deep(.player-avatar)
-        width 64px
-        height 64px
 </style>

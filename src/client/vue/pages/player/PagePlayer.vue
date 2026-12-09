@@ -2,7 +2,7 @@
 import { storeToRefs } from 'pinia';
 import i18next from 'i18next';
 import useAuthStore from '../../../stores/authStore.js';
-import { IconPerson, IconPersonUp, IconTrophyFill, IconX, IconFlag, IconPartyPopper, IconExclamationTriangleFill } from '../../icons.js';
+import { IconPersonUp, IconTrophyFill, IconX, IconFlag, IconPartyPopper, IconExclamationTriangleFill } from '../../icons.js';
 import { Game, GameOptions, Player, PlayerHeadToHeadStats, PlayerLittleGolemAccount, PlayerStats, Rating } from '../../../../shared/app/models/index.js';
 import { getPlayerBySlug, apiGetPlayerFormerPseudo, apiGetPlayerStats, apiGetHeadToHeadStats, apiGetPlayerCurrentRatings, getGames, apiGetPlayerActiveGames, getExternalGames, apiGetPlayerLittleGolemAccount } from '../../../apiClient.js';
 import { useCreateGameOverlay } from '../../composables/useCreateGameOverlay.js';
@@ -43,6 +43,7 @@ import type { PlayerCheatFlag } from '../../../../shared/app/cheatUtils.js';
 import useToastsStore from '../../../stores/toastsStore.js';
 import { defineOverlay } from '@overlastic/vue';
 import AppAvatarCropOverlay from '../../components/overlay/AppAvatarCropOverlay.vue';
+import { playerAvatarSrc } from '../../../services/defaultAvatar.js';
 import AppFlagSelectorOverlay from '../../components/overlay/AppFlagSelectorOverlay.vue';
 import { apiErrorMessage } from '../../../services/apiErrorMessage.js';
 import AppPlayerExternalGames from '../../components/external-games/AppPlayerExternalGames.vue';
@@ -532,10 +533,9 @@ const timeRangeUpdated = (from: null | Date, to: null | Date) => {
         <div class="d-flex mb-4">
             <div class="avatar-wrapper">
 
-                <!-- me, not guest, no avatar yet, show "change avatar" -->
+                <!-- me, not guest: click to change avatar -->
                 <label v-if="player && isMe(player) && !player.isGuest" class="avatar-upload-label">
-                    <img v-if="player.avatarPath" :src="player.avatarPath" class="avatar-img bg-body" :alt="player.pseudo" />
-                    <IconPerson v-else class="icon bg-body" />
+                    <img :src="playerAvatarSrc(player)" class="avatar-img" :alt="player.pseudo" />
                     <span class="avatar-upload-hint">{{ $t('player_settings.change_avatar') }}</span>
                     <input
                         type="file"
@@ -545,11 +545,7 @@ const timeRangeUpdated = (from: null | Date, to: null | Date) => {
                     />
                 </label>
 
-                <!-- not me, but avatar, show avatar -->
-                <template v-else>
-                    <img v-if="player?.avatarPath" :src="player.avatarPath" class="avatar-img bg-body" :alt="player?.pseudo" />
-                    <IconPerson v-else class="icon bg-body" />
-                </template>
+                <img v-else :src="playerAvatarSrc(player)" class="avatar-img" :alt="player?.pseudo" />
 
                 <AppOnlineStatus v-if="player" :player class="player-status" />
             </div>
@@ -838,13 +834,6 @@ const timeRangeUpdated = (from: null | Date, to: null | Date) => {
     width 1em
     height 1em
     vertical-align -0.125em
-
-.icon
-    font-size 8em
-    width 1em
-    height 0.866em
-    clip-path polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)
-    padding 1.25rem
 
 .player-btns > *
     margin-bottom 0.5em

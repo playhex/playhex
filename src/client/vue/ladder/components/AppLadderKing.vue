@@ -18,7 +18,7 @@ defineProps({
 <template>
     <div class="card border-warning mb-3">
         <div class="card-body d-flex align-items-center gap-3">
-            <div v-if="currentReign?.player.avatarPath" class="king-avatar">
+            <div v-if="currentReign" class="king-avatar">
                 <AppPlayerAvatar :player="currentReign.player" />
                 <IconCrown class="king-avatar-crown text-warning" />
             </div>
@@ -47,9 +47,7 @@ defineProps({
     padding-top 0.42em // room for the crown
 
     :deep(.player-avatar)
-        display block
-        width 1em
-        height 0.866em
+        display flex
 
 .king-avatar-crown
     position absolute

@@ -39,8 +39,9 @@ const winner: null | Player = engineGame.isCanceled()
                     </div>
                     <div class="modal-body text-center">
                         <AppPlayerAvatar
-                            v-if="winner?.avatarPath"
+                            v-if="winner"
                             :player="winner"
+                            class="winner-avatar"
                         />
                         <p v-if="null !== winner" class="lead m-0">
                             <i18next :translation="$t('player_wins_by.' + (engineGame.getOutcome() ?? 'default'))">
@@ -71,7 +72,8 @@ const winner: null | Player = engineGame.isCanceled()
 </template>
 
 <style lang="stylus" scoped>
-:deep(.player-avatar)
+.winner-avatar
     width 8em
+    height 6.928em
     margin-bottom 0.5rem
 </style>

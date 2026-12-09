@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { PropType } from 'vue';
+import { computed, PropType } from 'vue';
 import { Player } from '../../../shared/app/models/index.js';
-import { IconPersonFill } from '../icons.js';
 import AppOnlineStatus from './AppOnlineStatus.vue';
+import { playerAvatarSrc } from '../../services/defaultAvatar.js';
 
-defineProps({
+const props = defineProps({
     player: {
         type: Object as PropType<Player>,
         required: true,
@@ -18,57 +18,31 @@ defineProps({
         default: false,
     },
 });
+
+const src = computed(() => playerAvatarSrc(props.player, props.thumbnail));
 </script>
 
 <template>
-    <span v-if="onlineStatus" class="avatar-status-wrapper">
-        <template v-if="thumbnail ? (player.avatarThumbnailPath ?? player.avatarPath) : player.avatarPath">
-            <img
-                :src="thumbnail ? (player.avatarThumbnailPath ?? player.avatarPath!) : player.avatarPath!"
-                :alt="player.pseudo"
-                class="player-avatar"
-            />
-            <AppOnlineStatus :player class="avatar-status-badge" />
-        </template>
-        <AppOnlineStatus v-else :player />
+    <span class="player-avatar">
+        <img :src :alt="player.pseudo" class="player-avatar-img" />
+        <AppOnlineStatus v-if="onlineStatus" :player class="avatar-status-badge" />
     </span>
-    <template v-else>
-        <img
-            v-if="thumbnail ? (player.avatarThumbnailPath ?? player.avatarPath) : player.avatarPath"
-            :src="thumbnail ? (player.avatarThumbnailPath ?? player.avatarPath!) : player.avatarPath!"
-            :alt="player.pseudo"
-            class="player-avatar"
-        />
-        <IconPersonFill v-else class="player-avatar-icon" />
-    </template>
 </template>
 
 <style scoped lang="stylus">
+// Default size, override width and height (height = width * cos(30)) from the parent
 .player-avatar
-    clip-path polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)
-    object-fit cover
-
-.player-avatar-icon
-    clip-path polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)
-    font-size 1em
-    width 1em
-    height 0.866em
-
-.avatar-status-wrapper
     position relative
     display inline-flex
+    flex-shrink 0
     width 1em
     height 0.866em
-    flex-shrink 0
 
-    .player-avatar
-        width 100%
-        height 100%
-
-    .player-avatar-icon
-        font-size 100%
-        width 100%
-        height 100%
+.player-avatar-img
+    width 100%
+    height 100%
+    clip-path polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)
+    object-fit cover
 
 .avatar-status-badge
     position absolute

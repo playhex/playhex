@@ -21,7 +21,6 @@ import {
     IconBellCheckFill,
     IconBoxArrowRight,
     IconBrightnessHighFill,
-    IconCaretDownFill,
     IconGear,
     IconMoonStarsFill,
     IconMuteOff,
@@ -198,14 +197,11 @@ const clickLogout = async (): Promise<void> => {
             :aria-label="(loggedInPlayer.isGuest ? $t('guest') + ' ' : '') + loggedInPlayer.pseudo +', ' + $t('player_menu.open_menu')"
             @click="toggleMenu()"
         >
-            <span class="nav-avatar"><AppPlayerAvatar :player="loggedInPlayer" thumbnail /></span>
+            <AppPlayerAvatar :player="loggedInPlayer" thumbnail class="nav-avatar" />
 
-            <span class="nav-pseudo d-none d-sm-inline">
-                <span v-if="loggedInPlayer.isGuest" class="fst-italic">{{ $t('guest') }}&nbsp;</span>
-                <span>{{ loggedInPlayer.pseudo }}</span>
-            </span>
-
-            <IconCaretDownFill class="caret" />
+            <small v-if="loggedInPlayer.isGuest" class="nav-pseudo d-none d-sm-inline">
+                <span class="fst-italic">{{ $t('guest') }}</span>&nbsp;{{ loggedInPlayer.pseudo }}
+            </small>
         </button>
 
         <span v-else>{{ $t('logging_in') }}</span>
@@ -217,7 +213,7 @@ const clickLogout = async (): Promise<void> => {
                 <!-- Account -->
                 <div class="card-body pb-2">
                     <div class="account-header">
-                        <span class="account-avatar"><AppPlayerAvatar :player="loggedInPlayer" thumbnail /></span>
+                        <AppPlayerAvatar :player="loggedInPlayer" thumbnail class="account-avatar" />
 
                         <div class="account-identity">
                             <AppPseudo
@@ -414,24 +410,12 @@ const clickLogout = async (): Promise<void> => {
     text-decoration none
     padding 0
 
-    .caret
-        font-size 0.6em
-
-// AppPlayerAvatar has a multi-root template, so a class set on it does not
-// reach the inner img: size it from a wrapper instead.
 avatar-size(width)
-    display inline-flex
-    flex-shrink 0
     width width
     height width * 0.866 // cos(30)
 
-    :deep(img),
-    :deep(svg)
-        width 100%
-        height 100%
-
 .nav-avatar
-    avatar-size(1.9rem)
+    avatar-size(2.5rem)
 
 .account-header
     display flex
