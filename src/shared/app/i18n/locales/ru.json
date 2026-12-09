@@ -2557,7 +2557,6 @@
         "ladder_challenges_won_many": "побед из {{total}}",
         "month_games_one": "партия",
         "month_games_few": "партии",
-        "month_games_many": "партий",
-        "rank_ordinal_other": "{{count}}-й"
+        "month_games_many": "партий"
     }
 }
