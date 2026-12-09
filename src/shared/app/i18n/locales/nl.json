@@ -1039,7 +1039,6 @@
         "load_error": "Kon toernooireeksen niet laden",
         "next": "Volgende:",
         "last_winner": "Laatste winnaar:",
-        "last_winner_female": "Laatste winnares:",
         "see_all": "Alle reeksen bekijken"
     },
     "tournament_series_page": {
@@ -1799,8 +1798,6 @@
             "defender_incoming_full": "Deze speler kan op dit moment geen uitdagingen meer ontvangen.",
             "defender_cooling_down": "Deze speler heeft net een partij uitgespeeld en kan weer worden uitgedaagd vanaf {{date}}.",
             "opponent_cooldown": "Je hebt onlangs tegen deze speler gespeeld. Je kunt opnieuw uitdagen vanaf {{date}}.",
-            "opponent_cooldown_male": "Je hebt onlangs tegen deze speler gespeeld. Je kunt hem weer uitdagen vanaf {{date}}.",
-            "opponent_cooldown_female": "Je hebt onlangs tegen deze speelster gespeeld. Je kunt haar weer uitdagen vanaf {{date}}.",
             "diversity_limit": "Te veel van je laatste partijen waren tegen deze speler.",
             "defender_diversity_limit": "Te veel van de laatste partijen van deze speler waren tegen jou.",
             "already_playing_opponent": "Je hebt al een lopende partij tegen deze speler.",

@@ -46,8 +46,6 @@
     "game_rules": {
         "normal": "standardní",
         "host_plays_first": "hostitel(ka) hraje první",
-        "host_plays_first_male": "hostitel hraje první",
-        "host_plays_first_female": "hostitelka hraje první",
         "host_plays_second": "hostitel hraje druhý",
         "no_swap": "bez výměny",
         "handicap_for_host": "handicap {{n}} pro hostitele",
@@ -114,9 +112,7 @@
         "title": "Hraji",
         "random": "Náhodně",
         "first": "První",
-        "second": "Druhý/á",
-        "second_male": "Druhý",
-        "second_female": "Druhá"
+        "second": "Druhý/á"
     },
     "swap_rule": "Pravidlo výměny",
     "enable_swap_rule": "Povolit pravidlo výměny",
@@ -202,9 +198,7 @@
     "waiting_for_an_opponent": "Čekání na protihráče…",
     "confirm_overlay": {
         "confirmation": "Potvrzení",
-        "are_you_sure?": "Opravdu?",
-        "are_you_sure?_male": "Jste si jistý?",
-        "are_you_sure?_female": "Jste si jistá?"
+        "are_you_sure?": "Opravdu?"
     },
     "workers": {
         "see_how_to_spawn_a_worker": "Zjistit, jak počítat tahy AI pro PlayHex z mého počítače",
@@ -240,8 +234,6 @@
     "pass_confirm_overlay": {
         "title": "Pasovat tah?",
         "message": "Chystáte se přeskočit svůj tah. Opravdu?",
-        "message_male": "Chystáte se přeskočit svůj tah. Jste si jistý?",
-        "message_female": "Chystáte se přeskočit svůj tah. Jste si jistá?",
         "confirmLabel": "Ano, pasovat",
         "cancelLabel": "Ne, chci hrát"
     },
@@ -410,8 +402,6 @@
     "tournament_unsubscribe": "Už nemám zájem.",
     "tournament_checkin": "Registrace",
     "tournament_checkedin": "Registrován(a)",
-    "tournament_checkedin_male": "Registrován",
-    "tournament_checkedin_female": "Registrována",
     "tournament_checked_in_players": "Registrován",
     "no_player_checked_in_yet": "Zatím se nikdo nezaregistroval.",
     "not_yet_checked_in": "Ještě nezaregistrován",
@@ -476,14 +466,8 @@
         "player_subscribed": "{{ playerPseudo }} má zájem",
         "player_unsubscribed": "{{ playerPseudo }} už nemá zájem",
         "player_kicked": "{{ playerPseudo }} byl(a) vyloučen(a)",
-        "player_kicked_male": "{{ playerPseudo }} byl vyloučen",
-        "player_kicked_female": "{{ playerPseudo }} byla vyloučena",
         "player_checked_in": "{{ playerPseudo }} se zaregistroval(a)",
-        "player_checked_in_male": "{{ playerPseudo }} se zaregistroval",
-        "player_checked_in_female": "{{ playerPseudo }} se zaregistrovala",
         "player_banned": "{{ playerPseudo }} byl(a) z tohoto turnaje vyloučen(a)",
-        "player_banned_male": "{{ playerPseudo }} byl z tohoto turnaje vyloučen",
-        "player_banned_female": "{{ playerPseudo }} byla z tohoto turnaje vyloučena",
         "changed_admins": "Organizátor přidělil správce: {{ newAdmins }}",
         "started": "Turnaj začal!",
         "match_ended": "Zápas {{ round }}.{{ number }} skončil: {{ winnerPseudo }} zvítězil nad {{ loserPseudo }}.",
@@ -491,8 +475,6 @@
         "ended": "Turnaj skončil."
     },
     "tournament_player_is_banned": "Vyloučen(a) z tohoto turnaje",
-    "tournament_player_is_banned_male": "Vyloučen z tohoto turnaje",
-    "tournament_player_is_banned_female": "Vyloučena z tohoto turnaje",
     "tournament_account_required": "Tento turnaj vyžaduje účet, hosté nejsou povoleni. Nejprve se přihlaste nebo si vytvořte účet.",
     "tournament_not_enough_participants_to_start": "Turnaj nelze spustit. Pro tento formát není dostatek registrovaných účastníků.",
     "now!": "Nyní!",
@@ -518,8 +500,6 @@
     "resign_confirm_overlay": {
         "title": "Vzdát hru",
         "message": "Opravdu chcete hru vzdát?",
-        "message_male": "Jste si jistý, že chcete hru vzdát?",
-        "message_female": "Jste si jistá, že chcete hru vzdát?",
         "confirmLabel": "Ano, vzdávám se",
         "cancelLabel": "Ne, pokračovat ve hře"
     },
@@ -816,9 +796,7 @@
     "notification": {
         "you_won": "Vyhráli jste hru!",
         "you_lost": "Prohráli jste hru :(",
-        "opponent_moderated": "{{player}} byl(a) moderován(a). Omlouváme se za nevhodné zprávy, které jste obdrželi.",
-        "opponent_moderated_male": "{{player}} byl moderován. Omlouváme se za nevhodné zprávy, které jste obdrželi.",
-        "opponent_moderated_female": "{{player}} byla moderována. Omlouváme se za nevhodné zprávy, které jste obdrželi."
+        "opponent_moderated": "{{player}} byl(a) moderován(a). Omlouváme se za nevhodné zprávy, které jste obdrželi."
     },
     "player_sent_you_rematch_offer": "{{ player }} vás vyzval na odvetu!",
     "player_sent_rematch_offer": "{{ player }} poslal nabídku odvety",
@@ -868,8 +846,6 @@
         "default": "{player} prohrává.",
         "path": "{player} prohrává.",
         "time": "{player} vyčerpal(a) čas.",
-        "time_male": "{player} vyčerpal čas.",
-        "time_female": "{player} vyčerpala čas.",
         "resign": "{player} se vzdává.",
         "forfeit": "{player} prohrává kontumačně."
     },
@@ -1076,8 +1052,6 @@
         "load_error": "Série turnajů nelze načíst",
         "next": "Další:",
         "last_winner": "Poslední vítěz(ka):",
-        "last_winner_male": "Poslední vítěz:",
-        "last_winner_female": "Poslední vítězka:",
         "see_all": "Zobrazit všechny série"
     },
     "tournament_series_page": {
@@ -1781,7 +1755,6 @@
             "propose_live": "Navrhnout živou hru",
             "propose_live_help": "Soupeř může přijmout, nebo odmítnout a hrát korespondenčně. Bez odpovědi do 10 minut začne korespondenční hra.",
             "defender_not_active": "{{player}} teď není na PlayHex aktivní, živou hru můžete navrhnout jen aktivnímu hráči.",
-            "defender_not_active_female": "{{player}} teď není na PlayHex aktivní, živou hru můžete navrhnout jen aktivní hráčce.",
             "live_time_control": "Časová kontrola živé hry",
             "submit": "Vyzvat"
         },
@@ -1791,9 +1764,7 @@
         "decline_live": "Hrát korespondenčně",
         "title_name": {
             "giant_slayer": "Přemožitel obrů",
-            "climber": "Horolezec/kyně",
-            "climber_male": "Horolezec",
-            "climber_female": "Horolezkyně"
+            "climber": "Horolezec/kyně"
         },
         "title_help": {
             "giant_slayer": "Sesadil krále, který se ubránil 5krát nebo víckrát",
@@ -1812,26 +1783,12 @@
         },
         "event": {
             "join": "{{player}} se připojil(a) na místo #{{position}}",
-            "join_male": "{{player}} se připojil na místo #{{position}}",
-            "join_female": "{{player}} se připojila na místo #{{position}}",
             "leave": "{{player}} opustil(a) Krále kopce z místa #{{position}}",
-            "leave_male": "{{player}} opustil Krále kopce z místa #{{position}}",
-            "leave_female": "{{player}} opustila Krále kopce z místa #{{position}}",
             "removed_inactive": "{{player}} byl(a) kvůli neaktivitě odebrán(a) z místa #{{position}}",
-            "removed_inactive_male": "{{player}} byl kvůli neaktivitě odebrán z místa #{{position}}",
-            "removed_inactive_female": "{{player}} byla kvůli neaktivitě odebrána z místa #{{position}}",
             "removed_strikes": "{{player}} byl(a) odebrán(a) z místa #{{position}} po {{strikes}} vypršeních času",
-            "removed_strikes_male": "{{player}} byl odebrán z místa #{{position}} po {{strikes}} vypršeních času",
-            "removed_strikes_female": "{{player}} byla odebrána z místa #{{position}} po {{strikes}} vypršeních času",
             "removed_strikes_before_first_game": "{{player}} byl(a) odebrán(a) z místa #{{position}}, protože čas vypršel dřív, než byla dokončena jakákoli hra",
-            "removed_strikes_before_first_game_male": "{{player}} byl odebrán z místa #{{position}}, protože mu vypršel čas dřív, než dokončil jakoukoli hru",
-            "removed_strikes_before_first_game_female": "{{player}} byla odebrána z místa #{{position}}, protože jí vypršel čas dřív, než dokončila jakoukoli hru",
             "challenge_won": "{{player}} porazil(a) {{opponent}} a posunul(a) se z #{{from}} na #{{position}}",
-            "challenge_won_male": "{{player}} porazil {{opponent}} a posunul se z #{{from}} na #{{position}}",
-            "challenge_won_female": "{{player}} porazila {{opponent}} a posunula se z #{{from}} na #{{position}}",
             "challenge_won_no_move": "{{player}} porazil(a) {{opponent}}",
-            "challenge_won_no_move_male": "{{player}} porazil {{opponent}}",
-            "challenge_won_no_move_female": "{{player}} porazila {{opponent}}",
             "challenge_defended": "{{opponent}} ubránil(a) své místo proti {{player}}",
             "challenge_defended_male": "{{opponent}} ubránil své místo proti {{player}}",
             "challenge_defended_female": "{{opponent}} ubránila své místo proti {{player}}",
@@ -1839,20 +1796,10 @@
             "new_king": "{{player}} je nový Král kopce!",
             "new_king_female": "{{player}} je nová Královna kopce!",
             "giant_slayer": "{{player}} je Přemožitel(ka) obrů: sesadil(a) {{opponent}}!",
-            "giant_slayer_male": "{{player}} je Přemožitel obrů: sesadil {{opponent}}!",
-            "giant_slayer_female": "{{player}} je Přemožitelka obrů: sesadila {{opponent}}!",
             "climber": "{{player}} vyhrál(a) {{wins}} výzev v řadě!",
-            "climber_male": "{{player}} vyhrál {{wins}} výzev v řadě!",
-            "climber_female": "{{player}} vyhrála {{wins}} výzev v řadě!",
             "strike": "{{player}} nechal(a) ve hře vypršet čas (prohřešek {{strikes}})",
-            "strike_male": "{{player}} nechal ve hře vypršet čas (prohřešek {{strikes}})",
-            "strike_female": "{{player}} nechala ve hře vypršet čas (prohřešek {{strikes}})",
             "cheat": "{{player}} označen(a) za podvádění, partie proti {{opponent}} zrušena",
-            "cheat_male": "{{player}} označen za podvádění, partie proti {{opponent}} zrušena",
-            "cheat_female": "{{player}} označena za podvádění, partie proti {{opponent}} zrušena",
-            "excluded": "{{player}} byl(a) moderátorem vyloučen(a) z místa #{{position}}",
-            "excluded_male": "{{player}} byl moderátorem vyloučen z místa #{{position}}",
-            "excluded_female": "{{player}} byla moderátorem vyloučena z místa #{{position}}"
+            "excluded": "{{player}} byl(a) moderátorem vyloučen(a) z místa #{{position}}"
         },
         "load_more": "Načíst další",
         "load_error": "Krále kopce nelze načíst",
@@ -1867,28 +1814,18 @@
             "not_member": "Nejste v Králi kopce.",
             "cannot_challenge_yourself": "Nemůžete vyzvat sami sebe.",
             "defender_not_member": "Tento hráč není v Králi kopce.",
-            "defender_not_member_female": "Tato hráčka není v Králi kopce.",
             "out_of_range": "Tento hráč je mimo váš dosah.",
-            "out_of_range_female": "Tato hráčka je mimo váš dosah.",
             "invalid_boardsize": "Tato velikost desky není povolena.",
             "no_outgoing_slot": "Už jste odeslali tolik výzev, kolik vaše místo dovoluje.",
             "defender_incoming_full": "Tento hráč teď nemůže přijímat další výzvy.",
-            "defender_incoming_full_female": "Tato hráčka teď nemůže přijímat další výzvy.",
             "defender_cooling_down": "Tento hráč právě dohrál hru a lze ho znovu vyzvat od {{date}}.",
-            "defender_cooling_down_female": "Tato hráčka právě dohrála hru a lze ji znovu vyzvat od {{date}}.",
             "opponent_cooldown": "S tímto hráčem jste nedávno hráli. Znovu ho můžete vyzvat od {{date}}.",
-            "opponent_cooldown_female": "S touto hráčkou jste nedávno hráli. Znovu ji můžete vyzvat od {{date}}.",
             "diversity_limit": "Příliš mnoho vašich posledních her bylo proti tomuto hráči.",
-            "diversity_limit_female": "Příliš mnoho vašich posledních her bylo proti této hráčce.",
             "defender_diversity_limit": "Příliš mnoho posledních her tohoto hráče bylo proti vám.",
-            "defender_diversity_limit_female": "Příliš mnoho posledních her této hráčky bylo proti vám.",
             "already_playing_opponent": "Proti tomuto hráči už máte probíhající hru.",
-            "already_playing_opponent_female": "Proti této hráčce už máte probíhající hru.",
             "live_time_control_not_live": "Tato časová kontrola není pro živou hru.",
             "defender_not_active": "Váš soupeř teď není aktivní, živou hru nemůžete navrhnout.",
-            "defender_not_active_female": "Vaše soupeřka teď není aktivní, živou hru nemůžete navrhnout.",
-            "challenger_not_active": "Váš vyzyvatel už není aktivní, živou hru nemůžete přijmout.",
-            "challenger_not_active_female": "Vaše vyzyvatelka už není aktivní, živou hru nemůžete přijmout."
+            "challenger_not_active": "Váš vyzyvatel už není aktivní, živou hru nemůžete přijmout."
         },
         "not_found": "Král kopce nenalezen.",
         "invalid_incoming_slots": "Neplatný počet výzev.",
@@ -2287,8 +2224,6 @@
         },
         "player": {
             "title": "{{player}}, hráč(ka) Hexu",
-            "title_male": "{{player}}, hráč Hexu",
-            "title_female": "{{player}}, hráčka Hexu",
             "bot": "AI pro Hex",
             "rating": "Hodnocení {{rating}}",
             "member_since": "Členem od {{date}}",
@@ -2500,8 +2435,6 @@
         "victory": "Výhra",
         "review_game": "Prohlédnout partii",
         "blunder_context": "Ovládal(a) jste tuto partii proti {player}, dokud…",
-        "blunder_context_male": "Ovládal jste tuto partii proti {player}, dokud…",
-        "blunder_context_female": "Ovládala jste tuto partii proti {player}, dokud…",
         "blunder_description": "{{move}}, tah, který vás stál partii.",
         "blunder_best_move": "Nejlepší tah byl {{move}}.",
         "challenge": {
