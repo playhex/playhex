@@ -69,7 +69,9 @@
             "ai_workers": "Workery AI",
             "connected_applications": "Połączone aplikacje",
             "technical_info": "Informacje techniczne",
-            "security": "Bezpieczeństwo"
+            "security": "Bezpieczeństwo",
+            "donor": "Wesprzyj",
+            "donating": "Wspierasz!"
         },
         "audio": "Dźwięk",
         "moderation": "Moderacja"
@@ -133,7 +135,7 @@
     "show_coords_by_default": "Pokaż współrzędne domyślnie",
     "username": "Nazwa użytkownika",
     "password": "Hasło",
-    "account_created_on": "Konto utworzone {{date}}",
+    "account_created_on": "Na PlayHex od {{date}}",
     "player_current_games": "Aktualne gry",
     "player_game_history": "Historia gier",
     "waiting": "oczekiwanie…",
@@ -189,12 +191,12 @@
     "guest": "Gość",
     "finished_games": "Zakończone gry",
     "1v1_ranked": {
-        "title": "1v1",
-        "create": "Stwórz 1v1"
+        "title": "Rankingowa",
+        "create": "Utwórz rankingową 1v1"
     },
     "1v1_friendly": {
-        "title": "Niestandardowy 1v1",
-        "create": "Stwórz niestandardowy 1v1"
+        "title": "Towarzyska",
+        "create": "Utwórz towarzyską 1v1"
     },
     "1vAI_ranked": {
         "title": "Ranking vs AI",
@@ -246,13 +248,13 @@
         "types": {
             "null": "Brak",
             "tricolor_checkerboard": "Trójkolorowa szachownica",
-            "concentrical_rings": "Koncentryczne pierścienie (Hexworld)",
+            "concentrical_rings": "Koncentryczne pierścienie (HexWorld)",
             "height_5_lines": "Linie wysokości 5",
             "single_ring": "Pojedynczy pierścień",
             "custom": "Niestandardowy"
         },
         "custom_expression": "Niestandardowa ekspresja",
-        "help_custom": "Wyrażenie matematyczne dla niestandardowego wzoru cieniowania.<br>Wyrażenie musi zwracać liczbę od 0 (bez cieniowania) do 1 (pełne cieniowanie) dla danej komórki (rząd, kolumna). Możesz użyć np. 0.5 dla trójkolorowych wzorów cieniowania. Zwrócenie <code>true</code> lub <code>false</code> działa tak samo, jak zwrócenie <code>1</code> lub <code>0</code>.<br>Dostępne zmienne:<br>- <code>row</code> i <code>col</code> (skróty: <code>r</code> i <code>c</code>) dla numeru rzędu i kolumny, zaczyna się od 0.<br>- <code>size</code> (lub <code>s</code>) dla rozmiaru planszy.<br>- <code>distToSide</code> odległość bieżącej komórki do najbliższego boku.<br>Zobacz listę dostępnych operatorów na https://github.com/silentmatt/expr-eval?tab=readme-ov-file#expression-syntax<br>Przykłady:<br>- Koncentryczne pierścienie: <code>distToSide % 2</code><br>- Trójkolorowa szachownica: <code>((size + row - col) % 3) / 2</code><br>- Dysk o promieniu sqrt(20): <code>o = size / 2; (row - o) ^ 2 + (col - o) ^ 2 < 20</code><br>Otwórz konsolę javascript (F12), aby zobaczyć błędy podczas wykonywania wyrażenia."
+        "help_custom": "Wyrażenie matematyczne dla własnego wzoru cieniowania.<br>Dla danego pola (row, col) wyrażenie musi dawać liczbę od 0 (bez cieniowania) do 1 (pełne cieniowanie). Możesz użyć np. 0.5 dla trójkolorowych wzorów. <code>true</code> i <code>false</code> działają tak samo jak <code>1</code> i <code>0</code>.<br>Dostępne zmienne:<br>- <code>row</code> i <code>col</code> (albo <code>r</code> i <code>c</code>) – numer wiersza i kolumny, liczone od 0.<br>- <code>size</code> (albo <code>s</code>) – rozmiar planszy.<br>- <code>distToSide</code> – odległość bieżącego pola od najbliższego boku.<br>Lista dostępnych operatorów: https://github.com/silentmatt/expr-eval?tab=readme-ov-file#expression-syntax<br>Przykłady:<br>- Koncentryczne pierścienie: <code>distToSide % 2</code><br>- Trójkolorowa szachownica: <code>((size + row - col) % 3) / 2</code><br>- Koło o promieniu sqrt(20): <code>o = size / 2; (row - o) ^ 2 + (col - o) ^ 2 < 20</code><br>Otwórz konsolę JavaScript (F12 lub ⌥⌘I), aby zobaczyć błędy wykonania wyrażenia."
     },
     "show_44_dots": "Pokaż kropki na komórkach 4-4",
     "preview": "Podgląd",
@@ -295,7 +297,7 @@
         "subscribed": "Jesteś zapisany(-a)",
         "checked_in": "Twoje uczestnictwo zostało potwierdzone!",
         "must_check_in": "Musisz się potwierdzić!",
-        "can_subscribe": "Nie możesz się jeszcze potwierdzić, ale możesz się zapisać, aby otrzymać powiadomienie, gdy rozpoczną się zapisy.",
+        "can_subscribe": "Potwierdzanie obecności jeszcze się nie zaczęło, ale zainteresowani gracze mogą się zapisać, aby dostać powiadomienie, gdy się zacznie.",
         "can_check_in": "Potwierdź udział, aby zagrać w tym turnieju!"
     },
     "tournament_history_logs": "Historia",
@@ -306,13 +308,13 @@
     "tournament_player_games_win_history": "Historia",
     "tournament_organized_by": "Organizator: { player }",
     "checkin_opens_time_before": "Zapisy otwarte {{ time }} wcześniej.",
-    "tournament_subscribe": "Zapisz się",
+    "tournament_subscribe": "Jestem zainteresowany/a!",
     "tournament_checkin": "Potwierdź udział",
     "tournament_checkedin": "Udział potwierdzony",
     "tournament_checked_in_players": "Udział potwierdzony",
     "no_player_checked_in_yet": "Żaden gracz jeszcze się nie potwierdził.",
     "not_yet_checked_in": "Jeszcze niepotwierdzony",
-    "every_subscribers_checked_in": "Wszyscy zapisani się potwierdzili.",
+    "every_subscribers_checked_in": "Wszyscy zainteresowani potwierdzili obecność.",
     "tournament_description": "Opis",
     "tournament_requires_account": "Do udziału w tym turnieju wymagane jest konto.",
     "tournament_ordinal": {
@@ -372,14 +374,14 @@
     },
     "tournament_player_is_banned": "Zbanowany(-a) w tym turnieju",
     "tournament_account_required": "Ten turniej wymaga konta. Goście nie są dozwoleni. Zaloguj się lub utwórz konto.",
-    "tournament_not_enough_participants_to_start": "Nie można rozpocząć turnieju. Za mało potwierdzonych uczestników dla tego formatu.",
+    "tournament_not_enough_participants_to_start": "Nie można rozpocząć turnieju. Za mało uczestników z potwierdzoną obecnością dla tego formatu.",
     "contribute": "Wnieś wkład",
     "contributors": "Współtwórcy",
     "player_made_a_move": "{{player}} wykonał ruch",
-    "game_with_player_has_started": "Gra z {{player}} została rozpoczęta",
+    "game_with_player_has_started": "{{player}} dołącza do Twojej gry i gra się zaczęła",
     "last_move": "Ostatni ruch",
     "undo": {
-        "undo_move": "Cofnij",
+        "undo_move": "Cofnięcie ruchu",
         "accept": "Zaakceptuj cofnięcie",
         "reject": "Odrzuć",
         "player_wants_to_takeback": "{{ player }} chce cofnąć swój ruch",
@@ -392,7 +394,11 @@
             "message": "Wyśle to przeciwnikowi prośbę o cofnięcie ruchu, którą może zaakceptować lub odrzucić.",
             "confirmLabel": "Tak, wyślij prośbę",
             "cancelLabel": "Ups, nie, grajmy dalej"
-        }
+        },
+        "player_wants_to_takeback_male": "{{ player }} chce cofnąć swój ruch",
+        "player_wants_to_takeback_female": "{{ player }} chce cofnąć swój ruch",
+        "takeback_request_denied_male": "Prośba {{ player }} o cofnięcie ruchu została odrzucona.",
+        "takeback_request_denied_female": "Prośba {{ player }} o cofnięcie ruchu została odrzucona."
     },
     "time_cadency": {
         "blitz": "Blitz",
@@ -405,7 +411,7 @@
         "button_label_short": "Potwierdź",
         "send_immediately": "Wyślij natychmiast",
         "ask_confirmation": "Zapytaj o potwierdzenie",
-        "description": "Aby zapobiec błędnym kliknięciom, możesz wymagać potwierdzenia przed przesłaniem ruchu.",
+        "description": "Aby uniknąć przypadkowych kliknięć, musisz potwierdzić ruch przed jego wysłaniem.",
         "send_immediately_description": "Ruch zostanie wysłany natychmiast po kliknięciu pola."
     },
     "rematch": {
@@ -519,7 +525,7 @@
     "username_not_an_email_warning": "Hej, wygląda na to, że wpisujesz swój adres e-mail, ale PlayHex potrzebuje tylko nazwy użytkownika. Twój e-mail byłby publicznie widoczny…",
     "save": "Zapisz",
     "discard": "Porzuć",
-    "player_passed_his_turn": "{{player}} pominął swoją turę",
+    "player_passed_his_turn": "{{player}} pasuje",
     "go_to_the_game": "Przejdź do gry",
     "loading": "Ładowanie…",
     "losers_bracket": "Drabinka przegranych",
@@ -537,10 +543,10 @@
         "hex_is_simple_and_has_two_rules": "Hex to prosta gra, ale trudna do opanowania. Ma <strong>tylko 2 zasady</strong>.",
         "rule_1_connect_your_sides": "Zasada 1: Połącz swoje boki",
         "to_win_you_must_connect_with_path": "Aby wygrać, musisz <strong>połączyć swoje boki</strong> w pełni ciągłą ścieżką.",
-        "demo_0_step_example": "Oto przykładowa gra. {red} łączy boki {red}.",
+        "demo_0_step_example": "Oto zakończona gra: {red} połączył oba boki {red} i wygrywa.",
         "demo_0_step_lets_play": "Zagrajmy! Jesteś {red}. Spróbuj połączyć boki {red}.",
         "demo_0_step_congrats": "Gratulacje! Wygrałeś grę!",
-        "stones_are_played_this_way": "Kamienie są zagrywane w następujący sposób:",
+        "stones_are_played_this_way": "Kamienie kładzie się tak:",
         "each_player_place_a_stone": "gracze na zmianę kładą <strong>jeden kamień</strong>",
         "stones_are_never_removed": "po położeniu <strong>kamień nigdy nie jest usuwany ani przesuwany</strong>",
         "rule_2_swap": "Zasada 2: Zasada zamiany",
@@ -551,7 +557,7 @@
         "swapped": "Świetnie! Jesteś teraz na prowadzeniu. Zobaczmy, czy pokonasz to początkujące AI.",
         "not_swapped": "Ach, zdecydowałeś się nie zamieniać, zostawiając przewagę przeciwnikowi — ale wciąż możesz wygrać z tym początkującym AI.",
         "swap_won": "Świetnie, pokonałeś komputer!",
-        "swap_lost": "Szkoda! Bez obaw — prawdopodobnie potrzebujesz jeszcze kilku gier, aby nauczyć się pokonywać to AI.",
+        "swap_lost": "Kurczę! Bez obaw — pewnie wystarczy jeszcze kilka gier, żeby rozgryźć, jak pokonać to AI.",
         "swap_rule_keeps_games_balanced": "Zasada zamiany utrzymuje równowagę w grach:",
         "red_strong_get_swapped": "{red} zaczyna silnym ruchem → {blue} dokonuje zamiany i zyskuje przewagę.",
         "red_weak_dont_get_swapped": "{red} zaczyna słabym ruchem → {blue} nie zamienia, zachowuje przewagę i kładzie niebieski kamień.",
@@ -580,7 +586,7 @@
         "start": "Rozpocznij samouczek",
         "continue": "Kontynuuj samouczek",
         "steps": {
-            "rules": "Zasady",
+            "rules": "Zasada",
             "swap": "Zasada zamiany",
             "davies-1": "Pierwsza gra",
             "bridge": "Most",
@@ -588,7 +594,7 @@
             "block": "Blokowanie = budowanie swojej ścieżki",
             "davies-7": "Pokonaj Davies 7",
             "ziggurat": "Ziggurat",
-            "davies-10": "Pokonaj Davies 10",
+            "davies-10": "Boss: Davies 10",
             "next": "Co dalej?"
         },
         "demo_0_step_lost": "Ups, tym razem wygrał komputer. Spróbuj ponownie!",
@@ -970,7 +976,8 @@
         "enable_notifications": "Włącz powiadomienia",
         "notifications_enabled": "Powiadomienia włączone",
         "notifications_blocked": "Powiadomienia zablokowane",
-        "more_languages": "Więcej języków"
+        "more_languages": "Więcej języków",
+        "thanks": "Dzięki!"
     },
     "audio": "Dźwięk",
     "cannot_join_reason": {
@@ -1577,14 +1584,14 @@
             "solver_check_warnings": "Solver Mohex znalazł ({{count}}):",
             "edge_connections": "Kamienie połączone z krawędzią",
             "edge_connection_tool": "Połączony z krawędzią",
-            "edge_connection_help": "Kliknij kamień połączony ze swoją krawędzią przez pola poza zadaniem: strzałka wskazuje krawędź, kliknij ponownie, aby wybrać drugą krawędź lub ją usunąć. Solver widzi ścieżkę tego koloru do krawędzi przez pola poza zadaniem.",
+            "edge_connection_help": "Kliknij kamień, aby połączyć go z jego krawędzią; kliknij ponownie, aby zmienić krawędź lub usunąć połączenie.",
             "edge_connection_broken": "{{moves}}: brak ścieżki do krawędzi przez pola poza zadaniem bez dotykania innych pól zadania, zmieniłoby to zadanie. Zostaw szerszą ścieżkę poza zadaniem albo oznacz też kamienie, których dotyka, jako połączone z krawędzią.",
             "edge_connection_unreachable": "{{move}} nie może dotrzeć do żadnej ze swoich krawędzi przez pola poza zadaniem bez dotykania innych pól zadania.",
             "solver_fill": "Wypełnienie pól poza zadaniem",
             "solver_fill_preview": "Podgląd wypełnienia",
             "solver_fill_red": "Wypełnienie czerwone",
             "solver_fill_blue": "Wypełnienie niebieskie",
-            "solver_fill_help": "Pola poza zadaniem są wypełniane kamieniami, aby można było użyć Mohex. Możesz zostawić ustawienie domyślne: wypełnia je kamieniami przeciwnika i utrzymuje kamienie połączone z drugą krawędzią, albo edytować wypełnienie ręcznie.",
+            "solver_fill_help": "Domyślnie: kamienie przeciwnika, z zachowaniem ścieżek kamieni połączonych z krawędzią. Można edytować ręcznie.",
             "save_and_publish": "Zapisz i opublikuj",
             "delete": "Usuń",
             "delete_confirm": "Usunąć to zadanie?",
@@ -1776,13 +1783,13 @@
             "climber": "Wspinacz(-ka)"
         },
         "title_help": {
-            "giant_slayer": "Zdetronizował Króla, który obronił się 5 lub więcej razy",
+            "giant_slayer": "Zdetronizowanie gracza, który obronił tron 5 lub więcej razy",
             "climber": "Wygrał 3 wyzwania z rzędu"
         },
         "hall": {
             "longest_reigns": "Najdłuższe panowania",
             "most_wins": "Najwięcej zwycięstw (ostatnie 6 miesięcy)",
-            "most_defended_reigns": "Najwięcej obron jako Król",
+            "most_defended_reigns": "Najwięcej obron tronu",
             "best_defense_streaks": "Najlepsze serie obron",
             "giant_slayers": "Pogromcy Gigantów",
             "climbers": "Wspinacze",
@@ -1998,7 +2005,10 @@
         "unspecified": "Zaimki nie zostały podane"
     },
     "player_popover": {
-        "on_playhex_since": "Na PlayHex od {{duration}}"
+        "on_playhex_since": "Na PlayHex od {{duration}}",
+        "donor_since": "Darczyńca · {{duration}} z rzędu!",
+        "donor_since_this_month": "Nowy darczyńca!",
+        "donor_again_this_month": "Znowu darczyńca!"
     },
     "closed_game": "Gra zamknięta",
     "closed_game_help": "Ta gra nie pojawia się w lobby innych graczy. Dołączyć mogą tylko osoby z linkiem, nawet jeśli nie są jeszcze na PlayHex.",
@@ -2180,7 +2190,9 @@
             "cadency_correspondence": "Korespondencyjna",
             "n_moves_one": "{{count}} ruch",
             "n_moves_few": "{{count}} ruchy",
-            "n_moves_many": "{{count}} ruchów"
+            "n_moves_many": "{{count}} ruchów",
+            "outcome_path_male": "{{winner}} wygrał, łącząc swoje boki",
+            "outcome_path_female": "{{winner}} wygrała, łącząc swoje boki"
         },
         "tournament": {
             "starts_at": "Początek {{date}}",
@@ -2497,6 +2509,50 @@
         "ladder_challenges_won_many": "wygranych z {{total}}",
         "month_games_one": "partia",
         "month_games_few": "partie",
-        "month_games_many": "partii"
+        "month_games_many": "partii",
+        "rank_ordinal_one": "{{count}}.",
+        "rank_ordinal_two": "{{count}}nd",
+        "rank_ordinal_few": "{{count}}.",
+        "rank_ordinal_other": "{{count}}th",
+        "rank_ordinal_many": "{{count}}."
+    },
+    "donor_status": {
+        "active": "Wspierasz PlayHex. Dziękujemy!",
+        "past": "Kiedyś wspierałeś/aś PlayHex, dziękujemy! Twoja pomoc ma znaczenie.",
+        "never": "Darowizny pomagają utrzymać PlayHex. Jako darczyńca możesz dostosować swój dymek gracza.",
+        "since": "Wspierasz od {{date}}",
+        "streak_zero": "Current streak: started this month",
+        "streak_one": "Obecna seria: {{count}} miesiąc",
+        "streak_other": "Current streak: {{count}} months",
+        "streak_few": "Obecna seria: {{count}} miesiące",
+        "streak_many": "Obecna seria: {{count}} miesięcy",
+        "total_one": "{{count}} miesiąc wsparcia łącznie",
+        "total_other": "{{count}} months of donations in total",
+        "total_few": "{{count}} miesiące wsparcia łącznie",
+        "total_many": "{{count}} miesięcy wsparcia łącznie",
+        "donate": "Wesprzyj",
+        "donate_again": "Wesprzyj ponownie",
+        "manage": "Zarządzaj darowizną",
+        "manual_note": "Gdy ustawisz darowiznę na Liberapay, administrator ręcznie włączy Twój status darczyńcy: użyj tej samej nazwy użytkownika co na PlayHex albo zapytaj na {discord}. Darowizna może pozostać anonimowa."
+    },
+    "donor_profile": {
+        "total": "Łącznie {{total}} wsparcia",
+        "past_total": "Wsparcie PlayHex: {{total}}"
+    },
+    "player_theme": {
+        "title": "Motyw dymka gracza",
+        "explain": "Wybierz motyw dymka, który otwiera się, gdy ktoś kliknie Twój nick.",
+        "none": "Bez motywu",
+        "show_donor_since": "Pokazuj w dymku gracza i na profilu, jak długo wspieram PlayHex",
+        "save_error": "Nie udało się zapisać. Spróbuj ponownie.",
+        "themes": {
+            "hex": "Hex",
+            "gold": "Złoty"
+        },
+        "descriptions": {
+            "none": "Prosto i skromnie. Niech mówi za Ciebie gra.",
+            "hex": "Czerwień, błękit, sześciokąty. Wiesz, o co chodzi na tej stronie.",
+            "gold": "Stare dobre złoto. Klasyka, bo niektóre rzeczy nigdy nie wychodzą z mody."
+        }
     }
 }
