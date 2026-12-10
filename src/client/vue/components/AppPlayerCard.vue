@@ -77,10 +77,9 @@ const challenge = (mode: 'ranked' | 'friendly'): void => {
                         class="fw-bold text-body text-decoration-none player-card-pseudo"
                         @click="emit('close')"
                     >
-                        <img v-if="player.isDonorSince && player.showDonorSince !== false" src="/images/glacier-badge.svg" alt="" class="donor-badge" />
                         <span v-if="player.isGuest" class="fst-italic">{{ $t('guest') }}&nbsp;</span>{{ player.pseudo }}
                     </RouterLink>
-                    <strong v-else class="player-card-pseudo"><img v-if="player.isDonorSince && player.showDonorSince !== false" src="/images/glacier-badge.svg" alt="" class="donor-badge" />{{ player.pseudo }}</strong>
+                    <strong v-else class="player-card-pseudo">{{ player.pseudo }}</strong>
                 </div>
                 <div class="player-card-meta d-flex align-items-center gap-2">
                     <span v-if="player.countryFlag">{{ player.countryFlag }}</span>
@@ -127,11 +126,6 @@ const challenge = (mode: 'ranked' | 'friendly'): void => {
 
 .player-card-pseudo
     overflow-wrap anywhere
-
-.donor-badge
-    height 1em
-    margin-right 0.2em
-    vertical-align -0.1em
 
 .player-card-footer
     border-top 1px solid var(--bs-border-color-translucent)
