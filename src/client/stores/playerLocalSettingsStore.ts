@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { ref, watch, watchEffect } from 'vue';
 import { Expose, instanceToPlain, plainToInstance } from '../../shared/app/class-transformer-custom.js';
-import { OrientationMode } from '@playhex/pixi-board';
+import { type ForcedRenderer, OrientationMode, setForcedRenderer } from '@playhex/pixi-board';
 
 const LOCAL_SETTINGS_KEY = 'hex-local-settings';
 
@@ -90,6 +90,14 @@ export class LocalSettings
      */
     @Expose()
     hexplorerHelpDismissed?: boolean;
+
+    /**
+     * Board renderer forced from rescue page, when board does not render with default one.
+     *
+     * undefined lets pixi choose (webgl first).
+     */
+    @Expose()
+    forcedRenderer?: ForcedRenderer;
 }
 
 const loadLocalSettings = (): LocalSettings => {
@@ -169,6 +177,8 @@ const usePlayerLocalSettingsStore = defineStore('playerLocalSettingsStore', () =
             : 'light'
         ;
     };
+
+    watchEffect(() => setForcedRenderer(localSettings.value.forcedRenderer ?? null));
 
     watchEffect(() => {
         localStorage?.setItem('selectedTheme', localSettings.value.selectedTheme);

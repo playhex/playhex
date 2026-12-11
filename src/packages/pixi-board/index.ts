@@ -45,4 +45,5 @@ export { SimulatePlayingGameFacade } from './facades/SimulatePlayingGameFacade.j
 
 // Utils
 export { ResizeObserverDebounced } from './resize-observer-debounced/ResizeObserverDebounced.js';
-export { getGpuRenderer } from './gpuQuirks.js';
+export { getGpuRenderer, getForcedRenderer, setForcedRenderer } from './gpuQuirks.js';
+export type { ForcedRenderer } from './gpuQuirks.js';

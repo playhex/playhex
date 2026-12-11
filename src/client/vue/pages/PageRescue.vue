@@ -3,7 +3,7 @@ import { onBeforeMount, onUnmounted, reactive, ref, Ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useSeoMeta } from '@unhead/vue';
 import { useServerVersionChecker } from '../composables/useServerVersionChecker.js';
-import { GameView, getGpuRenderer, loadTheme, resolveTheme, themeNeedsLoading } from '@playhex/pixi-board';
+import { type ForcedRenderer, GameView, getGpuRenderer, loadTheme, resolveTheme, themeNeedsLoading } from '@playhex/pixi-board';
 import { PlayingGameFacade } from '@playhex/pixi-board';
 import AppGameView from '../components/AppGameView.vue';
 import { PlayerSettingsFacade } from '../../services/board-view-facades/PlayerSettingsFacade.js';
@@ -33,6 +33,7 @@ const {
  */
 const { playerSettings } = storeToRefs(usePlayerSettingsStore());
 const { displayedTheme } = usePlayerLocalSettingsStore();
+const { localSettings } = storeToRefs(usePlayerLocalSettingsStore());
 
 const userAgent = navigator.userAgent;
 const gpuRenderer = getGpuRenderer();
@@ -47,12 +48,26 @@ const pixiRenderer = ref<null | string>(null);
  */
 const themeAssetsStatus = ref<null | string>(null);
 
+const reloading = ref(false);
+
+/*
+ * Force board renderer, when board does not render with default one
+ */
+const forcedRenderer = ref<'auto' | ForcedRenderer>(localSettings.value.forcedRenderer ?? 'auto');
+
+const applyForcedRenderer = (): void => {
+    localSettings.value.forcedRenderer = forcedRenderer.value === 'auto' ? undefined : forcedRenderer.value;
+
+    // Boards already mounted keep their renderer, reload to apply everywhere
+    reloading.value = true;
+    setTimeout(() => window.location.reload(), 500);
+};
+
 /*
  * Empty all service worker cached resources
  */
 const cacheKeysFound = ref<null | number>(null);
 const cacheKeysDeleted = ref<null | number>(null);
-const reloading = ref(false);
 
 void (async () => {
     const cache = await caches.open('cache');
@@ -104,6 +119,7 @@ const getDiagnostic = (): string => [
     `User agent: ${userAgent}`,
     `GPU renderer: ${gpuRenderer ?? 'unknown'}`,
     `Pixi renderer: ${pixiRenderer.value ?? 'not initialized'}`,
+    `Forced renderer: ${localSettings.value.forcedRenderer ?? 'auto'}`,
     `Board theme: ${playerSettings.value?.boardTheme ?? 'default'} (${displayedTheme()})`,
     `Board theme assets: ${themeAssetsStatus.value ?? 'loading…'}`,
     `Device pixel ratio: ${window.devicePixelRatio}`,
@@ -291,6 +307,20 @@ watch(playerSettings, () => {
         <AppGameView :gameView class="board-container" />
 
         <p>You should see a 3x3 board above.</p>
+
+        <h2>Board renderer</h2>
+
+        <p>If the board does not display, try another renderer. Page will reload.</p>
+
+        <div class="mb-4" style="max-width: 20rem">
+            <select v-model="forcedRenderer" class="form-select" :disabled="reloading" @change="applyForcedRenderer()">
+                <option value="auto">Auto (default)</option>
+                <option value="webgl">WebGL</option>
+                <option value="webgpu">WebGPU</option>
+                <option value="canvas">Canvas 2D</option>
+            </select>
+            <small class="text-body-secondary">Currently used: <code>{{ pixiRenderer ?? 'not initialized' }}</code><template v-if="reloading">. Reloading...</template></small>
+        </div>
 
         <h2>Logged errors</h2>
 

@@ -55,3 +55,17 @@ export const isAntialiasSupported = (): boolean => {
 
     return !ANTIALIAS_BLACKLIST.some(pattern => pattern.test(renderer));
 };
+
+export type ForcedRenderer = 'webgl' | 'webgpu' | 'canvas';
+
+/**
+ * Renderer to try first, null for pixi default. Falls back to others if not supported.
+ * Set before mounting GameViews, i.e from rescue page when board does not render.
+ */
+let forcedRenderer: null | ForcedRenderer = null;
+
+export const setForcedRenderer = (renderer: null | ForcedRenderer): void => {
+    forcedRenderer = renderer;
+};
+
+export const getForcedRenderer = (): null | ForcedRenderer => forcedRenderer;
