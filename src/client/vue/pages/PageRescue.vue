@@ -15,6 +15,7 @@ import { ClientErrorReport } from '../../../shared/app/models/index.js';
 import { errorToString } from '../../../shared/app/utils.js';
 
 useSeoMeta({
+    title: 'Rescue page',
     robots: 'noindex',
 });
 
