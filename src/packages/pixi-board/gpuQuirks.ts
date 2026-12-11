@@ -1,3 +1,62 @@
+/*
+ * Workarounds for GPUs or browsers on which pixi does not render correctly.
+ */
+
+/**
+ * Runs compute() on first call only, then returns the same result.
+ */
+const once = <T>(compute: () => T): () => T => {
+    let done = false;
+    let result: T;
+
+    return () => {
+        if (!done) {
+            result = compute();
+            done = true;
+        }
+
+        return result;
+    };
+};
+
+/*
+ * GPU name
+ */
+
+/**
+ * Unmasked GPU renderer, i.e "Adreno (TM) 506", or null if not available.
+ */
+export const getGpuRenderer = once((): null | string => {
+    try {
+        const gl = document.createElement('canvas').getContext('webgl');
+
+        if (gl === null) {
+            return null;
+        }
+
+        const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+
+        // Firefox deprecated the extension, but returns unmasked renderer with gl.RENDERER
+        const renderer = debugInfo
+            ? gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)
+            : gl.getParameter(gl.RENDERER)
+        ;
+
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+
+        return String(renderer);
+    } catch (e) {
+        // eslint-disable-next-line no-console
+        console.warn('Could not detect GPU renderer', e);
+
+        return null;
+    }
+});
+
+/*
+ * Antialiasing
+ */
+
 /**
  * GPUs on which antialiasing makes the GPU freeze/crash when resizing canvas.
  * I.e Fairphone 3 (Adreno 506): go on /play-local, go fullscreen
@@ -7,44 +66,6 @@ const ANTIALIAS_BLACKLIST: RegExp[] = [
     /Adreno \(TM\) 506\b/i,
     /Adreno 506\b/i,
 ];
-
-let gpuRenderer: null | string | undefined = undefined;
-
-/**
- * Returns unmasked GPU renderer string, i.e "Adreno (TM) 506",
- * or null if not available.
- * Cached, creates a throwaway WebGL context only once.
- */
-export const getGpuRenderer = (): null | string => {
-    if (gpuRenderer !== undefined) {
-        return gpuRenderer;
-    }
-
-    gpuRenderer = null;
-
-    try {
-        const gl = document.createElement('canvas').getContext('webgl');
-
-        if (gl === null) {
-            return gpuRenderer;
-        }
-
-        const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
-
-        // Firefox deprecated the extension, but returns unmasked renderer with gl.RENDERER
-        gpuRenderer = String(gl.getParameter(debugInfo
-            ? debugInfo.UNMASKED_RENDERER_WEBGL
-            : gl.RENDERER,
-        ));
-
-        gl.getExtension('WEBGL_lose_context')?.loseContext();
-    } catch (e) {
-        // eslint-disable-next-line no-console
-        console.warn('Could not detect GPU renderer', e);
-    }
-
-    return gpuRenderer;
-};
 
 export const isAntialiasSupported = (): boolean => {
     const renderer = getGpuRenderer();
@@ -56,11 +77,14 @@ export const isAntialiasSupported = (): boolean => {
     return !ANTIALIAS_BLACKLIST.some(pattern => pattern.test(renderer));
 };
 
+/*
+ * Renderer: webgl, webgpu or canvas
+ */
+
 export type ForcedRenderer = 'webgl' | 'webgpu' | 'canvas';
 
 /**
- * Renderer to try first, null for pixi default. Falls back to others if not supported.
- * Set before mounting GameViews, i.e from rescue page when board does not render.
+ * Renderer forced by player from rescue page, null to let pixi choose.
  */
 let forcedRenderer: null | ForcedRenderer = null;
 
@@ -68,29 +92,54 @@ export const setForcedRenderer = (renderer: null | ForcedRenderer): void => {
     forcedRenderer = renderer;
 };
 
-export const getForcedRenderer = (): null | ForcedRenderer => forcedRenderer;
-
 /**
- * GPUs on which Chrome does not display WebGL nor canvas 2D, but WebGPU works.
- * I.e Radeon 890M on Linux Wayland, Chrome 159.
+ * Whether a canvas is displayed empty even if we draw on it. WebGPU still works there.
+ * I.e Chrome on Linux with #enable-vulkan flag.
  */
-const WEBGPU_PREFERRED: RegExp[] = [
-    /radeonsi strix/i,
-];
+export const isGpuCanvasBlank = once((): boolean => {
+    try {
+        const ctx = document.createElement('canvas').getContext('2d');
 
-/**
- * Renderer to try first: forced one, else webgpu on known broken GPUs, else pixi default.
- */
-export const getPreferredRenderer = (): undefined | ForcedRenderer => {
+        if (ctx === null) {
+            return false;
+        }
+
+        // Draw a red pixel, then read it back
+        ctx.fillStyle = '#f00';
+        ctx.fillRect(0, 0, 1, 1);
+
+        const alpha = ctx.getImageData(0, 0, 1, 1).data[3];
+
+        return alpha === 0;
+    } catch (e) {
+        // eslint-disable-next-line no-console
+        console.warn('Could not check if GPU canvas is blank', e);
+
+        return false;
+    }
+});
+
+export type PreferredRenderer = {
+    /**
+     * Renderer pixi tries first, then falls back to others if not supported.
+     * undefined to let pixi choose.
+     */
+    renderer?: ForcedRenderer;
+
+    /**
+     * Why this renderer, displayed on rescue page.
+     */
+    reason: string;
+};
+
+export const getPreferredRenderer = (): PreferredRenderer => {
     if (forcedRenderer !== null) {
-        return forcedRenderer;
+        return { renderer: forcedRenderer, reason: 'forced' };
     }
 
-    const renderer = getGpuRenderer();
-
-    if (renderer !== null && WEBGPU_PREFERRED.some(pattern => pattern.test(renderer))) {
-        return 'webgpu';
+    if (isGpuCanvasBlank()) {
+        return { renderer: 'webgpu', reason: 'GPU canvas blank, WebGPU first' };
     }
 
-    return undefined;
+    return { reason: 'default' };
 };

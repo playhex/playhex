@@ -369,7 +369,7 @@ export default class GameView extends TypedEmitter<GameViewEvents>
         await this.pixi.init({
             // Resizing antialiased canvas froze GPU on some mobiles (Adreno 506), i.e when going fullscreen in landscape.
             antialias: isAntialiasSupported(),
-            preference: getPreferredRenderer(),
+            preference: getPreferredRenderer().renderer,
             backgroundAlpha: 0,
             resolution,
             autoDensity: true,

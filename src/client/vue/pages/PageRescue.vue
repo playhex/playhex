@@ -3,7 +3,7 @@ import { onBeforeMount, onUnmounted, reactive, ref, Ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useSeoMeta } from '@unhead/vue';
 import { useServerVersionChecker } from '../composables/useServerVersionChecker.js';
-import { type ForcedRenderer, GameView, getGpuRenderer, loadTheme, resolveTheme, themeNeedsLoading } from '@playhex/pixi-board';
+import { type ForcedRenderer, GameView, getGpuRenderer, getPreferredRenderer, loadTheme, resolveTheme, themeNeedsLoading } from '@playhex/pixi-board';
 import { PlayingGameFacade } from '@playhex/pixi-board';
 import AppGameView from '../components/AppGameView.vue';
 import { PlayerSettingsFacade } from '../../services/board-view-facades/PlayerSettingsFacade.js';
@@ -37,6 +37,7 @@ const { localSettings } = storeToRefs(usePlayerLocalSettingsStore());
 
 const userAgent = navigator.userAgent;
 const gpuRenderer = getGpuRenderer();
+const preferredRenderer = getPreferredRenderer();
 
 /**
  * Pixi renderer used by test board, i.e "webgl", null if board not yet mounted.
@@ -118,8 +119,7 @@ const getDiagnostic = (): string => [
     `Cache keys found: ${cacheKeysFound.value ?? 'unknown'}`,
     `User agent: ${userAgent}`,
     `GPU renderer: ${gpuRenderer ?? 'unknown'}`,
-    `Pixi renderer: ${pixiRenderer.value ?? 'not initialized'}`,
-    `Forced renderer: ${localSettings.value.forcedRenderer ?? 'auto'}`,
+    `Pixi renderer: ${pixiRenderer.value ?? 'not initialized'} (${preferredRenderer.reason})`,
     `Board theme: ${playerSettings.value?.boardTheme ?? 'default'} (${displayedTheme()})`,
     `Board theme assets: ${themeAssetsStatus.value ?? 'loading…'}`,
     `Device pixel ratio: ${window.devicePixelRatio}`,
@@ -295,7 +295,7 @@ watch(playerSettings, () => {
         <ul>
             <li>User agent: <code>{{ userAgent }}</code></li>
             <li>GPU renderer: <code>{{ gpuRenderer ?? 'unknown' }}</code></li>
-            <li>Pixi renderer: <code>{{ pixiRenderer ?? 'not initialized' }}</code></li>
+            <li>Pixi renderer: <code>{{ pixiRenderer ?? 'not initialized' }}</code> ({{ preferredRenderer.reason }})</li>
             <li>Board theme: <code>{{ playerSettings?.boardTheme ?? 'default' }}</code> ({{ displayedTheme() }})</li>
             <li>Board theme assets: {{ themeAssetsStatus ?? 'loading…' }}</li>
         </ul>
@@ -314,12 +314,12 @@ watch(playerSettings, () => {
 
         <div class="mb-4" style="max-width: 20rem">
             <select v-model="forcedRenderer" class="form-select" :disabled="reloading" @change="applyForcedRenderer()">
-                <option value="auto">Auto (default)</option>
+                <option value="auto">Auto</option>
                 <option value="webgl">WebGL</option>
                 <option value="webgpu">WebGPU</option>
                 <option value="canvas">Canvas 2D</option>
             </select>
-            <small class="text-body-secondary">Currently used: <code>{{ pixiRenderer ?? 'not initialized' }}</code><template v-if="reloading">. Reloading...</template></small>
+            <small v-if="reloading" class="text-body-secondary">Reloading...</small>
         </div>
 
         <h2>Logged errors</h2>
