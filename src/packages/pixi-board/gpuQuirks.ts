@@ -69,3 +69,28 @@ export const setForcedRenderer = (renderer: null | ForcedRenderer): void => {
 };
 
 export const getForcedRenderer = (): null | ForcedRenderer => forcedRenderer;
+
+/**
+ * GPUs on which Chrome does not display WebGL nor canvas 2D, but WebGPU works.
+ * I.e Radeon 890M on Linux Wayland, Chrome 159.
+ */
+const WEBGPU_PREFERRED: RegExp[] = [
+    /radeonsi strix/i,
+];
+
+/**
+ * Renderer to try first: forced one, else webgpu on known broken GPUs, else pixi default.
+ */
+export const getPreferredRenderer = (): undefined | ForcedRenderer => {
+    if (forcedRenderer !== null) {
+        return forcedRenderer;
+    }
+
+    const renderer = getGpuRenderer();
+
+    if (renderer !== null && WEBGPU_PREFERRED.some(pattern => pattern.test(renderer))) {
+        return 'webgpu';
+    }
+
+    return undefined;
+};

@@ -14,7 +14,7 @@ import { ResizeObserverDebounced } from './resize-observer-debounced/ResizeObser
 import { CellsMask } from './cells-mask/CellsMask.js';
 import { createCellsMaskGraphics } from './cells-mask/cellsMaskGraphics.js';
 import { computeBoardFit, FitDisc } from './boardFit.js';
-import { getForcedRenderer, isAntialiasSupported } from './gpuQuirks.js';
+import { getPreferredRenderer, isAntialiasSupported } from './gpuQuirks.js';
 
 const { min, max, ceil, PI } = Math;
 const PI_6 = PI / 6;
@@ -369,7 +369,7 @@ export default class GameView extends TypedEmitter<GameViewEvents>
         await this.pixi.init({
             // Resizing antialiased canvas froze GPU on some mobiles (Adreno 506), i.e when going fullscreen in landscape.
             antialias: isAntialiasSupported(),
-            preference: getForcedRenderer() ?? undefined,
+            preference: getPreferredRenderer(),
             backgroundAlpha: 0,
             resolution,
             autoDensity: true,
