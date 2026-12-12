@@ -1141,8 +1141,6 @@
     },
     "notification": {
         "chat_ping": "{{player}} vous a mentionné(e)",
-        "chat_ping_male": "{{player}} vous a mentionné",
-        "chat_ping_female": "{{player}} vous a mentionnée",
         "you_won": "Vous avez gagné la partie !",
         "you_lost": "Vous avez perdu la partie :(",
         "opponent_moderated": "{{player}} a été modéré(e). Désolé pour les messages inappropriés que vous avez reçus."
