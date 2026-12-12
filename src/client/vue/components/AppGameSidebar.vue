@@ -6,6 +6,9 @@ import { storeToRefs } from 'pinia';
 import useAuthStore from '../../stores/authStore.js';
 import usePlayerLocalSettingsStore from '../../stores/playerLocalSettingsStore.js';
 import AppPseudo from './AppPseudo.vue';
+import AppPingPopover from './AppPingPopover.vue';
+import AppPingAutocomplete from './AppPingAutocomplete.vue';
+import { usePingPopover } from '../composables/usePingPopover.js';
 import AppChatNewMessagesLine from './AppChatNewMessagesLine.vue';
 import { ChatMessage, Game, Player } from '../../../shared/app/models/index.js';
 import AppGameAnalyze from './AppGameAnalyze.vue';
@@ -214,7 +217,7 @@ const chatInputPlaceholderKey = computed((): string => chatMessageVisibility.val
     : `chat_message_placeholder_${chatMessageVisibility.value}`,
 );
 const chatMessagesElement = ref<HTMLElement>();
-const chatInputElement = ref<HTMLElement>();
+const chatInputElement = ref<HTMLInputElement>();
 
 const { contentChanged: chatContentChanged } = useStickToBottom(chatMessagesElement);
 
@@ -291,7 +294,13 @@ watch(chatInput, () => {
     chatInputElement.value.focus();
 });
 
-const { coordsClick: chatClick } = useCoordsMarks(gameView);
+const { coordsClick } = useCoordsMarks(gameView);
+const { mySlug, pingPopover, pingClick, pingKeydown, closePingPopover } = usePingPopover();
+
+const chatClick = (e: MouseEvent): void => {
+    pingClick(e);
+    coordsClick(e);
+};
 
 /**
  * Whether to display the "new" line above this message.
@@ -349,7 +358,7 @@ onUnmounted(() => document.removeEventListener('keydown', ctrlSListener));
 const href = shareUrl(window.location.href);
 const { copiedResult, shareLink } = useShareLink(href);
 
-const renderMessage = (str: string): string => renderMessageWithCoords(str, game.value.boardsize);
+const renderMessage = (str: string): string => renderMessageWithCoords(str, game.value.boardsize, { mySlug: mySlug.value });
 
 /*
  * Game analyze
@@ -1004,7 +1013,7 @@ watch(gameUIMode, () => {
                     ><small>{{ $t('exit_focus') }}</small></button>
                 </div>
 
-                <div v-else class="chat-messages" ref="chatMessagesElement" @click="chatClick">
+                <div v-else class="chat-messages" ref="chatMessagesElement" @click="chatClick" @keydown="pingKeydown">
                     <div class="container-fluid">
                         <template v-for="message, key in richChat?.getRichChatMessages()" :key>
                             <AppChatNewMessagesLine v-if="isFirstUnseenChatMessage(message)" />
@@ -1076,6 +1085,7 @@ watch(gameUIMode, () => {
                             :title="$t('chat_attach_to_move_toggle', { n: targetMoveNumber })"
                             @click="toggleAttachToMove()"
                         >↳ {{ $t('move_number', { n: targetMoveNumber }) }}</button>
+                        <AppPingAutocomplete v-model="chatInput" :input="chatInputElement" />
                         <input
                             v-model="chatInput"
                             @keydown="blockEnterOnMobile"
@@ -1147,6 +1157,8 @@ watch(gameUIMode, () => {
         <div class="sidebar-block block-close bg-dark-subtle">
             <button type="button" class="btn btn-link text-body" aria-label="Close" @click="emits('close')">{{ $t('close') }} <IconArrowBarRight /></button>
         </div>
+
+        <AppPingPopover :pingPopover @close="closePingPopover" />
     </div>
 </template>
 

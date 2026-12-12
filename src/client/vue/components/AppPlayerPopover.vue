@@ -10,7 +10,7 @@ import AppPlayerCard from './AppPlayerCard.vue';
 
 const props = defineProps<{
     player: Player;
-    trigger: HTMLButtonElement;
+    trigger: HTMLElement;
     onlineStatus: PlayerOnlineStatus | null;
 }>();
 

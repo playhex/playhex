@@ -494,7 +494,7 @@ export const getPlayer = async (publicId: string): Promise<Player> => {
 };
 
 export const getPlayerBySlug = async (slug: string): Promise<Player> => {
-    const response = await fetch(`/api/players?slug=${slug}`, {
+    const response = await fetch(`/api/players?slug=${encodeURIComponent(slug)}`, {
         method: 'get',
         headers: {
             'Accept': 'application/json',

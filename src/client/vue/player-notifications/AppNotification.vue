@@ -2,6 +2,7 @@
 import { PlayerNotification } from '../../../shared/app/models/index.js';
 import AppNotificationCheat from './notification-types/AppNotificationCheat.vue';
 import AppNotificationChatMessage from './notification-types/AppNotificationChatMessage.vue';
+import AppNotificationChatPing from './notification-types/AppNotificationChatPing.vue';
 import AppNotificationCustom from './notification-types/AppNotificationCustom.vue';
 import AppNotificationFallback from './notification-types/AppNotificationFallback.vue';
 import AppNotificationGameCanceled from './notification-types/AppNotificationGameCanceled.vue';
@@ -22,6 +23,10 @@ defineProps({
     <AppNotificationChatMessage
         v-if="playerNotification.type === 'chatMessage'"
         :playerNotification="(playerNotification as PlayerNotification<'chatMessage'>)"
+    />
+    <AppNotificationChatPing
+        v-else-if="playerNotification.type === 'chatPing'"
+        :playerNotification="(playerNotification as PlayerNotification<'chatPing'>)"
     />
     <AppNotificationGameEnded
         v-else-if="playerNotification.type === 'gameEnded'"

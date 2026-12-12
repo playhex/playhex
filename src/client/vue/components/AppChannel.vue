@@ -7,8 +7,11 @@ import { IconSendFill } from '../icons.js';
 import { useChannel } from '../composables/useChannel.js';
 import { useStickToBottom } from '../composables/useStickToBottom.js';
 import useAuthStore from '../../stores/authStore.js';
-import { sanitizeMessage, makeLinksClickable, blockEnterOnMobile } from '../../../shared/app/chatUtils.js';
+import { sanitizeMessage, makeLinksClickable, makePingsInteractive, blockEnterOnMobile } from '../../../shared/app/chatUtils.js';
 import AppPseudo from './AppPseudo.vue';
+import AppPingPopover from './AppPingPopover.vue';
+import AppPingAutocomplete from './AppPingAutocomplete.vue';
+import { usePingPopover } from '../composables/usePingPopover.js';
 import AppChatNewMessagesLine from './AppChatNewMessagesLine.vue';
 import { apiGetPlayerIsCurrentlyChatRestricted } from '../../apiClient.js';
 
@@ -100,11 +103,16 @@ const formatMessageDate = (date: Date): string => {
     return format(date, 'dd/MM/yyyy, H:mm');
 };
 
+const { mySlug, pingPopover, pingClick, pingKeydown, closePingPopover } = usePingPopover();
+
 const renderMessage = (content: string): string => {
     let str = sanitizeMessage(content);
     str = makeLinksClickable(str);
+    str = makePingsInteractive(str, mySlug.value);
     return str;
 };
+
+const chatInputElement = ref<HTMLInputElement>();
 
 const { scrollToBottom, contentChanged } = useStickToBottom(messagesElement);
 
@@ -163,7 +171,7 @@ const sendMessage = async () => {
             <template v-else>#{{ channelNames[0] }}</template>
         </div>
 
-        <div class="card-body channel-messages" ref="messagesElement">
+        <div class="card-body channel-messages" ref="messagesElement" @click="pingClick" @keydown="pingKeydown">
             <div v-if="hasOlderMessages" class="text-center">
                 <button
                     type="button"
@@ -189,7 +197,9 @@ const sendMessage = async () => {
 
         <div class="card-footer p-0">
             <form @submit.prevent="sendMessage" class="input-group">
+                <AppPingAutocomplete v-model="chatInput" :input="chatInputElement" />
                 <input
+                    ref="chatInputElement"
                     :value="chatInput"
                     @input="chatInput = ($event.target as HTMLInputElement).value"
                     @keydown="blockEnterOnMobile"
@@ -210,6 +220,8 @@ const sendMessage = async () => {
                 ><IconSendFill /></button>
             </form>
         </div>
+
+        <AppPingPopover :pingPopover @close="closePingPopover" />
     </div>
 </template>
 

@@ -7,6 +7,7 @@ import { Channel, ChannelChatMessage } from '../../../shared/app/models/index.js
 import { instanceToInstance } from '../../../shared/app/class-transformer-custom.js';
 import { validateOrReject } from 'class-validator';
 import logger from '../../services/logger.js';
+import { notifier } from '../../services/notifications/notifier.js';
 import ChannelChatMessageRepository from '../../repositories/ChannelChatMessageRepository.js';
 import { ChannelNotFoundError, ChannelsService } from '../../services/ChannelsService.js';
 import PlayerModerationActionRepository from '../../repositories/PlayerModerationActionRepository.js';
@@ -116,6 +117,8 @@ export default class ChannelWebsocketController implements WebsocketControllerIn
             await this.channelChatMessageRepository.save(message);
 
             await this.autoModerationService.moderateChatMessage(player, content, message.publicId);
+
+            notifier.emit('channelChatMessage', channel, message);
         });
     }
 

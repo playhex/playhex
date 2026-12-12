@@ -11,11 +11,13 @@ import OnlinePlayersService from '../../../services/OnlinePlayersService.js';
 import { PlayerNotificationsService } from '../../../services/PlayerNotificationsService.js';
 import GameRepository from '../../../repositories/GameRepository.js';
 import GameChatNotificationService from '../../../services/GameChatNotificationService.js';
+import ChatPingService from '../../../services/ChatPingService.js';
 
 const onlinePlayerService = Container.get(OnlinePlayersService);
 const playerNotificationService = Container.get(PlayerNotificationsService);
 const gamePersister = Container.get(GameRepository);
 const gameChatNotificationService = Container.get(GameChatNotificationService);
+const chatPingService = Container.get(ChatPingService);
 
 /*
  * Adds notifications in the player header, in the UI.
@@ -54,12 +56,32 @@ notifier.on('chatMessage', async (game, chatMessage) => {
         return;
     }
 
+    const pingedPlayers = await chatPingService.getPingedPlayers(chatMessage.content, chatMessage.player);
+
+    for (const player of pingedPlayers) {
+        await playerNotificationService.addNotification(createPlayerNotification(
+            'chatPing',
+            {
+                player: pseudoString(chatMessage.player),
+                text: truncateText(chatMessage.content),
+            },
+            player,
+            game,
+            chatMessage.createdAt,
+        ));
+    }
+
     const recipients = await gameChatNotificationService.getChatNotificationRecipients(game);
 
     for (const player of recipients) {
 
         // Do not notify chat message sender
         if (player.publicId === chatMessage.player.publicId) {
+            continue;
+        }
+
+        // Already notified by ping
+        if (pingedPlayers.some(pinged => pinged.publicId === player.publicId)) {
             continue;
         }
 
@@ -90,6 +112,32 @@ notifier.on('chatMessage', async (game, chatMessage) => {
         );
 
         await playerNotificationService.addNotification(playerNotification);
+    }
+});
+
+/**
+ * Tells player they have been pinged ("@Nickname") in a channel chat (lobby, tournament...).
+ * Always notified, even when active.
+ */
+notifier.on('channelChatMessage', async (channel, chatMessage) => {
+    if (chatMessage.player === null || chatMessage.deletedByModeration) {
+        return;
+    }
+
+    const pingedPlayers = await chatPingService.getPingedPlayers(chatMessage.content, chatMessage.player);
+
+    for (const player of pingedPlayers) {
+        await playerNotificationService.addNotification(createPlayerNotification(
+            'chatPing',
+            {
+                player: pseudoString(chatMessage.player),
+                text: truncateText(chatMessage.content),
+                channel: channel.name,
+            },
+            player,
+            null,
+            chatMessage.createdAt,
+        ));
     }
 });
 

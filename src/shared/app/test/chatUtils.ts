@@ -1,6 +1,6 @@
 import assert from 'assert';
 import { describe, it } from 'mocha';
-import { getChatMessageSortDate, ignoreInvalidChatMessageMoveNumber, insertChatMessage, makeLinksClickable, makesCoordsInteractive, relCoordsTranslate, sanitizeMessage, shortenHexwikiLink } from '../chatUtils.js';
+import { extractPingSlugs, getChatMessageSortDate, ignoreInvalidChatMessageMoveNumber, insertChatMessage, makeLinksClickable, makePingsInteractive, makesCoordsInteractive, pingText, relCoordsTranslate, sanitizeMessage, shortenHexwikiLink } from '../chatUtils.js';
 import { ChatMessage } from '../models/index.js';
 
 describe('chatMessageUtils', () => {
@@ -100,6 +100,63 @@ describe('chatMessageUtils', () => {
                 makesCoordsInteractive(`x32`, 41),
                 `<span class="coords">x32</span>`,
                 `should match "x32" in 41x41`,
+            );
+        });
+    });
+
+    describe('extractPingSlugs', () => {
+        it('extracts pinged slugs, unique', () => {
+            assert.deepStrictEqual(extractPingSlugs('@Alcalyn hi'), ['alcalyn']);
+            assert.deepStrictEqual(extractPingSlugs('hi @Alcalyn, and @foo_bar!'), ['alcalyn', 'foo-bar']);
+            assert.deepStrictEqual(extractPingSlugs('@alcalyn @Alcalyn (@ALCALYN)'), ['alcalyn']);
+            assert.deepStrictEqual(extractPingSlugs('@Éloïse'), ['eloise']);
+        });
+
+        it('ignores emails, urls and lone @', () => {
+            assert.deepStrictEqual(extractPingSlugs('mail me at a@b.com'), []);
+            assert.deepStrictEqual(extractPingSlugs('see https://x.com/@someone'), []);
+            assert.deepStrictEqual(extractPingSlugs('@ @! @@'), []);
+        });
+
+        it('limits number of pings', () => {
+            assert.strictEqual(extractPingSlugs('@a @b @c @d @e @f @g').length, 5);
+        });
+    });
+
+    describe('pingText', () => {
+        it('replaces spaces so that ping matches player slug', () => {
+            assert.strictEqual(pingText('Alcalyn'), '@Alcalyn');
+            assert.strictEqual(pingText('Foo Bar'), '@Foo_Bar');
+            assert.deepStrictEqual(extractPingSlugs(pingText('Foo Bar')), ['foo-bar']);
+        });
+    });
+
+    describe('makePingsInteractive', () => {
+        it('wraps pings, without trailing punctuation', () => {
+            assert.strictEqual(
+                makePingsInteractive('hi @Alcalyn, gg'),
+                'hi <span class="chat-ping fw-bold" role="button" tabindex="0" data-slug="alcalyn">@Alcalyn</span>, gg',
+            );
+        });
+
+        it('highlights pings to me', () => {
+            assert.strictEqual(
+                makePingsInteractive('@alcalyn @other', 'alcalyn'),
+                '<span class="chat-ping fw-bold text-info" role="button" tabindex="0" data-slug="alcalyn">@alcalyn</span> <span class="chat-ping fw-bold" role="button" tabindex="0" data-slug="other">@other</span>',
+            );
+        });
+
+        it('does not match inside links or emails', () => {
+            const link = makeLinksClickable('https://x.com/@someone');
+
+            assert.strictEqual(makePingsInteractive(link), link);
+            assert.strictEqual(makePingsInteractive('a@b.com'), 'a@b.com');
+        });
+
+        it('is not matched as coords afterwards', () => {
+            assert.strictEqual(
+                makesCoordsInteractive(makePingsInteractive('@a1 play b2'), 11),
+                '<span class="chat-ping fw-bold" role="button" tabindex="0" data-slug="a1">@a1</span> play <span class="coords">b2</span>',
             );
         });
     });

@@ -4,7 +4,7 @@ import { v4 as uuidv4, validate as isUuid } from 'uuid';
 import { hashPassword, checkPassword, InvalidPasswordError } from '../services/security/authentication.js';
 import logger from '../services/logger.js';
 import { checkPseudo, pseudoSlug, validatePseudo } from '../../shared/app/pseudoUtils.js';
-import { EntityManager, IsNull, Not, QueryFailedError, Repository } from 'typeorm';
+import { EntityManager, In, IsNull, Not, QueryFailedError, Repository } from 'typeorm';
 import { isDuplicateError } from './typeormUtils.js';
 import SearchPlayersParameters from '../../shared/app/SearchPlayersParameters.js';
 import { instanceToPlain } from '../../shared/app/class-transformer-custom.js';
@@ -79,6 +79,17 @@ export default class PlayerRepository
         }));
     }
 
+    async getPlayersBySlugs(slugs: string[]): Promise<Player[]>
+    {
+        if (slugs.length === 0) {
+            return [];
+        }
+
+        const players = await this.playerRepository.findBy({ slug: In(slugs) });
+
+        return players.map(player => this.playerIdentityMap.resolve(player));
+    }
+
     async getAIPlayerBySlug(slug: string): Promise<null | Player>
     {
         return this.resolveInstance(await this.playerRepository.findOneBy({
@@ -109,6 +120,16 @@ export default class PlayerRepository
         const queryBuilder = this.playerRepository.createQueryBuilder('player')
             .take(Math.min(params.limit ?? 10, 10))
         ;
+
+        if (undefined !== params.slugLike) {
+            const slug = pseudoSlug(params.slugLike);
+
+            // Slugs only contain letters, digits and "-", no need to escape like wildcards
+            queryBuilder
+                .andWhere('player.slug like :slugLike')
+                .setParameter('slugLike', slug + '%')
+            ;
+        }
 
         if (undefined !== params.nicknameLike) {
             queryBuilder

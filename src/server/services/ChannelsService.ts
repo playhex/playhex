@@ -6,7 +6,7 @@ import { languagesCodesISO6391 } from '../../shared/app/codes.js';
 import TournamentStore from '../store/TournamentStore.js';
 import LadderRepository from '../ladder/LadderRepository.js';
 import HexplorerLiveService from '../hexplorer-live/HexplorerLiveService.js';
-import { CHANNEL_LAST_MESSAGES_COUNT, CHANNEL_OLDER_MESSAGES_PAGE_SIZE } from '../../shared/app/channelUtils.js';
+import { CHANNEL_LAST_MESSAGES_COUNT, CHANNEL_OLDER_MESSAGES_PAGE_SIZE, LOBBY_CHANNEL_PATTERN } from '../../shared/app/channelUtils.js';
 import { hexplorerLiveChannelSessionId } from '../../shared/app/hexplorerLive.js';
 
 export class ChannelNotFoundError extends Error {}
@@ -102,7 +102,7 @@ export class ChannelsService
     private async allowedToAutoCreateChannel(channelName: string): Promise<boolean>
     {
         // Allow "lobby-en", "lobby-.." as soon as language code is valid
-        const lobbyByLanguage = channelName.match(/^lobby-([a-z]{2})$/);
+        const lobbyByLanguage = channelName.match(LOBBY_CHANNEL_PATTERN);
 
         if (lobbyByLanguage) {
             return languagesCodesISO6391.has(lobbyByLanguage[1]);

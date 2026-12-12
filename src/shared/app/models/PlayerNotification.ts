@@ -22,6 +22,26 @@ type PlayerNotificationTypes = {
     };
 
     /**
+     * A player pinged me ("@MyNickname") in a game chat, or in a channel chat
+     */
+    chatPing: {
+        /**
+         * Nickname of player who pinged me
+         */
+        player: string;
+
+        /**
+         * Preview of chat message (truncated if too long)
+         */
+        text: string;
+
+        /**
+         * Channel name if pinged in a channel, undefined if pinged in a game chat (notification game is set)
+         */
+        channel?: string;
+    };
+
+    /**
      * One of my games has ended
      */
     gameEnded: {

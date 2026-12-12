@@ -1,6 +1,7 @@
 import { colToLetter, Move, parseMove } from '@playhex/move-notation';
 import { Game, Player, ChatMessage } from './models/index.js';
 import { shortenHexworldLink } from './hexworld.js';
+import { pseudoSlug } from './pseudoUtils.js';
 
 export const canPlayerChatInGame = (player: null | Player, game: Game): true | string => {
     if (player === null) {
@@ -238,8 +239,8 @@ export const relCoordsTranslate = (str: string, boardsize: number): string => {
  * but not inside links, urls, or already interactive spans.
  * Pattern must not contain capturing groups, replacer receives the whole match.
  */
-export const replaceOutsideLinks = (str: string, pattern: RegExp, replacer: (match: string) => string): string => {
-    const regex = new RegExp(`(<a\\s.*?<\\/a>|<span\\s.*?<\\/span>|https?:\\/\\/\\S+)|${pattern.source}`, 'gi');
+export const replaceOutsideLinks = (str: string, pattern: RegExp, replacer: (match: string) => string, flags = 'gi'): string => {
+    const regex = new RegExp(`(<a\\s.*?<\\/a>|<span\\s.*?<\\/span>|https?:\\/\\/\\S+)|${pattern.source}`, flags);
 
     return str.replace(regex, (match, skipped?: string) => skipped ?? replacer(match));
 };
@@ -274,6 +275,72 @@ export const makesCoordsInteractive = (str: string, boardsize: number): string =
 
         return '<span class="coords">' + move + '</span>';
     });
+};
+
+/**
+ * Ping like "@Alcalyn", at start or after a space, ends with a letter or digit to exclude trailing punctuation.
+ * Players are resolved by slug, so "@Foo_Bar" pings "Foo Bar".
+ */
+const PING_START = String.raw`(?<![^\s(])@`;
+const PING_CHAR = String.raw`[^\s@<>&]`;
+const PING_PATTERN = new RegExp(`${PING_START}${PING_CHAR}*[\\p{L}\\p{N}]`, 'u');
+const TYPED_PING_PATTERN = new RegExp(`${PING_START}(${PING_CHAR}+)$`, 'u');
+
+/**
+ * Ping being typed at the end of text before caret, i.e "hi @Alca" => { start: 3, nickname: 'Alca' }.
+ */
+export const typedPing = (beforeCaret: string): null | { start: number, nickname: string } => {
+    const match = beforeCaret.match(TYPED_PING_PATTERN);
+
+    return match ? { start: beforeCaret.length - match[0].length, nickname: match[1] } : null;
+};
+
+const MAX_PINGS_PER_MESSAGE = 5;
+
+/**
+ * Slugs of players pinged in a raw chat message, unique, limited to MAX_PINGS_PER_MESSAGE.
+ */
+export const extractPingSlugs = (content: string): string[] => {
+    const slugs = new Set<string>();
+
+    for (const [ping] of content.matchAll(new RegExp(PING_PATTERN.source, 'gu'))) {
+        const slug = pseudoSlug(ping.slice(1));
+
+        if (slug !== '') {
+            slugs.add(slug);
+        }
+
+        if (slugs.size >= MAX_PINGS_PER_MESSAGE) {
+            break;
+        }
+    }
+
+    return [...slugs];
+};
+
+/**
+ * Text to insert in chat to ping a player, i.e "@Foo_Bar" for "Foo Bar".
+ */
+export const pingText = (pseudo: string): string => '@' + pseudo.replace(/\s+/g, '_');
+
+/**
+ * Wrap pings in a sanitized message into <span class="chat-ping">, to make them bold and clickable.
+ * Must be called before makesCoordsInteractive() so that "@a1" is not matched as coords.
+ *
+ * @param mySlug Slug of logged in player, to highlight pings to me
+ */
+export const makePingsInteractive = (str: string, mySlug: null | string = null): string => {
+    return replaceOutsideLinks(str, PING_PATTERN, ping => {
+        const slug = pseudoSlug(ping.slice(1));
+
+        if (slug === '') {
+            return ping;
+        }
+
+        const classes = slug === mySlug ? 'chat-ping fw-bold text-info' : 'chat-ping fw-bold';
+
+        return `<span class="${classes}" role="button" tabindex="0" data-slug="${slug}">${ping}</span>`;
+    }, 'giu');
 };
 
 export const formatMessagePostedHour = (date: Date): string => `${date.getHours()}:${date.getMinutes().toString().padStart(2, '0')}`;

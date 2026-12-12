@@ -81,6 +81,16 @@ const challengeSameTargetLimiter = new RateLimiterMemory({
 });
 
 /**
+ * Prevent a player from repeatedly pinging the same player ("@Nickname") in chat.
+ * When reached, message is still posted, but without ping notification.
+ */
+const pingSameTargetLimiter = new RateLimiterMemory({
+    keyPrefix: 'rate_limiter.ping_same_target',
+    points: 2,
+    duration: 60,
+});
+
+/**
  * Limit brute-force of admin/moderator api key by ip.
  */
 const failedApiKeyLimiter = new RateLimiterMemory({
@@ -333,6 +343,10 @@ export const rateLimiterConsumeChallengePlayer = async (playerPublicId: string) 
 
 export const rateLimiterConsumeChallengeSameTarget = async (playerPublicId: string, targetPublicId: string) => {
     await consume(challengeSameTargetLimiter, `${playerPublicId}:${targetPublicId}`);
+};
+
+export const rateLimiterConsumePingSameTarget = async (playerPublicId: string, targetPublicId: string) => {
+    await consume(pingSameTargetLimiter, `${playerPublicId}:${targetPublicId}`);
 };
 
 export const rateLimiterConsumeFailedApiKey = async (ip: string | undefined) => {

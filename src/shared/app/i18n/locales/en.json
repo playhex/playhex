@@ -1202,6 +1202,7 @@
     "open_challenge": "Open challenge",
     "notifications_misc": "Other notifications",
     "notification": {
+        "chat_ping": "{{player}} mentioned you",
         "you_won": "You have won the game!",
         "you_lost": "You have lost the game :(",
         "opponent_moderated": "{{player}} has been moderated. Sorry for the inappropriate messages you received."

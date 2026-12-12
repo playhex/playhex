@@ -1186,6 +1186,9 @@
         "ziggurat_defense_2": "Bleu entre en première ligne : Rouge répond par un pont, et la nouvelle pierre est connectée au bord."
     },
     "notification": {
+        "chat_ping": "{{player}} vous a mentionné(e)",
+        "chat_ping_male": "{{player}} vous a mentionné",
+        "chat_ping_female": "{{player}} vous a mentionnée",
         "you_won": "Vous avez gagné la partie !",
         "you_lost": "Vous avez perdu la partie :(",
         "opponent_moderated": "{{player}} a été modéré(e). Désolé pour les messages inappropriés que vous avez reçus.",

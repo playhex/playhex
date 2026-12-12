@@ -1,5 +1,5 @@
 import { TypedEmitter } from 'tiny-typed-emitter';
-import { ChatMessage, Game, LadderChallenge, Player, PlayerCheat, PlayerModerationAction, Tournament } from '../../../shared/app/models/index.js';
+import { Channel, ChannelChatMessage, ChatMessage, Game, LadderChallenge, Player, PlayerCheat, PlayerModerationAction, Tournament } from '../../../shared/app/models/index.js';
 import { TimestampedMove } from '../../../shared/game-engine/Types.js';
 
 type NotifiableEvents = {
@@ -35,6 +35,11 @@ type NotifiableEvents = {
      * Chat message received on a game.
      */
     chatMessage: (game: Game, chatMessage: ChatMessage) => void;
+
+    /**
+     * Chat message posted in a channel, once persisted and auto-moderated.
+     */
+    channelChatMessage: (channel: Channel, chatMessage: ChannelChatMessage) => void;
 
     /**
      * When a player has few seconds left to play.

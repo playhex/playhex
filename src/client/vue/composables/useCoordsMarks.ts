@@ -1,17 +1,24 @@
 import { MaybeRefOrGetter, onUnmounted, toValue } from 'vue';
 import { GameView, TriangleMark } from '@playhex/pixi-board';
 import { parseMove, validateMove } from '@playhex/move-notation';
-import { makeLinksClickable, makesCoordsInteractive, relCoordsTranslate, sanitizeMessage } from '../../../shared/app/chatUtils.js';
+import { makeLinksClickable, makePingsInteractive, makesCoordsInteractive, relCoordsTranslate, sanitizeMessage } from '../../../shared/app/chatUtils.js';
 
 const COORDS_MARKS_GROUP = 'coords-show';
 
 /**
  * Render a message (chat, puzzle message...) as html,
- * with clickable links and interactive coords.
+ * with clickable links and interactive coords, and pings if enabled (see usePingPopover()).
+ *
+ * @param pings Enables pings, mySlug is used to highlight pings to me
  */
-export const renderMessageWithCoords = (str: string, boardsize: number): string => {
+export const renderMessageWithCoords = (str: string, boardsize: number, pings?: { mySlug: null | string }): string => {
     str = sanitizeMessage(str);
     str = makeLinksClickable(str);
+
+    if (pings) {
+        str = makePingsInteractive(str, pings.mySlug);
+    }
+
     str = relCoordsTranslate(str, boardsize);
     str = makesCoordsInteractive(str, boardsize);
 

@@ -11,13 +11,16 @@ import useAuthStore from '../../../stores/authStore.js';
 import { apiGetPlayerIsCurrentlyChatRestricted } from '../../../apiClient.js';
 import type { GameView } from '@playhex/pixi-board';
 import type { Move } from '@playhex/move-notation';
-import { blockEnterOnMobile, formatMessagePostedHour, makeLinksClickable, makesCoordsInteractive, relCoordsTranslate, sanitizeMessage } from '../../../../shared/app/chatUtils.js';
+import { blockEnterOnMobile, formatMessagePostedHour, makeLinksClickable, makePingsInteractive, makesCoordsInteractive, relCoordsTranslate, sanitizeMessage } from '../../../../shared/app/chatUtils.js';
 import { useCoordsMarks } from '../../composables/useCoordsMarks.js';
 import { hexplorerLiveChannelName } from '../../../../shared/app/hexplorerLive.js';
 import { useChatInputStore } from '../../../stores/chatInputStore.js';
 import { hexplorerKey } from '../composables/useHexplorer.js';
 import { makeNodeMentionsInteractive, resolveNodeMention } from '../nodeMention.js';
 import AppPseudo from '../../components/AppPseudo.vue';
+import AppPingPopover from '../../components/AppPingPopover.vue';
+import AppPingAutocomplete from '../../components/AppPingAutocomplete.vue';
+import { usePingPopover } from '../../composables/usePingPopover.js';
 import AppChatNewMessagesLine from '../../components/AppChatNewMessagesLine.vue';
 import { IconChatDots, IconSendFill } from '../../icons.js';
 
@@ -67,6 +70,8 @@ watch(messages, () => contentChanged(), { deep: true });
 
 const { tree, currentNodeId, readonly, userGoToNode, highlightNode, gameView, state } = inject(hexplorerKey)!;
 
+const { mySlug, pingPopover, pingClick, pingKeydown, closePingPopover } = usePingPopover();
+
 /**
  * Like game chat (see renderMessageWithCoords()), plus node mentions ("12.e5"),
  * made interactive before coords so that "e5" is not matched inside them.
@@ -76,6 +81,7 @@ const renderMessage = (content: string): string => {
     let str = sanitizeMessage(content);
 
     str = makeLinksClickable(str);
+    str = makePingsInteractive(str, mySlug.value);
     str = relCoordsTranslate(str, boardsize);
     str = makeNodeMentionsInteractive(str);
     str = makesCoordsInteractive(str, boardsize);
@@ -105,10 +111,13 @@ watch(gameView, (current: GameView, previous?: GameView) => {
 onBeforeUnmount(() => gameView.value?.off('hexClickedSecondary', pasteCoords));
 
 /**
+ * Click on a ping: show player popover.
  * Click on coords: show them on board.
  * Click on a node mention ("12.e5"): select this node, or only show it in tree when I cannot navigate.
  */
 const messagesClick = (e: MouseEvent): void => {
+    pingClick(e);
+
     const { target } = e;
 
     if (!(target instanceof HTMLElement)) {
@@ -152,7 +161,7 @@ const sendChat = async (): Promise<void> => {
 
 <template>
     <div class="hexplorer-live-chat bg-body">
-        <div class="chat-messages" ref="messagesElement" @click="messagesClick">
+        <div class="chat-messages" ref="messagesElement" @click="messagesClick" @keydown="pingKeydown">
             <div class="container-fluid">
                 <div v-if="hasOlderMessages" class="text-center">
                     <button
@@ -183,6 +192,7 @@ const sendChat = async (): Promise<void> => {
 
         <form class="chat-input" @submit.prevent="sendChat">
             <div class="input-group">
+                <AppPingAutocomplete v-model="chatInput" :input="chatInputElement" />
                 <input
                     v-model="chatInput"
                     ref="chatInputElement"
@@ -202,6 +212,8 @@ const sendChat = async (): Promise<void> => {
                 ><IconSendFill /> <span class="d-none d-md-inline">{{ $t('send_chat_message') }}</span></button>
             </div>
         </form>
+
+        <AppPingPopover :pingPopover @close="closePingPopover" />
     </div>
 </template>
 

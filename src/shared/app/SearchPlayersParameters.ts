@@ -6,6 +6,14 @@ export default class SearchPlayersParameters
     @IsOptional()
     nicknameLike?: string;
 
+    /**
+     * Slugified before searching, so case, accents and separators are ignored:
+     * "foo_b" finds "Foo Bar".
+     */
+    @IsString()
+    @IsOptional()
+    slugLike?: string;
+
     @IsBoolean()
     @IsOptional()
     isGuest?: boolean;
