@@ -11,6 +11,11 @@ export const gameStates: GameState[] = [
 
 export type GameStates = typeof gameStates[number];
 
+/**
+ * Large pages make large sql offsets, slow to scan.
+ */
+export const MAX_SEARCH_GAMES_PAGE = 1000;
+
 export const opponentTypes = [
     'player',
     'ai',
@@ -177,6 +182,7 @@ export default class SearchGamesParameters
     @IsNumber()
     @IsOptional()
     @Min(0)
+    @Max(MAX_SEARCH_GAMES_PAGE)
     paginationPage?: number;
 }
 
