@@ -6,13 +6,31 @@ import { OAuthClient, OAuthPayload } from '../../shared/app/models/index.js';
 const getPayloadRepository = (): Repository<OAuthPayload> => Container.get<Repository<OAuthPayload>>('Repository<OAuthPayload>');
 const getClientRepository = (): Repository<OAuthClient> => Container.get<Repository<OAuthClient>>('Repository<OAuthClient>');
 
+const LOOPBACK_HOSTNAMES = ['localhost', '127.0.0.1', '[::1]'];
+
+const isHttpRedirectUri = (uri: string): boolean => URL.parse(uri)?.protocol === 'http:';
+
+const isLoopbackRedirectUri = (uri: string): boolean => {
+    const url = URL.parse(uri);
+
+    return url?.protocol === 'http:' && LOOPBACK_HOSTNAMES.includes(url.hostname);
+};
+
 /**
  * Converts an OAuthClient row to oidc-provider client metadata.
  */
 export const oauthClientToMetadata = (client: OAuthClient): ClientMetadata => {
     const canUseAuthorizationCode = client.grantTypes.includes('authorization_code');
 
+    // Native apps (CLI, MCP clients...) listen on a random loopback port: oidc-provider then ignores the port (RFC 8252).
+    // oidc-provider rejects native clients having a non-loopback http redirect uri.
+    const isNative = client.clientSecret === null
+        && client.redirectUris.some(isLoopbackRedirectUri)
+        && client.redirectUris.filter(isHttpRedirectUri).every(isLoopbackRedirectUri)
+    ;
+
     return {
+        application_type: isNative ? 'native' : 'web',
         client_id: client.clientId,
         client_secret: client.clientSecret ?? undefined,
         token_endpoint_auth_method: client.clientSecret === null ? 'none' : 'client_secret_basic',

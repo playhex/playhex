@@ -41,6 +41,7 @@
     "@flystorage/local-fs": "^1.2.0",
     "@influxdata/influxdb3-client": "^2.4.0",
     "@inquirer/prompts": "^8.8.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@overlastic/vue": "^0.9.0",
     "@playhex/conditional-moves": "workspace:*",
     "@playhex/move-notation": "workspace:*",
@@ -122,7 +123,8 @@
     "vue-router": "^5.4.0",
     "web-push": "^3.6.7",
     "winston": "^3.19.0",
-    "winston-transport": "^4.9.0"
+    "winston-transport": "^4.9.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@commander-js/extra-typings": "^15.0.0",

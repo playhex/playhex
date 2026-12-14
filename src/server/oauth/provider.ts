@@ -5,6 +5,7 @@ import { TypeOrmOidcAdapter } from './TypeOrmOidcAdapter.js';
 import PlayerRepository from '../repositories/PlayerRepository.js';
 import { renderError, successSource, userCodeConfirmSource, userCodeInputSource } from './oauthPages.js';
 import logger from '../services/logger.js';
+import { getBaseUrl } from '../services/baseUrl.js';
 import { OAUTH_SCOPES } from '../../shared/app/oauth.js';
 
 /**
@@ -70,7 +71,7 @@ const createInteractionPolicy = () => {
 };
 
 const createProvider = (): Provider => {
-    const issuer = (process.env.BASE_URL ?? 'http://localhost:3000') + OIDC_PATH_PREFIX;
+    const issuer = getBaseUrl() + OIDC_PATH_PREFIX;
 
     const configuration: Configuration = {
         adapter: TypeOrmOidcAdapter,
@@ -123,6 +124,8 @@ const createProvider = (): Provider => {
             introspection: { enabled: true },
             userinfo: { enabled: true },
             rpInitiatedLogout: { enabled: false },
+            // MCP clients send resource=BASE_URL/mcp, ignore it: tokens are regular api tokens
+            resourceIndicators: { enabled: false },
         },
 
         // Authorization code only, no implicit nor hybrid flows
@@ -155,9 +158,11 @@ const createProvider = (): Provider => {
                 return false;
             }
 
-            // Device flow is used by applications without browser, which cannot easily re-authorize
+            // Device flow and native applications (CLI, MCP clients) cannot easily re-authorize.
+            // Native ones also cannot get offline_access: oidc-provider drops it without prompt=consent.
             return source.scopes.has('offline_access')
                 || source.kind === 'DeviceCode'
+                || client.applicationType === 'native'
             ;
         },
 

@@ -22,6 +22,7 @@ import { TranslatableHttpError } from '../../../shared/app/TranslatableHttpError
 import { getOidcProvider, OIDC_PATH_PREFIX } from '../../oauth/provider.js';
 import { oauthApiMiddleware } from '../../oauth/oauthApiMiddleware.js';
 import { discordAuthRouter } from '../../discord/discordAuthRouter.js';
+import { mcpRouter } from '../../mcp/mcpRouter.js';
 
 export const registerHttpControllers = async (app: Express, httpServer: http.Server): Promise<void> => {
     app.use(ipBanMiddleware);
@@ -34,6 +35,7 @@ export const registerHttpControllers = async (app: Express, httpServer: http.Ser
     app.use('/statics/bootstrap-css', express.static(path.join(process.cwd(), 'node_modules', 'bootstrap', 'dist', 'css')));
     app.use(OIDC_PATH_PREFIX, getOidcProvider().callback());
     app.use('/api', oauthApiMiddleware);
+    app.use(mcpRouter());
     app.use(discordAuthRouter());
     registerApi(app);
     app.use(await staticsRouter(httpServer));

@@ -4,6 +4,7 @@ import { AppDataSource, appDataSourceInitialized } from '../data-source.js';
 import { OAuthClient } from '../../shared/app/models/index.js';
 import { DEVICE_CODE_GRANT_TYPE, OIDC_PATH_PREFIX } from '../oauth/provider.js';
 import { isClientOnlyScope, isOAuthScope, parseScope } from '../../shared/app/oauth.js';
+import { getBaseUrl } from '../services/baseUrl.js';
 
 const collect = (value: string, previous: string[]): string[] => [...previous, value];
 
@@ -107,7 +108,7 @@ hexProgram
         console.log(`scopes:        ${client.allowedScopes}`);
         console.log(`redirect uris: ${redirectUri.length > 0 ? redirectUri.join(', ') : '(none)'}`);
 
-        const issuer = (process.env.BASE_URL ?? 'http://localhost:3000') + OIDC_PATH_PREFIX;
+        const issuer = getBaseUrl() + OIDC_PATH_PREFIX;
 
         console.log(`Authorize URL: ${issuer}/auth`);
         console.log(`Token URL:     ${issuer}/token`);

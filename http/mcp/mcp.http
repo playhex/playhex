@@ -1,0 +1,52 @@
+# MCP server, see docs/mcp.md
+# Get an access token with authorization code flow (see http/oauth/authorization-code.http),
+# client_id=playhex-mcp, scope "read".
+
+@accessToken=xxx
+
+# Without token: 401 with WWW-Authenticate resource_metadata
+
+POST /mcp
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
+
+###
+
+GET /.well-known/oauth-protected-resource/mcp
+
+###
+
+GET /.well-known/oauth-authorization-server/oidc
+
+###
+
+POST /mcp
+Authorization: Bearer {{ accessToken }}
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
+
+###
+
+# My games of less than 20 moves (lost ones have playerResult "lost")
+
+POST /mcp
+Authorization: Bearer {{ accessToken }}
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "search_games", "arguments": {"player": "me", "maxMoves": 19}}}
+
+###
+
+# Games of a player ended on time
+
+POST /mcp
+Authorization: Bearer {{ accessToken }}
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "search_games", "arguments": {"player": "alcalyn", "outcomes": ["time"]}}}
