@@ -7,7 +7,7 @@ import { Game } from '../../shared/app/models/index.js';
 import Rooms from '../../shared/app/Rooms.js';
 import { PlayerIndex } from '../../shared/game-engine/index.js';
 import { timeValueToMilliseconds } from '../../shared/time-control/TimeValue.js';
-import { addMove, cancelGame, cloneGame, endGame, handleTimeControlUpdate, hasPlayer, isBotGame, isChallengeTargetOf } from '../../shared/app/gameUtils.js';
+import { addMove, cancelGame, cloneGame, endGame, handleTimeControlUpdate, hasPlayer, isBotGame, isChallengeTargetOf, undoMoves } from '../../shared/app/gameUtils.js';
 import { iAmInGame } from '../services/context-utils.js';
 import { notifier } from '../services/notifications/notifier.js';
 import { hasChatMessage, insertChatMessage } from '../../shared/app/chatUtils.js';
@@ -179,6 +179,18 @@ const useMyGamesStore = defineStore('myGamesStore', () => {
         myGames.value[gameId].isMyTurn = myGames.value[gameId].myColor !== byPlayerIndex;
 
         notifier.emit('move', myGames.value[gameId].game, timestampedMove);
+    });
+
+    socket.on('answerUndo', (gameId, accept, undoneMoves) => {
+        const myGame = myGames.value[gameId];
+
+        if (!accept || !myGame || myGame.myColor === null) {
+            return;
+        }
+
+        undoMoves(myGame.game, undoneMoves);
+
+        myGame.isMyTurn = myGame.myColor === myGame.game.currentPlayerIndex;
     });
 
     socket.on('timeControlUpdate', (gameId, gameTimeData) => {

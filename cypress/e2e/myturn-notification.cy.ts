@@ -108,6 +108,23 @@ describe('My turn notification', () => {
         });
     });
 
+    it('updates my turn when an undo is accepted', () => {
+        cy.mockSocketIO();
+        cy.intercept('/api/auth/me-or-guest', {
+            fixture: 'myturn-notification/single-guest.json',
+        });
+
+        cy.visit('/');
+        cy.get('header').contains('Guest 1817');
+
+        cy.receivePlayerGamesUpdate('myturn-notification/undo-games.json');
+        cy.get('.my-turn-notif .btn-my-turn').should('have.text', '1');
+
+        // I accept opponent takeback of his last move, so it is his turn again
+        cy.receiveSocketIoMessage('answerUndo', '0483ba90-2141-4d34-8272-94ecad8325a7', true, ['e6']);
+        cy.get('.my-turn-notif .btn-my-turn').should('have.text', '0');
+    });
+
     it('does not take bot games into account', () => {
         cy.visit('/');
         cy.containsGuestPseudo('.menu-top');

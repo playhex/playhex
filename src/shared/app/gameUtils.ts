@@ -1,5 +1,6 @@
 import { Game, GameOptions, GameToPlayer, Player, Rating } from './models/index.js';
 import { TimestampedMove, Outcome } from '../game-engine/Types.js';
+import type { HexMove } from '@playhex/move-notation';
 import { PlayerIndex } from '../game-engine/index.js';
 import SearchGamesParameters, { type GameType } from './SearchGamesParameters.js';
 import { isCorrespondence, isLive, TimeControlCadencyName, timeControlToCadencyName } from './timeControlUtils.js';
@@ -313,6 +314,21 @@ export const addMove = (game: Game, timestampedMove: TimestampedMove, moveIndex:
     game.moveTimestamps.push(timestampedMove.playedAt);
     game.currentPlayerIndex = 1 - byPlayerIndex as PlayerIndex;
     game.lastMoveAt = timestampedMove.playedAt;
+};
+
+/**
+ * Removes moves from game after an accepted undo, last played move first in `undoneMoves`.
+ */
+export const undoMoves = (game: Game, undoneMoves: HexMove[]): void => {
+    for (const move of undoneMoves) {
+        if (game.moves[game.moves.length - 1] !== move) {
+            throw new Error('Error while undo move: having different move in game');
+        }
+
+        game.moves.pop();
+        game.moveTimestamps.pop();
+        game.currentPlayerIndex = 1 - game.currentPlayerIndex as PlayerIndex;
+    }
 };
 
 export const handleTimeControlUpdate = (game: Game, gameTimeData: GameTimeData): void => {

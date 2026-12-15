@@ -1,7 +1,7 @@
 import { onBeforeUnmount, ref, shallowRef } from 'vue';
 import Game from '../../../shared/app/models/Game.js';
 import useSocketStore from '../../stores/socketStore.js';
-import { addMove, cancelGame, endGame } from '../../../shared/app/gameUtils.js';
+import { addMove, cancelGame, endGame, undoMoves } from '../../../shared/app/gameUtils.js';
 import Rooms from '../../../shared/app/Rooms.js';
 import type { GameView, PlayingGameFacade } from '@playhex/pixi-board';
 import type { PlayerSettingsFacade } from '../../services/board-view-facades/PlayerSettingsFacade.js';
@@ -29,14 +29,9 @@ export const useGameThumbnail = (gamePublicId: string) => {
             return;
         }
 
-        for (const move of undoneMoves) {
-            if (game.value.moves[game.value.moves.length - 1] === move) {
-                game.value.moves.pop();
-                game.value.moveTimestamps.pop();
-            } else {
-                throw new Error('Error while undo move: having different move in game');
-            }
+        undoMoves(game.value, undoneMoves);
 
+        for (const move of undoneMoves) {
             if (playingGameFacade.value && playingGameFacade.value.getLastMove() === move) {
                 playingGameFacade.value.undoLastMove();
             } else {

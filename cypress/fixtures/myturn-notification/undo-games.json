@@ -1,0 +1,72 @@
+[
+    {
+        "publicId": "0483ba90-2141-4d34-8272-94ecad8325a7",
+        "host": {
+            "publicId": "7ec0127b-9481-4a20-a0e0-924517cbc427",
+            "pseudo": "1817",
+            "slug": "slug",
+            "isGuest": true,
+            "isBot": false
+        },
+        "gameToPlayers": [
+            {
+                "player": {
+                    "publicId": "determinist-random-bot|8555be33-04b5-4e03-92f8-5f6f3f4dc80f",
+                    "pseudo": "Determinist random bot",
+                    "slug": "slug",
+                    "isGuest": false,
+                    "isBot": false
+                }
+            },
+            {
+                "player": {
+                    "publicId": "7ec0127b-9481-4a20-a0e0-924517cbc427",
+                    "pseudo": "1817",
+                    "slug": "slug",
+                    "isGuest": true,
+                    "isBot": false
+                }
+            }
+        ],
+        "timeControl": {
+            "family": "fischer",
+            "state": "running",
+            "players": [
+                {
+                    "totalRemainingTime": 899993
+                },
+                {
+                    "totalRemainingTime": "2023-12-22T15:29:43.801Z"
+                }
+            ]
+        },
+        "boardsize": 7,
+        "firstPlayer": null,
+        "opponentType": "player",
+        "timeControlType": {
+            "family": "fischer",
+            "options": {
+                "initialTime": 900000
+            }
+        },
+        "chatMessages": [],
+        "state": "playing",
+        "currentPlayerIndex": 1,
+        "winner": null,
+        "outcome": null,
+        "createdAt": "2023-12-22T15:14:43.794Z",
+        "startedAt": "2023-12-22T15:14:43.794Z",
+        "lastMoveAt": "2023-12-22T15:14:48.796Z",
+        "endedAt": null,
+        "moves": [
+            "e2",
+            "f3",
+            "e6"
+        ],
+        "moveTimestamps": [
+            "2023-12-22T15:14:43.799Z",
+            "2023-12-22T15:14:48.794Z",
+            "2023-12-22T15:14:48.795Z"
+        ]
+    }
+]
