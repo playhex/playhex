@@ -82,6 +82,7 @@
         "host_plays_first": "host plays first",
         "host_plays_second": "host plays second",
         "no_swap": "no swap",
+        "edit_distance": "edit distance protocol",
         "handicap_for_host": "handicap {{n}} for host",
         "handicap_for_opponent": "handicap {{n}} for opponent"
     },
@@ -162,6 +163,30 @@
         "second": "Second"
     },
     "swap_rule": "Swap rule",
+    "edit_distance": {
+        "title": "Edit distance protocol",
+        "help": "A random player names how many plies the opening may use, up to every cell. The other player chooses who builds that position. The remaining player then picks Red or Blue, and the clocks start.",
+        "learn_more": "How it works",
+        "enable": "Use the edit distance protocol",
+        "red": "Red",
+        "blue": "Blue",
+        "distance_label": "Edit distance",
+        "distance_you": "Name an edit distance from 0 to {{max}}",
+        "distance": "{{player}} names an edit distance from 0 to {{max}}",
+        "set": "Set",
+        "proposer_you": "Choose who proposes the position",
+        "proposer": "{{player}} chooses who proposes the position",
+        "i_propose": "I propose",
+        "they_propose": "{{player}} proposes",
+        "position_you": "Place up to {{remaining}} stones, then lock the position",
+        "position": "{{player}} places up to {{remaining}} stones, then locks the position",
+        "undo": "Undo stone",
+        "lock": "Lock position",
+        "color_you": "Choose a color",
+        "color": "{{player}} chooses a color",
+        "play_red": "Play Red",
+        "play_blue": "Play Blue"
+    },
     "enable_swap_rule": "Enable swap rule",
     "allow_exploration": "Allow exploration",
     "allow_exploration_help": "Allows to try lines by playing both colors before submit a move. If disabled, conditional moves are also disabled.",
@@ -2293,7 +2318,7 @@
             },
             "guide": {
                 "title": "PlayHex guide",
-                "description": "How to play Hex on PlayHex: rules, AI analysis, conditional moves, moderation."
+                "description": "How to play Hex on PlayHex: rules, AI analysis, conditional moves, the edit distance protocol, moderation."
             },
             "export_games_data": {
                 "title": "Export PlayHex games data",
@@ -2310,6 +2335,10 @@
             "guide_conditional_moves": {
                 "title": "Conditional moves",
                 "description": "Play correspondence Hex games faster: plan your answers to your opponent’s next moves, and play ladders automatically."
+            },
+            "guide_edit_distance_protocol": {
+                "title": "Edit distance protocol",
+                "description": "How a friendly Hex game starts from a position the players build: name a distance, choose who proposes, place the stones, then pick Red or Blue."
             },
             "tutorial_rules": {
                 "title": "Hex rules",

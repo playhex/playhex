@@ -221,6 +221,7 @@ export const staticPagesJsonLd: { [path: string]: StaticPageJsonLdBuilder } = {
     '/katahex': katahexJsonLd,
     '/guide/ai-analysis': guideArticleJsonLd('/guide/ai-analysis'),
     '/guide/conditional-moves': guideArticleJsonLd('/guide/conditional-moves'),
+    '/guide/edit-distance-protocol': guideArticleJsonLd('/guide/edit-distance-protocol'),
     ...Object.fromEntries(tutorialSeoSteps.map(step => [tutorialSeoPath(step), tutorialJsonLd(tutorialSeoPath(step), step.seo.teaches)])),
     '/tournoi-hex-paris-2025': cijmEventJsonLd({
         path: '/tournoi-hex-paris-2025',

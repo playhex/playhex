@@ -346,6 +346,11 @@ const routes: RouteRecordRaw[] = [
                 component: () => import('./pages/guide/PageConditionalMoves.vue'),
             },
             {
+                name: 'guide-edit-distance-protocol',
+                path: 'edit-distance-protocol',
+                component: () => import('./pages/guide/PageEditDistanceProtocol.vue'),
+            },
+            {
                 name: 'guide-moderation',
                 path: 'moderation',
                 component: () => import('./pages/guide/PageModeration.vue'),

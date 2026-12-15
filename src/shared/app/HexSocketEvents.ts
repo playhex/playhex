@@ -1,4 +1,5 @@
 import type { HexMove } from '@playhex/move-notation';
+import type { EditDistanceColor, EditDistanceProtocolState } from './editDistanceProtocol.js';
 import { TimestampedMove, Outcome } from '../game-engine/Types.js';
 import { PlayerIndex } from '../game-engine/index.js';
 import { GameTimeData } from '../time-control/TimeControl.js';
@@ -37,6 +38,24 @@ export type HexClientToServerEvents = {
      * Answer contains either true on success move, either a string containing an error message.
      */
     move: (gameId: string, move: HexMove, answer: (result: true | string) => void) => void;
+
+    /** Player 1 names the edit distance, in plies. */
+    editDistanceChoose: (gameId: string, distance: number, answer: (result: true | string) => void) => void;
+
+    /** The other player chooses whether they propose the position. */
+    editDistanceChooseProposer: (gameId: string, proposeMyself: boolean, answer: (result: true | string) => void) => void;
+
+    /** The proposer places one setup stone. */
+    editDistancePlace: (gameId: string, move: HexMove, answer: (result: true | string) => void) => void;
+
+    /** The proposer takes back the last setup stone. */
+    editDistanceUndo: (gameId: string, answer: (result: true | string) => void) => void;
+
+    /** The proposer locks the position. */
+    editDistanceLock: (gameId: string, answer: (result: true | string) => void) => void;
+
+    /** The other player picks which color they play. */
+    editDistanceChooseColor: (gameId: string, color: EditDistanceColor, answer: (result: true | string) => void) => void;
 
     /**
      * A player registers a premove.
@@ -184,6 +203,12 @@ export type HexServerToClientEvents = {
      * All info are sent again.
      */
     gameStarted: (game: Game) => void;
+
+    /**
+     * Edit distance protocol updated.
+     * playerPublicIds is Red then Blue once the opening is done, otherwise null.
+     */
+    openingProtocol: (gameId: string, protocol: null | EditDistanceProtocolState, playerPublicIds: null | [string, string]) => void;
 
     /**
      * Game has started.

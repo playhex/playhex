@@ -5,6 +5,7 @@
                 <router-link class="nav-link" :to="{ name: 'guide' }">PlayHex guide</router-link>
                 <router-link class="nav-link" :to="{ name: 'guide-ai-analysis' }">{{ $t('game_analysis.game_analysis') }}</router-link>
                 <router-link class="nav-link" :to="{ name: 'guide-conditional-moves' }">{{ $t('conditional_moves.title') }}</router-link>
+                <router-link class="nav-link" :to="{ name: 'guide-edit-distance-protocol' }">{{ $t('edit_distance.title') }}</router-link>
                 <router-link class="nav-link" :to="{ name: 'guide-moderation' }">Moderation</router-link>
                 <router-link class="nav-link" :to="{ name: 'guide-engine-use' }">Engine use</router-link>
             </nav>

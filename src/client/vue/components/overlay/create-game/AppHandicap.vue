@@ -15,6 +15,11 @@ defineProps({
         type: String,
         required: true,
     },
+
+    disabled: {
+        type: Boolean,
+        default: false,
+    },
 });
 
 const inputValue = computed<number>({
@@ -31,7 +36,7 @@ const inputValue = computed<number>({
             type="button"
             class="btn btn-outline-secondary"
             :aria-label="$t('handicap.decrease')"
-            :disabled="presetHandicap <= -MAX_HANDICAP"
+            :disabled="disabled || presetHandicap <= -MAX_HANDICAP"
             @click="inputValue = presetHandicap - HANDICAP_STEP"
         ><IconDash /></button>
 
@@ -43,13 +48,14 @@ const inputValue = computed<number>({
             :max="MAX_HANDICAP"
             :step="HANDICAP_STEP"
             v-model.lazy.number="inputValue"
+            :disabled="disabled"
         >
 
         <button
             type="button"
             class="btn btn-outline-secondary"
             :aria-label="$t('handicap.increase')"
-            :disabled="presetHandicap >= MAX_HANDICAP"
+            :disabled="disabled || presetHandicap >= MAX_HANDICAP"
             @click="inputValue = presetHandicap + HANDICAP_STEP"
         ><IconPlus /></button>
     </div>

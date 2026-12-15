@@ -769,6 +769,84 @@ export default class GameStore
         return result;
     }
 
+    chooseEditDistance(player: Player, gameId: string, distance: number): string | true
+    {
+        const game = this.activeGames[gameId];
+
+        if (!game) {
+            return 'no active game ' + gameId;
+        }
+
+        this.onlinePlayerService.notifyPlayerActivity(player);
+
+        return game.chooseEditDistance(player, distance);
+    }
+
+    chooseEditDistanceProposer(player: Player, gameId: string, proposeMyself: boolean): string | true
+    {
+        const game = this.activeGames[gameId];
+
+        if (!game) {
+            return 'no active game ' + gameId;
+        }
+
+        this.onlinePlayerService.notifyPlayerActivity(player);
+
+        return game.chooseEditDistanceProposer(player, proposeMyself);
+    }
+
+    placeEditDistanceStone(player: Player, gameId: string, move: HexMove): string | true
+    {
+        const game = this.activeGames[gameId];
+
+        if (!game) {
+            return 'no active game ' + gameId;
+        }
+
+        this.onlinePlayerService.notifyPlayerActivity(player);
+
+        return game.placeEditDistanceStone(player, move);
+    }
+
+    undoEditDistanceStone(player: Player, gameId: string): string | true
+    {
+        const game = this.activeGames[gameId];
+
+        if (!game) {
+            return 'no active game ' + gameId;
+        }
+
+        this.onlinePlayerService.notifyPlayerActivity(player);
+
+        return game.undoEditDistanceStone(player);
+    }
+
+    lockEditDistancePosition(player: Player, gameId: string): string | true
+    {
+        const game = this.activeGames[gameId];
+
+        if (!game) {
+            return 'no active game ' + gameId;
+        }
+
+        this.onlinePlayerService.notifyPlayerActivity(player);
+
+        return game.lockEditDistancePosition(player);
+    }
+
+    chooseEditDistanceColor(player: Player, gameId: string, color: 'red' | 'blue'): string | true
+    {
+        const game = this.activeGames[gameId];
+
+        if (!game) {
+            return 'no active game ' + gameId;
+        }
+
+        this.onlinePlayerService.notifyPlayerActivity(player);
+
+        return game.chooseEditDistanceColor(player, color);
+    }
+
     playerPremove(player: Player, gameId: string, premove: Premove): string | true
     {
         const game = this.activeGames[gameId];

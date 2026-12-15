@@ -47,6 +47,77 @@ export default class GameWebsocketController implements WebsocketControllerInter
 
             answer(this.gameStore.playerCancelPremove(player, gameId));
         });
+
+        const withPlayer = (answer: (result: true | string) => void) => {
+            const player = getSocketPlayerAllowedToWrite(socket);
+
+            if (player === null) {
+                answer('Player not found');
+                return null;
+            }
+
+            return player;
+        };
+
+        socket.on('editDistanceChoose', (gameId, distance, answer) => {
+            const player = withPlayer(answer);
+
+            if (player === null) {
+                return;
+            }
+
+            answer(this.gameStore.chooseEditDistance(player, gameId, distance));
+        });
+
+        socket.on('editDistanceChooseProposer', (gameId, proposeMyself, answer) => {
+            const player = withPlayer(answer);
+
+            if (player === null) {
+                return;
+            }
+
+            answer(this.gameStore.chooseEditDistanceProposer(player, gameId, proposeMyself));
+        });
+
+        socket.on('editDistancePlace', (gameId, move, answer) => {
+            const player = withPlayer(answer);
+
+            if (player === null) {
+                return;
+            }
+
+            answer(this.gameStore.placeEditDistanceStone(player, gameId, move));
+        });
+
+        socket.on('editDistanceUndo', (gameId, answer) => {
+            const player = withPlayer(answer);
+
+            if (player === null) {
+                return;
+            }
+
+            answer(this.gameStore.undoEditDistanceStone(player, gameId));
+        });
+
+        socket.on('editDistanceLock', (gameId, answer) => {
+            const player = withPlayer(answer);
+
+            if (player === null) {
+                return;
+            }
+
+            answer(this.gameStore.lockEditDistancePosition(player, gameId));
+        });
+
+        socket.on('editDistanceChooseColor', (gameId, color, answer) => {
+            const player = withPlayer(answer);
+
+            if (player === null) {
+                return;
+            }
+
+            answer(this.gameStore.chooseEditDistanceColor(player, gameId, color));
+        });
     }
 
     async onJoinRoom(socket: HexSocket, room: string)

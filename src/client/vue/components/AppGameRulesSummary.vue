@@ -26,9 +26,9 @@ const props = defineProps({
     },
 });
 
-const { swapRule, firstPlayer, presetHandicap } = props.gameOptions;
+const { swapRule, firstPlayer, presetHandicap, editDistanceProtocol } = props.gameOptions;
 
-let isDefaultRules = swapRule && firstPlayer === null && !presetHandicap;
+let isDefaultRules = swapRule && firstPlayer === null && !presetHandicap && !editDistanceProtocol;
 </script>
 
 <template>
@@ -39,7 +39,8 @@ let isDefaultRules = swapRule && firstPlayer === null && !presetHandicap;
 
     <span class="game-rules" v-else>
         <IconExclamationTriangleFill v-if="showIcon" class="text-warning" />
-        <span v-if="!swapRule"> {{ ' ' + $t('game_rules.no_swap') }}</span>
+        <span v-if="editDistanceProtocol"> {{ ' ' + $t('game_rules.edit_distance') }}</span>
+        <span v-if="!editDistanceProtocol && !swapRule"> {{ ' ' + $t('game_rules.no_swap') }}</span>
         <span v-if="0 === firstPlayer"> {{ ' ' + $t('game_rules.host_plays_first', { context: playerGender(host) }) }}</span>
         <span v-if="1 === firstPlayer"> {{ ' ' + $t('game_rules.host_plays_second') }}</span>
         <span v-if="presetHandicap > 0"> {{ ' ' + $t('game_rules.handicap_for_host', { n: presetHandicap }) }}</span>

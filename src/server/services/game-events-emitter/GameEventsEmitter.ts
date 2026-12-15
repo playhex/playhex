@@ -118,6 +118,25 @@ export class GameEventsEmitter
         ]).emit('gameStarted', gameSerialized);
     }
 
+    /**
+     * Edit distance protocol changed.
+     * When the opening is done, playerPublicIds is Red then Blue, so clients can reorder seats.
+     */
+    emitOpeningProtocol(game: Game): void
+    {
+        const protocol = game.openingProtocol;
+        const playerPublicIds: null | [string, string] = protocol?.phase === 'done'
+            ? [game.gameToPlayers[0].player.publicId, game.gameToPlayers[1].player.publicId]
+            : null
+        ;
+
+        io().to([
+            Rooms.game(game.publicId),
+            ...gamePlayersRooms(game),
+            Rooms.thumbnailGame(game.publicId),
+        ]).emit('openingProtocol', game.publicId, protocol, playerPublicIds);
+    }
+
     emitMoved(game: Game, timestampedMove: TimestampedMove, moveIndex: number, byPlayerIndex: 0 | 1): void
     {
         io().to([

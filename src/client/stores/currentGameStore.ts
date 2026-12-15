@@ -22,6 +22,7 @@ import { playAudio } from '../../shared/app/audioPlayer.js';
 import Premove from '../../shared/app/models/Premove.js';
 import { canPassAgain } from '../../shared/app/passUtils.js';
 import { checkHandicapMove, getHandicapStatus, getPresetDemerHandicap, HandicapStatus, isForcedHandicapPass, isGameInCancelWindow } from '../../shared/app/handicap.js';
+import { isEditDistanceProtocolActive, type EditDistanceColor, type EditDistanceProtocolState } from '../../shared/app/editDistanceProtocol.js';
 import { PlayerSettingsFacade } from '../services/board-view-facades/PlayerSettingsFacade.js';
 import { bindEngineGameMoves } from '../services/board-view-facades/bindEngineGameMoves.js';
 import { RichChat } from '../../shared/app/rich-chat.js';
@@ -239,6 +240,14 @@ const useCurrentGameStore = defineStore('currentGameStore', () => {
             }
 
             updateGame(game.value, gameData);
+        });
+
+        on('openingProtocol', (publicId, protocol, playerPublicIds) => {
+            if (publicId !== gamePublicId || !game.value) {
+                return;
+            }
+
+            applyOpeningProtocol(protocol, playerPublicIds);
         });
 
         on('moved', (gameId, timestampedMove, moveIndex, byPlayerIndex) => {
@@ -542,6 +551,17 @@ const useCurrentGameStore = defineStore('currentGameStore', () => {
                 throw new Error('hex clicked but game is null');
             }
 
+            if (isEditDistanceProtocolActive(game.value.openingProtocol)) {
+                if (game.value.openingProtocol?.phase === 'position'
+                    && game.value.openingProtocol.proposerPublicId === loggedInPlayer.value?.publicId
+                    && !isSpecialHexMove(move)
+                ) {
+                    await placeEditDistanceStone(move);
+                }
+
+                return;
+            }
+
             move = engineGame.value.moveOrSwapPieces(move);
 
             try {
@@ -735,6 +755,10 @@ const useCurrentGameStore = defineStore('currentGameStore', () => {
             return false;
         }
 
+        if (isEditDistanceProtocolActive(game.value.openingProtocol)) {
+            return false;
+        }
+
         return isPlayerTurn(game.value, loggedInPlayer.value);
     });
 
@@ -802,6 +826,101 @@ const useCurrentGameStore = defineStore('currentGameStore', () => {
             : '/sounds/lisp/Move.ogg',
         );
     };
+
+    /**
+     * Keep the local board on the setup stones when one is taken back.
+     * New stones arrive through the normal "moved" event, which is sent first.
+     */
+    const applyOpeningProtocol = (protocol: null | EditDistanceProtocolState, playerPublicIds: null | [string, string]): void => {
+        if (!game.value) {
+            return;
+        }
+
+        game.value.openingProtocol = protocol;
+
+        if (playerPublicIds) {
+            const byId = new Map(game.value.gameToPlayers.map(row => [row.player.publicId, row]));
+
+            game.value.gameToPlayers = playerPublicIds.map((publicId, order) => {
+                const row = byId.get(publicId);
+
+                if (!row) {
+                    throw new Error('Missing player ' + publicId + ' when assigning colors');
+                }
+
+                row.order = order;
+
+                return row;
+            });
+        }
+
+        const engine = engineGame.value;
+
+        if (!protocol || protocol.phase === 'done' || !engine) {
+            return;
+        }
+
+        while (engine.getMovesHistory().length > protocol.setupMoves.length) {
+            const history = engine.getMovesHistory().map(entry => entry.move);
+            const stillMatches = protocol.setupMoves.every((setupMove, index) => history[index] === setupMove);
+
+            if (!stillMatches) {
+                break;
+            }
+
+            engine.undoMove();
+        }
+
+        game.value.moves = engine.getMovesHistory().map(entry => entry.move);
+        game.value.moveTimestamps = engine.getMovesHistory().map(entry => entry.playedAt);
+        game.value.currentPlayerIndex = engine.getCurrentPlayerIndex();
+    };
+
+    const sendProtocolAction = async (
+        event: 'editDistanceChoose' | 'editDistanceChooseProposer' | 'editDistancePlace' | 'editDistanceUndo' | 'editDistanceLock' | 'editDistanceChooseColor',
+        ...args: [number] | [boolean] | [HexMove] | [EditDistanceColor] | []
+    ): Promise<true | string> => {
+        if (!game.value) {
+            throw new Error('no game');
+        }
+
+        const gameId = game.value.publicId;
+
+        return await new Promise(resolve => {
+            const answer = (result: true | string) => resolve(result);
+
+            switch (event) {
+                case 'editDistanceChoose':
+                    socket.emit(event, gameId, args[0] as number, answer);
+                    break;
+                case 'editDistanceChooseProposer':
+                    socket.emit(event, gameId, args[0] as boolean, answer);
+                    break;
+                case 'editDistancePlace':
+                    socket.emit(event, gameId, args[0] as HexMove, answer);
+                    break;
+                case 'editDistanceUndo':
+                case 'editDistanceLock':
+                    socket.emit(event, gameId, answer);
+                    break;
+                case 'editDistanceChooseColor':
+                    socket.emit(event, gameId, args[0] as EditDistanceColor, answer);
+                    break;
+            }
+        });
+    };
+
+    const chooseEditDistance = (distance: number): Promise<true | string> => sendProtocolAction('editDistanceChoose', distance);
+
+    const chooseEditDistanceProposer = (proposeMyself: boolean): Promise<true | string> => sendProtocolAction('editDistanceChooseProposer', proposeMyself);
+
+    const placeEditDistanceStone = (move: HexMove): Promise<true | string> => sendProtocolAction('editDistancePlace', move);
+
+    const undoEditDistanceStone = (): Promise<true | string> => sendProtocolAction('editDistanceUndo');
+
+    const lockEditDistancePosition = (): Promise<true | string> => sendProtocolAction('editDistanceLock');
+
+    const chooseEditDistanceColor = (color: EditDistanceColor): Promise<true | string> => sendProtocolAction('editDistanceChooseColor', color);
 
     const sendMove = async (move: HexMove): Promise<void> => {
         return await new Promise((resolve, reject) => {
@@ -1506,6 +1625,11 @@ const useCurrentGameStore = defineStore('currentGameStore', () => {
         askUndo,
         answerUndo,
         sendMove,
+        chooseEditDistance,
+        chooseEditDistanceProposer,
+        undoEditDistanceStone,
+        lockEditDistancePosition,
+        chooseEditDistanceColor,
         sendPremove,
         cancelPremove,
         sendPass,

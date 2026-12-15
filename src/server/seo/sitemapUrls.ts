@@ -19,6 +19,7 @@ export const staticSitemapUrls: SitemapUrl[] = [
     '/guide',
     '/guide/ai-analysis',
     '/guide/conditional-moves',
+    '/guide/edit-distance-protocol',
     ...tutorialSeoSteps.map(tutorialSeoPath),
     '/puzzles',
     '/tournaments',
