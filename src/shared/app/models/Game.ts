@@ -22,6 +22,7 @@ import type { HexMove } from '@playhex/move-notation';
 import { deserializeMoves, serializeMoves } from '../movesSerializer.js';
 import { normalizeHandicapOptions } from '../handicap.js';
 import { isChatMessageVisibleToEveryone } from '../chatMessageVisibility.js';
+import type { EditDistanceProtocolState } from '../editDistanceProtocol.js';
 
 @Entity()
 @Index(keysOf<Game>()('state', 'opponentType', 'ranked')) // To fetch ended 1v1 games, and sort by ranked/friendly in archive page
@@ -136,6 +137,22 @@ export default class Game implements TimeControlBoardsize, GameOptions
     @Column({ default: false })
     @Expose({ groups: [GROUP_DEFAULT, 'lobby'] })
     closed: boolean;
+
+    /**
+     * Whether this game uses the edit distance protocol.
+     */
+    @Column({ default: false })
+    @Expose({ groups: [GROUP_DEFAULT, 'lobby'] })
+    editDistanceProtocol: boolean = false;
+
+    /**
+     * In-game phase of the edit distance protocol.
+     * Null when the game does not use it.
+     * Kept after the opening, with phase "done", so the choices stay on the game.
+     */
+    @Column({ type: 'json', nullable: true })
+    @Expose()
+    openingProtocol: null | EditDistanceProtocolState = null;
 
     @Column({ type: 'json' })
     @Expose({ groups: [GROUP_DEFAULT, 'lobby'] })
@@ -353,6 +370,20 @@ export const createGame = (params: CreateGameParams = {}): Game => {
     game.explorationAllowed = params.gameOptions?.explorationAllowed ?? true;
     game.opponentMustBeRegistered = params.gameOptions?.opponentMustBeRegistered ?? false;
     game.closed = params.gameOptions?.closed ?? false;
+
+    const protocolRequested = params.gameOptions?.editDistanceProtocol === true
+        && gameOptions.opponentType === 'player'
+        && (params.tournamentMatch ?? null) === null
+        && (params.ladderChallenge ?? null) === null;
+
+    game.editDistanceProtocol = protocolRequested;
+    game.openingProtocol = null;
+
+    if (protocolRequested) {
+        game.ranked = false;
+        game.swapRule = false;
+        game.presetHandicap = 0;
+    }
     game.host = params.host ?? null;
     game.chatMessages = [];
     game.moves = [];

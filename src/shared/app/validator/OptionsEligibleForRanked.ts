@@ -99,3 +99,17 @@ export class OpponentTypeEligibleForRanked extends OptionsEligibleForRanked
         return 'Bot games cannot be ranked';
     }
 }
+
+@ValidatorConstraint({ name: 'editDistanceEligibleForRanked', async: false })
+export class EditDistanceEligibleForRanked extends OptionsEligibleForRanked
+{
+    validateOptions(options: GameOptions): boolean
+    {
+        return options.editDistanceProtocol !== true;
+    }
+
+    defaultMessage(): string
+    {
+        return 'Edit distance protocol games cannot be ranked';
+    }
+}

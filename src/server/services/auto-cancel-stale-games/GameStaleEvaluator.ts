@@ -5,6 +5,7 @@ import { Service } from 'typedi';
 import { timings } from './timings.js';
 import { isPlayingAndEmpty, isTimingPast } from './utils.js';
 import { isCorrespondence } from '../../../shared/app/timeControlUtils.js';
+import { isEditDistanceProtocolActive } from '../../../shared/app/editDistanceProtocol.js';
 
 /**
  * Take a single game, and evaluates, from its state,
@@ -55,6 +56,21 @@ export class GameStaleEvaluator
             }
 
             return no('1v1 correspondence empty, but timing still ok', { lastActivityAt });
+        }
+
+        if (is1v1Game(game) && isEditDistanceProtocolActive(game.openingProtocol)) {
+            const lastActivityAt = engineGame?.getLastMoveAt()
+                ?? engineGame?.getStartedAt()
+                ?? game.startedAt
+                ?? game.createdAt
+            ;
+            const timing = isCorrespondence(game) ? timings.empty1v1Correspondence : timings.empty1v1Live;
+
+            if (isTimingPast(lastActivityAt, timing)) {
+                return yes('edit distance protocol inactive', { lastActivityAt });
+            }
+
+            return no('edit distance protocol still within the empty-game timing', { lastActivityAt });
         }
 
         if (is1v1Game(game) && !isCorrespondence(game)) {

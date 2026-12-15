@@ -20,6 +20,7 @@ import { TimestampedMove, Outcome } from '../shared/game-engine/Types.js';
 import { pseudoString } from '../shared/app/pseudoUtils.js';
 import { errorToLogger, errorToString } from '../shared/app/utils.js';
 import { areConditionalMovesEnabled, assignEngineGameData, isBotGame, isChallengeTargetOf, toEngineGameData } from '../shared/app/gameUtils.js';
+import { chooseEditDistance, chooseProposer, chooseProtocolColor, createEditDistanceProtocol, isEditDistanceProtocolActive, lockPosition, placeSetupStone, undoSetupStone, type EditDistanceColor, type EditDistanceProtocolState } from '../shared/app/editDistanceProtocol.js';
 import type { HexMove } from '@playhex/move-notation';
 import { GameEventsEmitter } from './services/game-events-emitter/GameEventsEmitter.js';
 import { SimilarPositionDetectedError } from './services/anti-cheat/SimilarPositionDetectedError.js';
@@ -138,7 +139,10 @@ export default class GameServer extends TypedEmitter<GameEvents>
         }
 
         if (this.engineGame !== null) {
-            this.bindTimeControl();
+            if (!this.isOpeningProtocolActive()) {
+                this.bindTimeControl();
+            }
+
             this.makeAutomatedMoves().catch(e => {
                 this.logger.error('Error in init, while makeAutomatedMoves()', errorToLogger(e));
             });
@@ -211,6 +215,10 @@ export default class GameServer extends TypedEmitter<GameEvents>
      */
     private async makeAutomatedMoves(): Promise<void>
     {
+        if (this.isOpeningProtocolActive()) {
+            return;
+        }
+
         // Pass triggers makeAutomatedMoves() again: nothing else must be played here for this turn.
         if (this.makeHandicapPassIfApplicable()) {
             return;
@@ -584,7 +592,12 @@ export default class GameServer extends TypedEmitter<GameEvents>
             return;
         }
 
-        this.affectPlayersColors();
+        if (this.game.editDistanceProtocol) {
+            const chooserIndex = Math.random() < 0.5 ? 0 : 1;
+            this.game.openingProtocol = createEditDistanceProtocol(this.players[chooserIndex].publicId);
+        } else {
+            this.affectPlayersColors();
+        }
 
         this.game.state = 'playing';
         this.game.startedAt = new Date();
@@ -595,7 +608,9 @@ export default class GameServer extends TypedEmitter<GameEvents>
 
         this.saveState();
 
-        this.bindTimeControl();
+        if (!this.isOpeningProtocolActive()) {
+            this.bindTimeControl();
+        }
 
         this.gameEventEmitter.emitGameStarted(this.game);
         this.gameEventEmitter.emitTimeControlUpdate(this.game, this.timeControl);
@@ -785,6 +800,11 @@ export default class GameServer extends TypedEmitter<GameEvents>
     {
         this.logger.info('Move played', { move, player: player.pseudo });
 
+        if (this.isOpeningProtocolActive()) {
+            this.logger.notice('Player tried to move during the edit distance protocol', { player: player.pseudo });
+            return 'The opening is still being chosen';
+        }
+
         if (this.game.state !== 'playing') {
             this.logger.notice('Player tried to move but game is not playing', { player: player.pseudo });
             return 'Game is not playing';
@@ -835,6 +855,10 @@ export default class GameServer extends TypedEmitter<GameEvents>
      */
     playerPremove(player: Player, premove: Premove): true | string
     {
+        if (this.isOpeningProtocolActive()) {
+            return 'cannot premove while the opening is being chosen';
+        }
+
         if (this.game.state !== 'playing') {
             this.logger.notice('Player tried to register a premove but game is not playing', { player: player.pseudo });
             return 'Game is not playing';
@@ -890,6 +914,10 @@ export default class GameServer extends TypedEmitter<GameEvents>
     playerAskUndo(player: Player): true | string
     {
         this.logger.info('Player ask undo', { player: player.pseudo });
+
+        if (this.isOpeningProtocolActive()) {
+            return 'cannot take back while the opening is being chosen';
+        }
 
         if (this.game.state !== 'playing') {
             this.logger.notice('Player tried to ask undo but game is not playing', { player: player.pseudo });
@@ -1346,6 +1374,197 @@ export default class GameServer extends TypedEmitter<GameEvents>
         notifier.emit('chatMessage', this.game, chatMessage);
         this.gameEventEmitter.emitChat(this.game, chatMessage);
         this.emit('chat');
+    }
+
+    private isOpeningProtocolActive(): boolean
+    {
+        return isEditDistanceProtocolActive(this.game.openingProtocol);
+    }
+
+    private playerPublicIds(): string[]
+    {
+        return this.players.map(player => player.publicId);
+    }
+
+    private requireOpeningPlayer(player: Player): true | string
+    {
+        if (this.game.state !== 'playing' || this.engineGame === null) {
+            return 'Game is not playing';
+        }
+
+        if (!this.isPlayerInGame(player)) {
+            return 'you are not a player of this game';
+        }
+
+        if (!this.isOpeningProtocolActive() || this.game.openingProtocol === null) {
+            return 'The opening has already been chosen';
+        }
+
+        return true;
+    }
+
+    private commitOpeningProtocol(state: EditDistanceProtocolState, now: Date): void
+    {
+        this.game.openingProtocol = state;
+        this.engineGame?.setLastMoveAt(now);
+        this.saveState();
+        this.gameEventEmitter.emitOpeningProtocol(this.game);
+    }
+
+    /**
+     * Colors are assigned, setup stones are already on the board, and the side to move starts its clock.
+     */
+    private finishOpeningProtocol(state: EditDistanceProtocolState, redPublicId: string, now: Date): void
+    {
+        if (this.engineGame === null) {
+            return;
+        }
+
+        const redIndex = this.players.findIndex(player => player.publicId === redPublicId);
+
+        if (redIndex === 1) {
+            this.players.reverse();
+        }
+
+        this.game.openingProtocol = state;
+        this.saveState();
+        this.bindTimeControl();
+
+        const values = this.timeControl.getValues();
+        values.currentPlayer = this.engineGame.getCurrentPlayerIndex();
+        this.timeControl.setValues(values, now);
+        this.timeControl.start(now);
+        this.saveTimeControlState();
+
+        this.gameEventEmitter.emitTimeControlUpdate(this.game, this.timeControl);
+        this.gameEventEmitter.emitOpeningProtocol(this.game);
+    }
+
+    chooseEditDistance(player: Player, distance: number): true | string
+    {
+        const allowed = this.requireOpeningPlayer(player);
+
+        if (allowed !== true || this.game.openingProtocol === null) {
+            return allowed;
+        }
+
+        const step = chooseEditDistance(this.game.openingProtocol, player.publicId, distance, this.game.boardsize);
+
+        if (!step.ok) {
+            return step.error;
+        }
+
+        this.commitOpeningProtocol(step.state, new Date());
+
+        return true;
+    }
+
+    chooseEditDistanceProposer(player: Player, proposeMyself: boolean): true | string
+    {
+        const allowed = this.requireOpeningPlayer(player);
+
+        if (allowed !== true || this.game.openingProtocol === null) {
+            return allowed;
+        }
+
+        const step = chooseProposer(this.game.openingProtocol, player.publicId, proposeMyself, this.playerPublicIds());
+
+        if (!step.ok) {
+            return step.error;
+        }
+
+        this.commitOpeningProtocol(step.state, new Date());
+
+        return true;
+    }
+
+    placeEditDistanceStone(player: Player, move: HexMove): true | string
+    {
+        const allowed = this.requireOpeningPlayer(player);
+
+        if (allowed !== true || this.game.openingProtocol === null || this.engineGame === null) {
+            return allowed;
+        }
+
+        const step = placeSetupStone(this.game.openingProtocol, player.publicId, move, this.game.boardsize);
+
+        if (!step.ok) {
+            return step.error;
+        }
+
+        const color = this.engineGame.getCurrentPlayerIndex();
+
+        try {
+            this.engineGame.move(move, color, new Date());
+        } catch (e) {
+            if (e instanceof IllegalMove) {
+                return e.message;
+            }
+
+            throw e;
+        }
+
+        this.commitOpeningProtocol(step.state, new Date());
+
+        return true;
+    }
+
+    undoEditDistanceStone(player: Player): true | string
+    {
+        const allowed = this.requireOpeningPlayer(player);
+
+        if (allowed !== true || this.game.openingProtocol === null || this.engineGame === null) {
+            return allowed;
+        }
+
+        const step = undoSetupStone(this.game.openingProtocol, player.publicId);
+
+        if (!step.ok) {
+            return step.error;
+        }
+
+        this.engineGame.undoMove();
+        this.commitOpeningProtocol(step.state, new Date());
+
+        return true;
+    }
+
+    lockEditDistancePosition(player: Player): true | string
+    {
+        const allowed = this.requireOpeningPlayer(player);
+
+        if (allowed !== true || this.game.openingProtocol === null) {
+            return allowed;
+        }
+
+        const step = lockPosition(this.game.openingProtocol, player.publicId);
+
+        if (!step.ok) {
+            return step.error;
+        }
+
+        this.commitOpeningProtocol(step.state, new Date());
+
+        return true;
+    }
+
+    chooseEditDistanceColor(player: Player, color: EditDistanceColor): true | string
+    {
+        const allowed = this.requireOpeningPlayer(player);
+
+        if (allowed !== true || this.game.openingProtocol === null) {
+            return allowed;
+        }
+
+        const step = chooseProtocolColor(this.game.openingProtocol, player.publicId, color, this.playerPublicIds());
+
+        if (!step.ok) {
+            return step.error;
+        }
+
+        this.finishOpeningProtocol(step.state, step.redPublicId, new Date());
+
+        return true;
     }
 
     /**

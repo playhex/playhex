@@ -35,6 +35,17 @@ const gameOptions = reactive(props.gameOptions);
 const { swapRuleDisabled, firstPlayerDisabled } = useHandicapOptions(gameOptions);
 const { closedDisabled } = useClosedGameOption(gameOptions);
 
+watch(() => gameOptions.editDistanceProtocol, enabled => {
+    if (!enabled) {
+        return;
+    }
+
+    gameOptions.ranked = false;
+    gameOptions.presetHandicap = 0;
+    gameOptions.swapRule = false;
+    gameOptions.firstPlayer = null;
+});
+
 const timeControl = toRef(gameOptions, 'timeControlType');
 watch(timeControl, t => {
     gameOptions.timeControlType = t;
@@ -82,7 +93,21 @@ const showSecondaryOptions = ref(props.presetOpponent !== null);
                     </div>
                     <div v-if="showSecondaryOptions" class="modal-body border-top">
                         <div class="mb-3">
-                            <AppHandicap v-model="gameOptions.presetHandicap" :opponentLabel="$t('handicap.opponent')" />
+                            <h6>{{ $t('edit_distance.title') }}</h6>
+                            <div class="form-check">
+                                <input class="form-check-input" v-model="gameOptions.editDistanceProtocol" type="checkbox" id="edit-distance-protocol">
+                                <label class="form-check-label" for="edit-distance-protocol">
+                                    {{ $t('edit_distance.enable') }}
+                                </label>
+                            </div>
+                            <div class="form-text">
+                                {{ $t('edit_distance.help') }}
+                                <router-link :to="{ name: 'guide-edit-distance-protocol' }" target="_blank">{{ $t('edit_distance.learn_more') }}</router-link>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <AppHandicap v-model="gameOptions.presetHandicap" :opponentLabel="$t('handicap.opponent')" :disabled="gameOptions.editDistanceProtocol" />
                         </div>
 
                         <div class="mb-3">
