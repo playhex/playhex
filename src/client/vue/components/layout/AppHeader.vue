@@ -2,7 +2,7 @@
 import { storeToRefs } from 'pinia';
 import useMyGamesStore from '../../../stores/myGamesStore.js';
 import { useRouter } from 'vue-router';
-import { IconHexagonFill, IconHexagon, IconRocketTakeOff, IconDownload, IconCrown } from '../../icons.js';
+import { IconHexagonFill, IconHexagon, IconRocketTakeOff, IconDownload, IconCrown, IconDiscord } from '../../icons.js';
 import AppPlayerMenu from './AppPlayerMenu.vue';
 import { computed } from 'vue';
 import AppPlayerNotifications from '../../player-notifications/AppPlayerNotifications.vue';
@@ -279,6 +279,15 @@ const {
                             >{{ $t('nav_community') }}</router-link>
 
                             <ul class="nav-submenu">
+                                <li>
+                                    <a
+                                        href="https://discord.gg/59SJ9KwvVq"
+                                        target="_blank"
+                                        rel="noopener"
+                                        class="nav-link"
+                                        @click="closeOffcanvas(); leaveFocus()"
+                                    ><IconDiscord /> Discord</a>
+                                </li>
                                 <li>
                                     <router-link
                                         :to="{ name: 'videos' }"
