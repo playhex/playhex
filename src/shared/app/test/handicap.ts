@@ -131,13 +131,13 @@ describe('Handicap', () => {
     });
 
     it('validates preset handicap', () => {
-        assert.strictEqual(isValidPresetHandicap(-5), true);
+        assert.strictEqual(isValidPresetHandicap(-1000), true);
         assert.strictEqual(isValidPresetHandicap(0.5), true);
         assert.strictEqual(isValidPresetHandicap(0.25), false);
-        assert.strictEqual(isValidPresetHandicap(5.5), false);
+        assert.strictEqual(isValidPresetHandicap(1000.5), false);
 
         assert.strictEqual(toValidPresetHandicap(1.3), 1.5);
-        assert.strictEqual(toValidPresetHandicap(12), 5);
+        assert.strictEqual(toValidPresetHandicap(1200), 1000);
         assert.strictEqual(toValidPresetHandicap(NaN), 0);
         assert.ok(Object.is(toValidPresetHandicap(-0.1), 0), 'must not be -0');
     });

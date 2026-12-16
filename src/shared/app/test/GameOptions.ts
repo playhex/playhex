@@ -46,7 +46,7 @@ describe('GameOptions', () => {
         options.presetHandicap = 1.25;
         assert.ok((await validate(options)).some(error => error.property === 'presetHandicap'));
 
-        options.presetHandicap = 5.5;
+        options.presetHandicap = 1000.5;
         assert.ok((await validate(options)).some(error => error.property === 'presetHandicap'));
     });
 

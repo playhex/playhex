@@ -18,7 +18,7 @@ import type { PlayerIndex } from '../game-engine/Types.js';
  * In this file, "demer" is the Demer handicap: positive for red (first player), negative for blue.
  * It only drives handicap setup: actual game handicap must be read from moves with guessDemerHandicap().
  */
-export const MAX_HANDICAP = 5;
+export const MAX_HANDICAP = 1000;
 export const HANDICAP_STEP = 0.5;
 
 export type HandicapStatus =
