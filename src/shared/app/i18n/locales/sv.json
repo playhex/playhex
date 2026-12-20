@@ -75,7 +75,9 @@
             "ai_workers": "AI-workers",
             "connected_applications": "Anslutna applikationer",
             "technical_info": "Teknisk info",
-            "security": "Säkerhet"
+            "security": "Säkerhet",
+            "donor": "Donera",
+            "donating": "Donerar!"
         },
         "audio": "Ljud",
         "moderation": "Moderering"
@@ -170,7 +172,7 @@
     "show_coords_by_default": "Visa koordinater som standard",
     "username": "Användarnamn",
     "password": "Lösenord",
-    "account_created_on": "Konto skapat den {{date}}",
+    "account_created_on": "På PlayHex sedan {{date}}",
     "player_current_games": "Pågående spel",
     "player_game_history": "Spelhistoria",
     "waiting": "väntar…",
@@ -337,7 +339,7 @@
         "subscribed": "Du är intresserad",
         "checked_in": "Din medverkan är bekräftad!",
         "must_check_in": "Du måste checka in!",
-        "can_subscribe": "Du kan ännu inte checka in, men du kan prenumerera för att få en notis när incheckningen öppnar.",
+        "can_subscribe": "Incheckningen har inte öppnat än, men intresserade spelare kan prenumerera på en avisering när den gör det.",
         "can_check_in": "Checka in nu för att delta i turneringen!"
     },
     "tournament_history_logs": "Historikloggar",
@@ -354,7 +356,7 @@
     "tournament_checked_in_players": "Incheckad",
     "no_player_checked_in_yet": "Ingen spelare har checkat in ännu.",
     "not_yet_checked_in": "Ej incheckad",
-    "every_subscribers_checked_in": "Alla prenumeranter har checkat in.",
+    "every_subscribers_checked_in": "Alla intresserade har checkat in.",
     "tournament_description": "Beskrivning",
     "tournament_requires_account": "Den här turneringen kräver ett konto för att delta.",
     "tournament_ordinal": {
@@ -413,7 +415,7 @@
     },
     "tournament_player_is_banned": "Avstängd från denna turnering",
     "tournament_account_required": "Denna turnering kräver ett konto. Gäster är inte tillåtna. Logga in eller skapa ett konto först.",
-    "tournament_not_enough_participants_to_start": "Kunde inte starta turneringen. Det finns för närvarande inte tillräckligt många incheckade deltagare för detta format.",
+    "tournament_not_enough_participants_to_start": "Det gick inte att starta turneringen. För få deltagare har checkat in för det här formatet.",
     "contribute": "Bidra",
     "contributors": "Bidragsgivare",
     "no_yet_data": "Vem vet!",
@@ -438,10 +440,10 @@
         "hex_is_simple_and_has_two_rules": "Hex är ett enkelt spel, men svårt att bemästra. Det har <strong>bara 2 regler</strong>.",
         "rule_1_connect_your_sides": "Regel 1: Koppla ihop dina sidor",
         "to_win_you_must_connect_with_path": "För att vinna måste du <strong>koppla ihop dina sidor</strong> med en helt sammanhängande väg.",
-        "demo_0_step_example": "Här är ett spelexempel. {red} kopplar ihop {red} sidor.",
+        "demo_0_step_example": "Här är ett avslutat parti: {red} förband båda {red}-sidorna och vinner.",
         "demo_0_step_lets_play": "Nu kör vi! Du är {red}. Försök att koppla ihop {red} sidor.",
         "demo_0_step_congrats": "Grattis! Du vann spelet!",
-        "stones_are_played_this_way": "Stenar spelas på följande sätt:",
+        "stones_are_played_this_way": "Stenarna spelas på följande sätt:",
         "each_player_place_a_stone": "spelarna turas om att placera <strong>en sten</strong>",
         "stones_are_never_removed": "när en sten väl har placerats <strong>tas den aldrig bort eller flyttas</strong>",
         "rule_2_swap": "Regel 2: Bytesregeln",
@@ -452,7 +454,7 @@
         "swapped": "Snyggt! Nu ligger du före. Låt oss se om du kan slå denna nybörjar-AI.",
         "not_swapped": "Ah, du valde att inte byta och lämnar därmed fördelen till din motståndare — men du kan fortfarande vinna mot denna nybörjar-AI.",
         "swap_won": "Snyggt, du slog datorn!",
-        "swap_lost": "Aj då! Ingen fara — du behöver nog bara spela några fler partier för att lista ut hur du slår denna AI.",
+        "swap_lost": "Hoppsan! Ingen fara – du behöver nog bara spela några fler partier för att lista ut hur du slår den här AI:n.",
         "swap_rule_keeps_games_balanced": "Bytesregeln håller spelen balanserade:",
         "red_strong_get_swapped": "{red} öppnar med ett starkt drag → {blue} byter och får fördelen.",
         "red_weak_dont_get_swapped": "{red} öppnar med ett svagt drag → {blue} byter inte, behåller fördelen och placerar en blå sten.",
@@ -481,7 +483,7 @@
         "start": "Starta guiden",
         "continue": "Fortsätt guiden",
         "steps": {
-            "rules": "Reglerna",
+            "rules": "Regeln",
             "swap": "Bytesregeln",
             "davies-1": "Första partiet",
             "bridge": "Bryggan",
@@ -489,7 +491,7 @@
             "block": "Blockera = bygga din väg",
             "davies-7": "Besegra Davies 7",
             "ziggurat": "Ziggurat",
-            "davies-10": "Besegra Davies 10",
+            "davies-10": "Boss Davies 10",
             "next": "Vad händer sedan?"
         },
         "demo_0_step_lost": "Hoppsan, datorn vann den här gången. Försök igen!",
@@ -593,13 +595,19 @@
         "reject": "Avvisa",
         "player_wants_to_takeback": "{{ player }} vill ta tillbaka sitt drag",
         "player_takeback_his_move": "{{ player }} tog tillbaka sitt drag.",
-        "takeback_request_denied": "{{ player }}s begäran att ta tillbaka sitt drag nekades.",
+        "takeback_request_denied": "{{ player }} fick avslag på sin begäran att ta tillbaka sitt drag.",
         "takeback_confirm_overlay": {
             "title": "Be om att ta tillbaka draget?",
             "message": "Detta skickar en begäran om att ta tillbaka draget till din motståndare, som kan acceptera eller avböja den.",
             "confirmLabel": "Ja, skicka begäran",
             "cancelLabel": "Hoppsan nej, fortsätt spela"
-        }
+        },
+        "player_wants_to_takeback_male": "{{ player }} vill ta tillbaka sitt drag",
+        "player_wants_to_takeback_female": "{{ player }} vill ta tillbaka sitt drag",
+        "player_takeback_his_move_male": "{{ player }} tog tillbaka sitt drag.",
+        "player_takeback_his_move_female": "{{ player }} tog tillbaka sitt drag.",
+        "takeback_request_denied_male": "{{ player }} fick avslag på sin begäran att ta tillbaka sitt drag.",
+        "takeback_request_denied_female": "{{ player }} fick avslag på sin begäran att ta tillbaka sitt drag."
     },
     "time_cadency": {
         "blitz": "Blixtrunda",
@@ -618,7 +626,7 @@
         "button_label_short": "Bekräfta",
         "send_immediately": "Skicka omedelbart",
         "ask_confirmation": "Begär bekräftelse",
-        "description": "För att förhindra felklick kan du kräva bekräftelse innan du skickar ett drag.",
+        "description": "För att undvika feltryck måste du bekräfta draget innan du skickar det.",
         "send_immediately_description": "Draget skickas så snart du klickar på rutan."
     },
     "rematch": {
@@ -652,7 +660,7 @@
         "path": "{player} förlorar.",
         "time": "{player} överskrider tiden.",
         "resign": "{player} ger upp.",
-        "forfeit": "{player} förverkar."
+        "forfeit": "{player} förlorar på walkover."
     },
     "muted": {
         "on": "Ljud av",
@@ -788,7 +796,8 @@
     "notification": {
         "you_won": "Du har vunnit partiet!",
         "you_lost": "Du har förlorat partiet :(",
-        "opponent_moderated": "{{player}} har modererats. Beklagar de olämpliga meddelanden du mottog."
+        "opponent_moderated": "{{player}} har modererats. Beklagar de olämpliga meddelanden du mottog.",
+        "chat_ping": "{{player}} nämnde dig"
     },
     "player_sent_you_rematch_offer": "{{ player }} utmanade dig på ett returmöte!",
     "player_sent_rematch_offer": "{{ player }} skickade ett erbjudande om returmatch",
@@ -966,7 +975,8 @@
         "enable_notifications": "Aktivera aviseringar",
         "notifications_enabled": "Aviseringar aktiverade",
         "notifications_blocked": "Aviseringar blockerade",
-        "more_languages": "Fler språk"
+        "more_languages": "Fler språk",
+        "thanks": "Tack!"
     },
     "audio": "Ljud",
     "cannot_join_reason": {
@@ -1494,14 +1504,14 @@
             "solver_check_warnings": "Mohex solver hittade ({{count}}):",
             "edge_connections": "Stenar kopplade till en kant",
             "edge_connection_tool": "Kopplad till kant",
-            "edge_connection_help": "Klicka på en sten som är kopplad till sin kant via rutor utanför pusslet: en pil visar kanten, klicka igen för att välja den andra kanten eller ta bort den. Solvern ser en väg i denna färg till kanten, via rutor utanför pusslet.",
+            "edge_connection_help": "Klicka på en sten för att koppla den till sin kant. Klicka igen för att byta kant eller ta bort kopplingen.",
             "edge_connection_broken": "{{moves}}: ingen väg till kanten via rutor utanför pusslet utan att röra andra rutor i pusslet, det skulle ändra pusslet. Lämna en bredare väg utanför pusslet, eller markera även stenarna den rör som kopplade till kanten.",
             "edge_connection_unreachable": "{{move}} kan inte nå någon av sina kanter via rutor utanför pusslet utan att röra andra rutor i pusslet.",
             "solver_fill": "Fyllning av rutor utanför pusslet",
             "solver_fill_preview": "Förhandsgranska fyllning",
             "solver_fill_red": "Röd fyllning",
             "solver_fill_blue": "Blå fyllning",
-            "solver_fill_help": "Rutor utanför pusslet fylls med stenar så att Mohex kan användas. Du kan behålla standardinställningen: den fyller dem med motståndarens stenar och behåller stenar kopplade till den andra kanten, eller redigera fyllningen för hand.",
+            "solver_fill_help": "Som standard används motståndarens stenar och vägarna mellan stenar och en kant behålls. Det går att redigera manuellt.",
             "save_and_publish": "Spara och publicera",
             "delete": "Ta bort",
             "delete_confirm": "Ta bort detta pussel?",
@@ -1741,13 +1751,13 @@
             "climber": "Klättrare"
         },
         "title_help": {
-            "giant_slayer": "Störtade en Kung som försvarat 5 gånger eller fler",
+            "giant_slayer": "Petade ned någon som försvarat sin plats minst 5 gånger",
             "climber": "Vann 3 utmaningar i rad"
         },
         "hall": {
             "longest_reigns": "Längsta regeringstider",
             "most_wins": "Flest vinster (senaste 6 månaderna)",
-            "most_defended_reigns": "Flest försvar som Kung",
+            "most_defended_reigns": "Flest försvar av tronen",
             "best_defense_streaks": "Bästa försvarssviter",
             "giant_slayers": "Jättedödare",
             "climbers": "Klättrare",
@@ -1771,7 +1781,9 @@
             "climber": "{{player}} vann {{wins}} utmaningar i rad!",
             "strike": "{{player}} överskred tiden i ett parti (varning {{strikes}})",
             "cheat": "{{player}} flaggad för fusk, parti mot {{opponent}} annullerat",
-            "excluded": "{{player}} uteslöts av en moderator från plats #{{position}}"
+            "excluded": "{{player}} uteslöts av en moderator från plats #{{position}}",
+            "challenge_defended_male": "{{opponent}} försvarade sin plats mot {{player}}",
+            "challenge_defended_female": "{{opponent}} försvarade sin plats mot {{player}}"
         },
         "load_more": "Ladda fler",
         "load_error": "Kunde inte ladda Kung på berget",
@@ -1966,7 +1978,10 @@
         "unspecified": "Pronomen inte angivna"
     },
     "player_popover": {
-        "on_playhex_since": "På PlayHex i {{duration}}"
+        "on_playhex_since": "På PlayHex i {{duration}}",
+        "donor_since": "Givare · {{duration}} i följd!",
+        "donor_since_this_month": "Ny givare!",
+        "donor_again_this_month": "Tillbaka som givare!"
     },
     "closed_game": "Stängt parti",
     "closed_game_help": "Det här partiet visas inte i andra spelares lobby. Bara personer med länken kan gå med, även om de inte är på PlayHex än.",
@@ -2145,7 +2160,9 @@
             "cadency_live": "Live",
             "cadency_correspondence": "Korrespondens",
             "n_moves_one": "{{count}} drag",
-            "n_moves_other": "{{count}} drag"
+            "n_moves_other": "{{count}} drag",
+            "outcome_path_male": "{{winner}} vann genom att förbinda sina sidor",
+            "outcome_path_female": "{{winner}} vann genom att förbinda sina sidor"
         },
         "tournament": {
             "starts_at": "Börjar {{date}}",
@@ -2441,5 +2458,40 @@
         "month_games_other": "partier",
         "rank_ordinal_one": "{{count}}:a",
         "rank_ordinal_other": "{{count}}:e"
+    },
+    "donor_status": {
+        "active": "Du stöder PlayHex med en donation. Tack!",
+        "past": "Du har tidigare stött PlayHex, tack! Din hjälp gör skillnad.",
+        "never": "Donationer hjälper oss att hålla PlayHex igång. Som givare kan du anpassa din spelarprofilbubbla.",
+        "since": "Har donerat sedan {{date}}",
+        "streak_zero": "Current streak: started this month",
+        "streak_one": "Nuvarande svit: {{count}} månad",
+        "streak_other": "Nuvarande svit: {{count}} månad",
+        "total_one": "Totalt {{count}} månad med donationer",
+        "total_other": "Totalt {{count}} månad med donationer",
+        "donate": "Donera",
+        "donate_again": "Donera igen",
+        "manage": "Hantera min donation",
+        "manual_note": "När du har ordnat din donation på Liberapay aktiverar en administratör din givarstatus manuellt. Använd samma användarnamn som på PlayHex eller fråga på {discord}. Du kan förbli anonym som givare."
+    },
+    "donor_profile": {
+        "total": "Totalt {{total}} i stöd",
+        "past_total": "Stödde PlayHex i {{total}}"
+    },
+    "player_theme": {
+        "title": "Tema för spelarens profilbubbla",
+        "explain": "Välj ett tema för bubblan som öppnas när någon klickar på ditt smeknamn.",
+        "none": "Inget tema",
+        "show_donor_since": "Visa hur länge jag har varit givare i min profilbubbla och på min profil",
+        "save_error": "Det gick inte att spara. Försök igen.",
+        "themes": {
+            "hex": "Hex",
+            "gold": "Guld"
+        },
+        "descriptions": {
+            "none": "Enkel och anspråkslös. Ditt spel får tala.",
+            "hex": "Rött, blått, hexagoner. Du vet vad den här webbplatsen handlar om.",
+            "gold": "Det gamla goda guldet. En klassiker, för vissa saker blir aldrig omoderna."
+        }
     }
 }
