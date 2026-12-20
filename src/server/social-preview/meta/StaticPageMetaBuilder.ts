@@ -23,6 +23,7 @@ const staticPages: { [path: string]: string } = {
     '/guide': 'guide',
     '/guide/ai-analysis': 'guide_ai_analysis',
     '/guide/conditional-moves': 'guide_conditional_moves',
+    '/guide/edit-distance-protocol': 'guide_edit_distance_protocol',
     ...Object.fromEntries(tutorialSeoSteps.map(step => [tutorialSeoPath(step), tutorialSeoKey(step)])),
     '/tournoi-hex-paris-2025': 'cijm_2025',
     '/tournoi-hex-paris-2026': 'cijm_2026',

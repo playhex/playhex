@@ -4,7 +4,7 @@ import { IsBoolean, IsIn, IsNumber, IsObject, IsOptional, IsUUID, Max, Min, Vali
 import { Expose } from '../class-transformer-custom.js';
 import { GameOptionsTimeControl, GameOptionsTimeControlByoYomi, GameOptionsTimeControlFischer } from './GameOptionsTimeControl.js';
 import type TimeControlType from '../../time-control/TimeControlType.js';
-import { BoardsizeEligibleForRanked, FirstPlayerEligibleForRanked, OpponentTypeEligibleForRanked, PresetHandicapEligibleForRanked, SwapRuleEligibleForRanked } from '../validator/OptionsEligibleForRanked.js';
+import { BoardsizeEligibleForRanked, EditDistanceEligibleForRanked, FirstPlayerEligibleForRanked, OpponentTypeEligibleForRanked, PresetHandicapEligibleForRanked, SwapRuleEligibleForRanked } from '../validator/OptionsEligibleForRanked.js';
 import { TimeControlBoardsize } from './TimeControlBoardsize.js';
 import { defaultTimeControlTypes } from '../timeControlUtils.js';
 import { TimeControlIsLiveOrCorrespondence } from '../validator/TimeControlIsLiveOrCorrespondence.js';
@@ -28,6 +28,7 @@ export default class GameOptions implements TimeControlBoardsize
     @Validate(SwapRuleEligibleForRanked)
     @Validate(PresetHandicapEligibleForRanked)
     @Validate(OpponentTypeEligibleForRanked)
+    @Validate(EditDistanceEligibleForRanked)
     ranked: boolean = true;
 
     /**
@@ -125,6 +126,15 @@ export default class GameOptions implements TimeControlBoardsize
     @IsOptional()
     @Expose()
     closed = false;
+
+    /**
+     * Edit distance protocol: a random player names a ply budget,
+     * the other chooses who builds the opening, then the remaining player picks a color.
+     * Friendly human games only. Forces unranked, no swap, and no handicap.
+     */
+    @IsBoolean()
+    @Expose()
+    editDistanceProtocol: boolean = false;
 }
 
 /**
@@ -145,6 +155,7 @@ export const cloneGameOptions = (gameOptions: GameOptions): GameOptions => {
     clone.explorationAllowed = gameOptions.explorationAllowed;
     clone.opponentMustBeRegistered = gameOptions.opponentMustBeRegistered;
     clone.closed = gameOptions.closed;
+    clone.editDistanceProtocol = gameOptions.editDistanceProtocol === true;
 
     return clone;
 };

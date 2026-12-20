@@ -12,8 +12,10 @@ import { GameTimeData } from '../../../shared/time-control/TimeControl.js';
 import useCurrentGameStore from '../../stores/currentGameStore.js';
 import { useGameViewOrientation } from '../composables/useGameViewOrientation.js';
 import { vReplayHold } from '../directives/vReplayHold.js';
-import { pseudoString } from '../../../shared/app/pseudoUtils.js';
 import { errorToString } from '../../../shared/app/utils.js';
+import { isEditDistanceProtocolActive, maxEditDistance, protocolActorPublicId } from '../../../shared/app/editDistanceProtocol.js';
+import useAuthStore from '../../stores/authStore.js';
+import { pseudoString } from '../../../shared/app/pseudoUtils.js';
 
 const pixiApp = ref<HTMLElement>();
 
@@ -69,7 +71,16 @@ const {
     answerUndo,
     sendPass,
     answerCancel,
+    chooseEditDistance,
+    chooseEditDistanceProposer,
+    undoEditDistanceStone,
+    lockEditDistancePosition,
+    chooseEditDistanceColor,
 } = useCurrentGameStore();
+
+const { loggedInPlayer } = storeToRefs(useAuthStore());
+
+const editDistanceInput = ref(0);
 
 /*
  * Takeback request from opponent
@@ -159,6 +170,38 @@ const shouldDisplayHandicapBar = computed<boolean>(() => {
 
 const shouldDisplayRefuseSwap = computed<boolean>(() => {
     return handicapStatus.value?.type === 'swap_decision' && localPlayerIndex.value === 1;
+});
+
+const editDistanceBanner = computed(() => {
+    const protocol = game.value?.openingProtocol;
+
+    const seats = players.value.filter((player): player is Player => player !== null);
+
+    if (!game.value || !protocol || !isEditDistanceProtocolActive(protocol) || seats.length < 2) {
+        return null;
+    }
+
+    const actorPublicId = protocolActorPublicId(protocol, seats.map(player => player.publicId));
+    const actor = seats.find(player => player.publicId === actorPublicId) ?? null;
+    const other = seats.find(player => player.publicId !== loggedInPlayer.value?.publicId) ?? null;
+    const remaining = protocol.editDistance === null ? 0 : protocol.editDistance - protocol.setupMoves.length;
+
+    return {
+        protocol,
+        actorName: actor ? pseudoString(actor, 'pseudo') : '',
+        otherName: other ? pseudoString(other, 'pseudo') : '',
+        mine: loggedInPlayer.value?.publicId === actorPublicId,
+        remaining,
+        max: maxEditDistance(game.value.boardsize),
+    };
+});
+
+const shouldDisplayEditDistanceBar = computed<boolean>(() => {
+    return editDistanceBanner.value !== null
+        && gameUIMode.value === 'play'
+        && !shouldDisplayAnswerCancel.value
+        && !shouldDisplayAnswerUndoMove.value
+    ;
 });
 
 /**
@@ -295,7 +338,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div class="app-board" :class="{ 'has-rewind-controls': gameUIMode !== 'play' || shouldDisplayAnswerCancel || shouldDisplayAnswerUndoMove || shouldDisplayHandicapBar, 'has-handicap-bar': shouldDisplayHandicapBar }">
+    <div class="app-board" :class="{ 'has-rewind-controls': gameUIMode !== 'play' || shouldDisplayAnswerCancel || shouldDisplayAnswerUndoMove || shouldDisplayHandicapBar || shouldDisplayEditDistanceBar, 'has-handicap-bar': shouldDisplayHandicapBar, 'has-edit-distance-bar': shouldDisplayEditDistanceBar }">
         <div class="board-container" ref="pixiApp"></div>
 
         <div v-if="mountError || mountTooLong" class="board-mount-error">
@@ -313,7 +356,8 @@ onUnmounted(() => {
         <div v-if="engineGame" :class="['game-info-overlay', `orientation-${orientation}`]">
             <div class="player player-a">
                 <p v-if="players">
-                    <span v-if="players[0] && plainNames" class="nickname text-danger">{{ players[0].pseudo }}</span>
+                    <span v-if="shouldDisplayEditDistanceBar" class="nickname text-danger">{{ $t('edit_distance.red') }}</span>
+                    <span v-else-if="players[0] && plainNames" class="nickname text-danger">{{ players[0].pseudo }}</span>
                     <template v-else-if="players[0]">
                         <AppPlayerAvatar :player="players[0]" thumbnail onlineStatus class="board-avatar me-1" />
                         <AppPseudo
@@ -328,7 +372,7 @@ onUnmounted(() => {
                     <span v-if="engineGame.getWinner() === 0">&nbsp;<IconTrophyFill class="text-warning" /></span>
                 </p>
                 <AppChrono
-                    v-if="timeControlOptions && timeControlValues"
+                    v-if="timeControlOptions && timeControlValues && !shouldDisplayEditDistanceBar"
                     :timeControlOptions="timeControlOptions"
                     :playerTimeData="timeControlValues.players[0]"
                     class="my-1"
@@ -337,7 +381,8 @@ onUnmounted(() => {
             <div class="player player-b">
                 <p v-if="players">
                     <span v-if="engineGame.getWinner() === 1"><IconTrophyFill class="text-warning" />&nbsp;</span>
-                    <span v-if="players[1] && plainNames" class="nickname text-primary">{{ players[1].pseudo }}</span>
+                    <span v-if="shouldDisplayEditDistanceBar" class="nickname text-primary">{{ $t('edit_distance.blue') }}</span>
+                    <span v-else-if="players[1] && plainNames" class="nickname text-primary">{{ players[1].pseudo }}</span>
                     <template v-else-if="players[1]">
                         <AppPlayerAvatar :player="players[1]" thumbnail onlineStatus class="board-avatar me-1" />
                         <AppPseudo
@@ -352,7 +397,7 @@ onUnmounted(() => {
                     <span v-else class="fst-italic">{{ $t('waiting') }}</span>
                 </p>
                 <AppChrono
-                    v-if="timeControlOptions && timeControlValues"
+                    v-if="timeControlOptions && timeControlValues && !shouldDisplayEditDistanceBar"
                     :timeControlOptions="timeControlOptions"
                     :playerTimeData="timeControlValues.players[1]"
                     class="my-1"
@@ -457,6 +502,82 @@ onUnmounted(() => {
             <button type="button" v-if="shouldDisplayRefuseSwap" @click="sendPass()" class="btn btn-warning mb-1">
                 {{ $t('handicap.setup.refuse_swap') }}
             </button>
+        </div>
+
+        <div class="rewind-controls takeback-request handicap-bar edit-distance-bar" v-else-if="shouldDisplayEditDistanceBar && editDistanceBanner">
+            <p class="handicap-text py-2 px-3 mb-1 rounded fw-bold text-bg-warning">
+                <template v-if="editDistanceBanner.protocol.phase === 'distance'">
+                    {{ editDistanceBanner.mine
+                        ? $t('edit_distance.distance_you', { max: editDistanceBanner.max })
+                        : $t('edit_distance.distance', { player: editDistanceBanner.actorName, max: editDistanceBanner.max }) }}
+                </template>
+                <template v-else-if="editDistanceBanner.protocol.phase === 'proposer'">
+                    {{ editDistanceBanner.mine
+                        ? $t('edit_distance.proposer_you')
+                        : $t('edit_distance.proposer', { player: editDistanceBanner.actorName }) }}
+                </template>
+                <template v-else-if="editDistanceBanner.protocol.phase === 'position'">
+                    {{ editDistanceBanner.mine
+                        ? $t('edit_distance.position_you', { remaining: editDistanceBanner.remaining })
+                        : $t('edit_distance.position', { player: editDistanceBanner.actorName, remaining: editDistanceBanner.remaining }) }}
+                </template>
+                <template v-else>
+                    {{ editDistanceBanner.mine
+                        ? $t('edit_distance.color_you')
+                        : $t('edit_distance.color', { player: editDistanceBanner.actorName }) }}
+                </template>
+            </p>
+
+            <template v-if="editDistanceBanner.mine && editDistanceBanner.protocol.phase === 'distance'">
+                <input
+                    v-model.number="editDistanceInput"
+                    type="number"
+                    class="form-control form-control-sm edit-distance-input"
+                    min="0"
+                    :max="editDistanceBanner.max"
+                    step="1"
+                    :aria-label="$t('edit_distance.distance_label')"
+                >
+                <button type="button" class="btn btn-warning mb-1" @click="chooseEditDistance(editDistanceInput)">
+                    {{ $t('edit_distance.set') }}
+                </button>
+            </template>
+
+            <template v-if="editDistanceBanner.mine && editDistanceBanner.protocol.phase === 'proposer'">
+                <button type="button" class="btn btn-warning mb-1" @click="chooseEditDistanceProposer(true)">
+                    {{ $t('edit_distance.i_propose') }}
+                </button>
+                <button type="button" class="btn btn-outline-warning mb-1" @click="chooseEditDistanceProposer(false)">
+                    {{ $t('edit_distance.they_propose', { player: editDistanceBanner.otherName }) }}
+                </button>
+            </template>
+
+            <template v-if="editDistanceBanner.mine && editDistanceBanner.protocol.phase === 'position'">
+                <button
+                    type="button"
+                    class="btn btn-outline-warning mb-1"
+                    :disabled="editDistanceBanner.protocol.setupMoves.length === 0"
+                    @click="undoEditDistanceStone()"
+                >
+                    {{ $t('edit_distance.undo') }}
+                </button>
+                <button type="button" class="btn btn-warning mb-1" @click="lockEditDistancePosition()">
+                    {{ $t('edit_distance.lock') }}
+                </button>
+            </template>
+
+            <template v-if="editDistanceBanner.mine && editDistanceBanner.protocol.phase === 'color'">
+                <button type="button" class="btn btn-danger mb-1" @click="chooseEditDistanceColor('red')">
+                    {{ $t('edit_distance.play_red') }}
+                </button>
+                <button type="button" class="btn btn-primary mb-1" @click="chooseEditDistanceColor('blue')">
+                    {{ $t('edit_distance.play_blue') }}
+                </button>
+            </template>
+
+            <router-link class="btn btn-link btn-sm mb-1" :to="{ name: 'guide-edit-distance-protocol' }" target="_blank">
+                {{ $t('edit_distance.learn_more') }}
+            </router-link>
         </div>
     </div>
 </template>
@@ -578,4 +699,16 @@ onUnmounted(() => {
 // Message has more padding, and can be on two lines
 .app-board.has-handicap-bar
     height calc(100% - 4rem)
+
+.app-board.has-edit-distance-bar
+    height calc(100% - 6.5rem)
+
+    .edit-distance-bar
+        height 6.5rem
+        flex-wrap wrap
+        align-items flex-end
+
+    .edit-distance-input
+        width 5em
+        margin-bottom 0.25rem
 </style>

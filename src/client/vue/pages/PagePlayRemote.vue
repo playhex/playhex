@@ -23,6 +23,7 @@ import { pseudoString } from '../../../shared/app/pseudoUtils.js';
 import { tournamentMatchFullTitle } from '../../../shared/app/tournamentUtils.js';
 import { apiPostRematch, getPlayer } from '../../apiClient.js';
 import { canJoin, isChallengeGame, getPlayers, shouldShowConditionalMoves, isGuestBlockedFromRegisteredOnlyGame, isBotGame, canShowHexworldLink, canShowHexplorerLink, isPublicLiveLobbyGame } from '../../../shared/app/gameUtils.js';
+import { isEditDistanceProtocolActive } from '../../../shared/app/editDistanceProtocol.js';
 import { useGuestJoiningCorrespondenceWarning } from '../composables/guestJoiningCorrespondenceWarning.js';
 import useCurrentGameStore from '../../stores/currentGameStore.js';
 import { useGameViewOrientation } from '../composables/useGameViewOrientation.js';
@@ -247,7 +248,7 @@ const makeTitle = (game: Game) => {
     if (state === 'playing' && loggedInPlayer.value != null) {
         const player = loggedInPlayer.value;
         const index = players.findIndex(p => p.publicId === player.publicId);
-        if (index != null && game.currentPlayerIndex === index) {
+        if (index != null && game.currentPlayerIndex === index && !isEditDistanceProtocolActive(game.openingProtocol)) {
             yourTurn = `• ${t('game.title_your_turn')} • `;
         }
     }
@@ -604,12 +605,12 @@ const {
                     <div class="buttons-main">
 
                         <!-- rewind mode -->
-                        <button type="button" v-if="null !== gameView" @click="() => enableSimulationMode()" class="btn btn-outline-primary">
+                        <button type="button" v-if="null !== gameView && !isEditDistanceProtocolActive(game.openingProtocol)" @click="() => enableSimulationMode()" class="btn btn-outline-primary">
                             <IconRewind />
                         </button>
 
                         <!-- Conditional moves -->
-                        <button type="button" v-if="loggedInPlayer && shouldShowConditionalMoves(game, loggedInPlayer) && null === handicapStatus" @click="startConditionalMoves()" class="btn btn-outline-primary">
+                        <button type="button" v-if="loggedInPlayer && shouldShowConditionalMoves(game, loggedInPlayer) && null === handicapStatus && !isEditDistanceProtocolActive(game.openingProtocol)" @click="startConditionalMoves()" class="btn btn-outline-primary">
                             <IconSignpostSplit />
                         </button>
 
