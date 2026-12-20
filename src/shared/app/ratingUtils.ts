@@ -1,4 +1,3 @@
-import { Glicko2, Glicko2Settings } from 'glicko2';
 import { Game, Player, Rating } from './models/index.js';
 import { TimeControlCadencyName, timeControlToCadencyName } from './timeControlUtils.js';
 
@@ -16,16 +15,11 @@ export type RatingCategory = 'overall'
 /**
  * Default glicko2 rating attribued to new players
  */
-export const glicko2Settings: Required<Pick<Glicko2Settings, 'rating' | 'rd' | 'vol'>> = {
+export const glicko2Settings = {
     rating: 1500,
     rd: 350,
     vol: 0.06,
 };
-
-/**
- * Creates a ranking to update player ratings after a match
- */
-export const createRanking = () => new Glicko2(glicko2Settings);
 
 /**
  * Creates an instance of Rating for a player not yet rated in a given category

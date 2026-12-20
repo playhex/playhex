@@ -1,7 +1,8 @@
 import { Inject, Service } from 'typedi';
 import { Repository } from 'typeorm';
 import { Game, Player, Rating } from '../../shared/app/models/index.js';
-import { RatingCategory, createInitialRating, createRanking, getRatingCategoriesFromGame } from '../../shared/app/ratingUtils.js';
+import { type RatingCategory, createInitialRating, getRatingCategoriesFromGame } from '../../shared/app/ratingUtils.js';
+import { updateGlicko2Ratings } from '../../shared/app/glicko2.js';
 
 @Service()
 export default class RatingRepository
@@ -31,6 +32,7 @@ export default class RatingRepository
             },
             order: {
                 createdAt: 'desc',
+                id: 'desc',
             },
         });
 
@@ -62,6 +64,7 @@ export default class RatingRepository
             },
             order: {
                 createdAt: 'asc',
+                id: 'asc',
             },
         });
 
@@ -112,37 +115,23 @@ export default class RatingRepository
 
         for (const category of getRatingCategoriesFromGame(game)) {
 
-            // Load players previous ratings for this category
             const ratings = await Promise.all(game
                 .gameToPlayers
                 .map(gameToPlayer => this.findPlayerRating(gameToPlayer.player, category)),
             );
 
-            // Keep previous rating to set ratingChange
-            const previousPlayersRating = ratings.map(rating => rating.rating);
+            const updatedRatings = updateGlicko2Ratings(ratings[0], ratings[1], 1 - winner, endedAt);
 
-            // Update ratings
-            const ranking = createRanking();
-
-            const glicko2Players = ratings
-                .map(rating => ranking.makePlayer(rating.rating, rating.deviation, rating.volatility))
-            ;
-
-            ranking.updateRatings([
-                [glicko2Players[0], glicko2Players[1], 1 - winner],
-            ]);
-
-            // Create new entities for new ratings
-            glicko2Players.forEach((glicko2Player, index) => {
+            updatedRatings.forEach((updated, index) => {
                 const rating = new Rating();
 
                 rating.player = game.gameToPlayers[index].player;
                 rating.category = category;
                 rating.createdAt = endedAt;
-                rating.rating = glicko2Player.getRating();
-                rating.ratingChange = glicko2Player.getRating() - previousPlayersRating[index];
-                rating.deviation = glicko2Player.getRd();
-                rating.volatility = glicko2Player.getVol();
+                rating.rating = updated.rating;
+                rating.ratingChange = updated.rating - ratings[index].rating;
+                rating.deviation = updated.deviation;
+                rating.volatility = updated.volatility;
                 rating.games = [game];
 
                 if (category === 'overall') {
